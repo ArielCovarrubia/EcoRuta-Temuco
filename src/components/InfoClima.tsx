@@ -1,0 +1,42 @@
+import type { EstadoClima } from '../hooks/useClima';
+import { useIdioma } from '../i18n/IdiomaContext';
+
+function InfoClima({ clima }: { clima: EstadoClima }) {
+    const { idioma, t } = useIdioma();
+
+    if (clima.tipo !== 'datos') {
+        return (
+            <div className="info-clima">
+                {t(clima.tipo === 'error' ? 'weather.unavailable' : 'weather.loading')}
+            </div>
+        );
+    }
+
+    const { temperatura, humedad, sensacionTermica, viento, codigoWmo, hora, condicion } = clima.datos;
+    const claveCondicion = `weatherCodes.c${codigoWmo}`;
+    const traducida = t(claveCondicion);
+    const actualizacion = new Date(hora).toLocaleString(idioma === 'en' ? 'en-US' : 'es-CL', {
+        dateStyle: 'short',
+        timeStyle: 'short'
+    });
+
+    const filas: [string, string][] = [
+        ['weather.temperature', `${temperatura} °C`],
+        ['weather.condition', traducida === claveCondicion ? condicion : traducida],
+        ['weather.feelsLike', `${sensacionTermica} °C`],
+        ['weather.humidity', `${humedad}%`],
+        ['weather.wind', `${viento} km/h`],
+        ['weather.updated', actualizacion]
+    ];
+
+    return (
+        <div className="info-clima">
+            <h4>{t('weather.title')}</h4>
+            {filas.map(([clave, valor]) => (
+                <p key={clave}><strong>{t(clave)}:</strong> {valor}</p>
+            ))}
+        </div>
+    );
+}
+
+export default InfoClima;

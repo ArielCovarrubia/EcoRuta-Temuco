@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useIdioma } from '../i18n/IdiomaContext';
+import { textosRuta, traducirValor } from '../i18n/rutas';
+import { hoyLocal } from '../utils/fechas';
 import { enviarInscripcionApi } from '../services/rutasApi.ts';
 import type { Inscripcion, Ruta } from '../types/ruta.ts';
 
@@ -19,6 +22,8 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
     rutaId: propRutaId,
     origen = null
 }) => {
+    const { idioma, t } = useIdioma();
+
     // 1. Estados
     const idPorDefecto = rutaIdInicial ?? (propRutaId ? Number(propRutaId) : (rutas[0]?.id ?? 1));
     const [rutaId, setRutaId] = useState<number>(idPorDefecto);
@@ -46,22 +51,22 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
     const [mensajeExito, setMensajeExito] = useState<string>('');
     const [cargando, setCargando] = useState<boolean>(false);
 
-    // 2. Advertencia condicional de seguridad basada en la ruta seleccionada (RN-04)
-    const mostrarAdvertenciaSeguridad =
+    // 2. Seguridad (RN-04): una persona principiante no puede inscribirse en una ruta difícil
+    const inscripcionBloqueada =
         nivelExperiencia === 'Principiante' &&
         (rutaActual?.dificultad === 'Difícil' || (!rutaActual && dificultadRuta === 'Difícil'));
 
-    const fechaMinima = new Date().toISOString().split('T')[0];
+    const fechaMinima = hoyLocal();
 
     const validarFormulario = (): boolean => {
         const nuevosErrores: { [key: string]: string } = {};
         const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!nombre.trim()) nuevosErrores.nombre = 'El nombre completo es obligatorio.';
-        if (!email.trim() || !regexEmail.test(email)) nuevosErrores.email = 'Ingresa un correo electrónico válido.';
-        if (!fechaSalida) nuevosErrores.fechaSalida = 'Selecciona una fecha de salida.';
-        if (cupos < 1 || cupos > 5) nuevosErrores.cupos = 'Los cupos deben ser entre 1 y 5.';
-        if (!aceptaTerminos) nuevosErrores.aceptaTerminos = 'Debes aceptar los términos y condiciones.';
+        if (!nombre.trim()) nuevosErrores.nombre = t('inscription.nameRequired');
+        if (!email.trim() || !regexEmail.test(email)) nuevosErrores.email = t('contact.emailInvalid');
+        if (!fechaSalida) nuevosErrores.fechaSalida = t('extra.dateRequired');
+        if (cupos < 1 || cupos > 5) nuevosErrores.cupos = t('inscription.spotsInvalid');
+        if (!aceptaTerminos) nuevosErrores.aceptaTerminos = t('extra.termsRequired');
 
         setErrores(nuevosErrores);
         return Object.keys(nuevosErrores).length === 0;
@@ -73,9 +78,12 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
         setMensajeExito('');
 
         if (origen === 'respaldo') {
-            setErrores({ general: 'El servicio de inscripciones no está disponible sin conexión al backend.' });
+            setErrores({ general: t('extra.offline') });
             return;
         }
+
+        // El botón ya está deshabilitado; esto cubre cualquier otro intento de envío.
+        if (inscripcionBloqueada) return;
 
         if (!validarFormulario()) return;
 
@@ -93,17 +101,21 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
 
         try {
             const respuesta = await enviarInscripcionApi(cargaUtil);
-            setMensajeExito(`¡Gracias, ${nombre}! Tu inscripción #${respuesta.id} para ${cupos} cupo(s) en ${rutaActual?.nombre || 'la ruta'} ha sido registrada exitosamente.`);
+            setMensajeExito(t('extra.registered', {
+                name: nombre.trim(),
+                id: respuesta.id,
+                spots: cupos,
+                route: rutaActual ? textosRuta(rutaActual, idioma).nombre : ''
+            }));
             setNombre('');
             setEmail('');
             setTelefono('');
             setCupos(1);
             setFechaSalida('');
-            setNivelExperiencia('Principiante');
             setAceptaTerminos(false);
             setErrores({});
-        } catch (err: any) {
-            setErrores({ general: err.message || 'Ocurrió un error al procesar la inscripción. Inténtalo nuevamente.' });
+        } catch (err) {
+            setErrores({ general: err instanceof Error && err.message ? err.message : t('extra.sendError') });
         } finally {
             setCargando(false);
         }
@@ -111,11 +123,11 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
 
     return (
         <form onSubmit={handleSubmit} className="tarjeta-formulario" noValidate style={{ marginTop: '1.5rem' }}>
-            <h3>Inscribirse en una ruta</h3>
+            <h3>{t('inscription.title')}</h3>
 
             {origen === 'respaldo' && (
                 <div className="aviso-modo-respaldo" role="status">
-                    ℹ️ <strong>Modo sin conexión al servidor:</strong> El backend de inscripciones no está disponible actualmente. Puedes explorar las rutas en modo local.
+                    ℹ️ <strong>{t('extra.offlineTitle')}</strong> {t('extra.offline')}
                 </div>
             )}
 
@@ -126,7 +138,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
             )}
 
             <div className="campo-grupo">
-                <label htmlFor="ins-ruta">Selección de Ruta *</label>
+                <label htmlFor="ins-ruta">{t('extra.route')}</label>
                 {rutas && rutas.length > 0 ? (
                     <select
                         id="ins-ruta"
@@ -135,7 +147,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                     >
                         {rutas.map(r => (
                             <option key={r.id} value={r.id}>
-                                {r.nombre} ({r.comuna}) — Dificultad: {r.dificultad}
+                                {textosRuta(r, idioma).nombre} ({r.comuna}) — {t('modal.difficulty')} {traducirValor(r.dificultad, t)}
                             </option>
                         ))}
                     </select>
@@ -150,33 +162,33 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-nombre">Nombre completo *</label>
+                <label htmlFor="ins-nombre">{t('inscription.fullName')}</label>
                 <input
                     type="text"
                     id="ins-nombre"
                     value={nombre}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNombre(e.target.value)}
-                    placeholder="Ej: Carlos Pérez"
+                    placeholder={t('inscription.namePlaceholder')}
                     className={errores.nombre ? 'invalido' : ''}
                 />
                 {errores.nombre && <span className="mensaje-error" role="alert">{errores.nombre}</span>}
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-email">Correo electrónico *</label>
+                <label htmlFor="ins-email">{t('inscription.email')}</label>
                 <input
                     type="email"
                     id="ins-email"
                     value={email}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-                    placeholder="ejemplo@correo.com"
+                    placeholder={t('contact.emailPlaceholder')}
                     className={errores.email ? 'invalido' : ''}
                 />
                 {errores.email && <span className="mensaje-error" role="alert">{errores.email}</span>}
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-telefono">Teléfono (opcional)</label>
+                <label htmlFor="ins-telefono">{t('inscription.phone')}</label>
                 <input
                     type="tel"
                     id="ins-telefono"
@@ -187,7 +199,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-fecha">Fecha de salida *</label>
+                <label htmlFor="ins-fecha">{t('extra.date')}</label>
                 <input
                     type="date"
                     id="ins-fecha"
@@ -200,30 +212,26 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-experiencia">Nivel de experiencia *</label>
+                <label htmlFor="ins-experiencia">{t('extra.experience')}</label>
                 <select
                     id="ins-experiencia"
                     value={nivelExperiencia}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setNivelExperiencia(e.target.value)}
                 >
-                    <option value="Principiante">Principiante</option>
-                    <option value="Intermedio">Intermedio</option>
-                    <option value="Avanzado">Avanzado</option>
+                    <option value="Principiante">{t('extra.beginner')}</option>
+                    <option value="Intermedio">{t('extra.intermediate')}</option>
+                    <option value="Avanzado">{t('extra.advanced')}</option>
                 </select>
             </div>
 
-            {mostrarAdvertenciaSeguridad && (
-                <div
-                    className="aviso-medico"
-                    style={{ backgroundColor: '#fff3cd', color: '#856404', padding: '10px', borderRadius: '6px', marginBottom: '1rem' }}
-                    role="alert"
-                >
-                    <strong>Advertencia de Seguridad:</strong> La ruta "{rutaActual?.nombre || 'seleccionada'}" es de alta dificultad y no se recomienda para nivel principiante sin un guía certificado.
+            {inscripcionBloqueada && (
+                <div id="ins-aviso-seguridad" className="aviso-seguridad" role="alert">
+                    <strong>{t('extra.safetyTitle')}</strong> {t('extra.safety', { name: rutaActual ? textosRuta(rutaActual, idioma).nombre : '' })}
                 </div>
             )}
 
             <div className="campo-grupo">
-                <label htmlFor="ins-cupos">Número de cupos (1 a 5) *</label>
+                <label htmlFor="ins-cupos">{t('inscription.spots')}</label>
                 <input
                     type="number"
                     id="ins-cupos"
@@ -244,7 +252,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAceptaTerminos(e.target.checked)}
                 />
                 <label htmlFor="ins-terminos" style={{ marginBottom: 0 }}>
-                    Acepto los términos y condiciones de la ruta *
+                    {t('extra.acceptTerms')}
                 </label>
             </div>
             {errores.aceptaTerminos && <span className="mensaje-error" role="alert">{errores.aceptaTerminos}</span>}
@@ -255,40 +263,34 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                     aria-expanded={mostrarTerminos}
                     className="btn-toggle-terminos"
                 >
-                    {mostrarTerminos ? '▲ Ocultar normativas y condiciones' : 'ℹ️ Ver normativas y restricciones de la ruta'}
+                    {t(mostrarTerminos ? 'extra.hideTerms' : 'extra.showTerms')}
                 </button>
             </div>
 
             {mostrarTerminos && (
                 <div className="panel-terminos-desplegable" role="region" aria-live="polite">
-                    <h4>Normativas de la Ruta y Exoneración de Responsabilidad</h4>
+                    <h4>{t('extra.termsTitle')}</h4>
                     <ul>
-                        <li>
-                             <strong>Prohibido el ingreso de mascotas:</strong> Para resguardar la fauna silvestre nativa (Normativa CONAF).
-                        </li>
-                        <li>
-                             <strong>Prohibido encender fuego:</strong> Queda estrictamente prohibido hacer fogatas o usar fuego abierto en todo el trayecto.
-                        </li>
-                        <li>
-                             <strong>Equipamiento obligatorio:</strong> Calzado con agarre para trekking, agua mínima (1.5L) y protección solar.
-                        </li>
-                        <li>
-                             <strong>Política "No Deje Rastro":</strong> Todo residuo generado debe regresar con el visitante.
-                        </li>
-                        <li>
-                             <strong>Deslinde de responsabilidad:</strong> EcoRuta es una plataforma comunitaria e informativa. La participación en actividades al aire libre se realiza bajo la propia responsabilidad del usuario. La administración no se responsabiliza por extravíos o accidentes derivados de la imprudencia o condiciones climáticas imprevistas.
-                        </li>
+                        {[1, 2, 3, 4, 5].map(n => (
+                            <li key={n}>
+                                <strong>{t(`extra.term${n}Title`)}</strong> {t(`extra.term${n}`)}
+                            </li>
+                        ))}
                     </ul>
                 </div>
             )}
             <button
                 type="submit"
                 className="btn-submit"
-                disabled={cargando || origen === 'respaldo'}
+                disabled={cargando || origen === 'respaldo' || inscripcionBloqueada}
+                aria-describedby={inscripcionBloqueada ? 'ins-aviso-seguridad' : undefined}
                 style={{ marginTop: '1rem' }}
-                title={origen === 'respaldo' ? 'Inscripciones no disponibles en modo respaldo local' : undefined}
+                title={origen === 'respaldo' ? t('extra.unavailable') : undefined}
             >
-                {cargando ? 'Enviando...' : origen === 'respaldo' ? 'Inscripciones no disponibles sin API' : 'Confirmar Inscripción'}
+                {t(cargando ? 'extra.sending'
+                    : origen === 'respaldo' ? 'extra.unavailable'
+                    : inscripcionBloqueada ? 'extra.notAllowed'
+                    : 'inscription.submit')}
             </button>
 
             {mensajeExito && (
