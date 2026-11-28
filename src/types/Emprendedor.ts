@@ -4,6 +4,7 @@ export interface Emprendedor {
     id: number;
     nombre: string;
     descripcion: string;
+    descripcionEn?: string;
     rubro?: string;
     comuna?: string;
     ubicacion: string;

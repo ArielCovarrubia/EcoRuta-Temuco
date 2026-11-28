@@ -1,18 +1,14 @@
 import type { Emprendedor } from '../types/Emprendedor';
 
-const API_BASE_URL = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) || '';
+import { recurso } from '../utils/recursos';
 
 /**
  * Obtiene los emprendimientos publicados desde la API o catálogo local (HU-17 / RN-02).
  */
 export async function obtenerEmprendedoresApi(): Promise<Emprendedor[]> {
     const endpoints = [
-        'https://6719b4567fc4c5ff8f4dc79c.mockapi.io/api/v1/emprendedores', // MockAPI remota oficial HU-17
-        `${API_BASE_URL}/api/v1/emprendedores`,
-        `${API_BASE_URL}/api/emprendedores`,
-        './api/emprendedores.json',
-        '/api/emprendedores.json',
-        'public/api/emprendedores.json'
+        'https://6ad90babf89c5702ed9a6190.mockapi.io/emprendedores', // MockAPI (HU-17)
+        recurso('api/emprendedores.json') // Respaldo local (RN-05)
     ];
 
     for (const url of endpoints) {
