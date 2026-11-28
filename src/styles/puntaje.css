@@ -1,0 +1,12 @@
+.calculadora { max-width: 760px; margin: 2rem auto; padding: 2rem; background: #fff; color: #183b2b; border-radius: 1rem; box-shadow: 0 8px 28px #183b2b18; }
+.calculadora fieldset { border: 0; border-top: 1px solid #d9e3d9; margin: 0; padding: 1rem 0; display: grid; grid-template-columns: 1fr minmax(8rem, 12rem); gap: 1rem; align-items: center; }
+.calculadora label { font-weight: 600; }
+.calculadora select, .calculadora button { font: inherit; padding: .65rem .8rem; border: 1px solid #738779; border-radius: .4rem; }
+.calculadora button { margin-top: 1rem; background: #17633e; color: #fff; border: 0; font-weight: 700; cursor: pointer; }
+.calculadora button:focus-visible, .calculadora select:focus-visible { outline: 3px solid #e4a82c; outline-offset: 2px; }
+.calculadora .resultado { margin-top: 1.5rem; border-radius: .5rem; font-weight: 700; }
+.calculadora .resultado:not(:empty) { padding: 1rem; }
+.calculadora .estado-aprobado { background: #e5f5e9; color: #155b2c; }
+.calculadora .estado-pendiente { background: #fff4d6; color: #684d00; }
+.calculadora .estado-rechazado { background: #fce8e6; color: #8a2118; }
+@media (max-width: 480px) { .calculadora fieldset { grid-template-columns: 1fr; gap: .5rem; } }

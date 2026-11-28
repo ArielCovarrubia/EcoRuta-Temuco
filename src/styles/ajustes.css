@@ -1,0 +1,164 @@
+/* La regla original centra la 5.ª tarjeta; solo corresponde cuando es la última. */
+.cartas-img .carta:nth-child(5):not(:last-child) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+}
+
+.modal-cuerpo .btn-ciudad {
+    margin-top: 1rem;
+}
+
+/* Aviso que impide inscribirse (principiante en ruta difícil) */
+.aviso-seguridad {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #e0b84c;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 1rem;
+}
+
+.tarjeta-formulario .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+body.modo-oscuro .aviso-seguridad {
+    background-color: #3d3312;
+    color: #ffe69c;
+    border-color: #b8912e;
+}
+
+body.alto-contraste .aviso-seguridad {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+/* ------------------------------------------------------------------
+   Filtros en modo oscuro.
+   Va antes del alto contraste para que este gane si ambos están activos.
+   ------------------------------------------------------------------ */
+body.modo-oscuro .contenedor-buscador {
+    background-color: #243329;
+    border-color: #45614c;
+}
+
+body.modo-oscuro .grupo-filtro label,
+body.modo-oscuro .filtros-activos-titulo {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .grupo-filtro select {
+    background-color: #17221b;
+    color: #edf5ee;
+    border-color: #8ba892;
+}
+
+body.modo-oscuro .filtros-activos {
+    border-top-color: #45614c;
+}
+
+body.modo-oscuro .chip-filtro {
+    background-color: #17221b;
+    color: #b8e0b8;
+    border-color: #8ba892;
+}
+
+body.modo-oscuro .chip-quitar {
+    background-color: #b8e0b8;
+    color: #17221b;
+}
+
+body.modo-oscuro .chip-quitar:hover,
+body.modo-oscuro .chip-quitar:focus-visible {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+body.modo-oscuro .mensaje-no-resultados {
+    background-color: #3d3312;
+    color: #ffe69c;
+    border-color: #b8912e;
+}
+
+/* ------------------------------------------------------------------
+   Filtros en alto contraste (completa las reglas del sitio original)
+   ------------------------------------------------------------------ */
+body.alto-contraste .contenedor-buscador .formulario-filtros {
+    border: none !important;
+}
+
+body.alto-contraste .grupo-filtro label,
+body.alto-contraste .filtros-activos-titulo {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .btn-limpiar {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste .btn-limpiar:hover,
+body.alto-contraste .btn-limpiar:focus-visible {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+body.alto-contraste .grupo-filtro select:focus-visible,
+body.alto-contraste .btn-limpiar:focus-visible,
+body.alto-contraste .chip-quitar:focus-visible {
+    outline: 3px solid #ffffff !important;
+    outline-offset: 2px;
+}
+
+body.alto-contraste .chip-quitar:hover,
+body.alto-contraste .chip-quitar:focus-visible {
+    background-color: #ffffff !important;
+}
+
+body.alto-contraste .mensaje-no-resultados {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}
+
+/* Listas desplegables del formulario de inscripción en ambos modos */
+body.modo-oscuro .tarjeta-formulario .campo-grupo select {
+    background-color: #17221b;
+    color: #edf5ee;
+    border: 1px solid #8ba892;
+}
+
+body.alto-contraste .tarjeta-formulario .campo-grupo select {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1.5px solid #ffff00;
+}
+
+/* Preferencias de cookies: botón del menú y panel en ambos modos */
+#btn-preferencias-cookies {
+    margin-top: 1rem;
+    width: 100%;
+}
+
+body.modo-oscuro .contenido-cookies,
+body.modo-oscuro #panel-preferencias {
+    background: #243329;
+    color: #edf5ee;
+    border-color: #8ba892;
+}
+
+body.alto-contraste .contenido-cookies,
+body.alto-contraste #panel-preferencias {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .contenido-cookies p,
+body.alto-contraste #panel-preferencias p {
+    color: #ffffff;
+}
