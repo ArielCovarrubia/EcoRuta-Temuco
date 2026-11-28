@@ -31,6 +31,7 @@ export interface Ruta {
     horasSenderismo: number;
     fechaInicio: string;
     horaInicio: string;
+    horario?: string; // Atención habitual, si no hay una salida con fecha
     ubicacionInicio: Ubicacion;
     ubicacionFin: Ubicacion;
     atractivos: string[];

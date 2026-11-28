@@ -35,6 +35,75 @@
     "urlDetalle": "paginas extra/ruta-temuco.html"
   },
   {
+    "id": 3,
+    "nombre": "Parque Nacional Huerquehue",
+    "comuna": "Temuco",
+    "imagen": "assets/imagenes/paque-huerquehue.webp",
+    "altImagen": "Sendero Los Lagos en Parque Nacional Huerquehue",
+    "descripcionBreve": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
+    "descripcionCompleta": "Área protegida de CONAF a unos 35 km de Pucón, por el camino a Caburgua. El sendero Los Lagos sube desde el lago Tinquilco entre bosque de coigües y araucarias hasta una serie de lagos de altura.",
+    "descripcion": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
+    "dificultad": "Media",
+    "tipoActividad": "Trekking",
+    "distanciaKm": 12.0,
+    "horasSenderismo": 5.5,
+    "fechaInicio": "2026-11-20",
+    "horaInicio": "08:30",
+    "ubicacionInicio": {
+      "nombre": "Acceso CONAF Lago Tinquilco",
+      "latitud": -39.1558,
+      "longitud": -71.7242
+    },
+    "ubicacionFin": {
+      "nombre": "Lago Chico y Laguna Verde",
+      "latitud": -39.1385,
+      "longitud": -71.7103
+    },
+    "atractivos": [
+      "Lago Tinquilco",
+      "Sendero Los Lagos",
+      "Saltos de agua",
+      "Araucarias milenarias",
+      "Vista al volcán Villarrica"
+    ],
+    "estado": "Publicado",
+    "puntajeSustentable": 12
+  },
+  {
+    "id": 12,
+    "nombre": "Reserva Nacional Malalcahuello",
+    "comuna": "Temuco",
+    "imagen": "assets/imagenes/reserva-malalcahuello.webp",
+    "altImagen": "Volcán nevado con laderas de tierra volcánica bajo un cielo despejado",
+    "descripcionBreve": "Camina por un sendero ecológico rodeado de flora y fauna nativa.",
+    "descripcionCompleta": "Espectacular sendero entre escoriales volcánicos y bosques nativos a los pies del volcán Lonquimay.",
+    "descripcion": "Camina por un sendero ecológico rodeado de flora y fauna nativa.",
+    "dificultad": "Media",
+    "tipoActividad": "Senderismo",
+    "distanciaKm": 0,
+    "horasSenderismo": 4,
+    "fechaInicio": "",
+    "horaInicio": "09:00",
+    "horario": "Miércoles a Domingo - 09:00",
+    "ubicacionInicio": {
+      "nombre": "Comuna de Curacautín / Ruta internacional",
+      "latitud": 0,
+      "longitud": 0
+    },
+    "ubicacionFin": {
+      "nombre": "Comuna de Curacautín / Ruta internacional",
+      "latitud": 0,
+      "longitud": 0
+    },
+    "atractivos": [
+      "Cráter Navidad",
+      "Bosque de Araucarias",
+      "Vistas al Volcán Lonquimay"
+    ],
+    "estado": "Publicado",
+    "puntajeSustentable": 0
+  },
+  {
     "id": 2,
     "nombre": "Isla Cautín",
     "comuna": "Temuco",
@@ -68,39 +137,38 @@
     "puntajeSustentable": 10
   },
   {
-    "id": 3,
-    "nombre": "Parque Nacional Huerquehue",
-    "comuna": "Pucón",
-    "imagen": "assets/imagenes/paque-huerquehue.webp",
-    "altImagen": "Sendero Los Lagos en Parque Nacional Huerquehue",
-    "descripcionBreve": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
-    "descripcionCompleta": "Área protegida de CONAF a unos 35 km de Pucón, por el camino a Caburgua. El sendero Los Lagos sube desde el lago Tinquilco entre bosque de coigües y araucarias hasta una serie de lagos de altura.",
-    "descripcion": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
-    "dificultad": "Media",
-    "tipoActividad": "Trekking",
-    "distanciaKm": 12.0,
-    "horasSenderismo": 5.5,
-    "fechaInicio": "2026-11-20",
-    "horaInicio": "08:30",
+    "id": 13,
+    "nombre": "Monumento Cerro Ñielol",
+    "comuna": "Temuco",
+    "imagen": "assets/imagenes/monumento-cerro-nielol.webp",
+    "altImagen": "Esculturas de madera con árboles nativos por detrás",
+    "descripcionBreve": "Conoce la historia y la cultura de Temuco en este emblemático monumento.",
+    "descripcionCompleta": "Sitio de alto valor histórico y cultural mapuche, donde se ubican los Chemamüll y el hito del parlamento de 1881.",
+    "descripcion": "Conoce la historia y la cultura de Temuco en este emblemático monumento.",
+    "dificultad": "Fácil",
+    "tipoActividad": "Cultura y Patrimonio",
+    "distanciaKm": 0,
+    "horasSenderismo": 1,
+    "fechaInicio": "",
+    "horaInicio": "09:00",
+    "horario": "Martes a Domingo - 09:00",
     "ubicacionInicio": {
-      "nombre": "Acceso CONAF Lago Tinquilco",
-      "latitud": -39.1558,
-      "longitud": -71.7242
+      "nombre": "Cumbre Cerro Ñielol, Temuco",
+      "latitud": 0,
+      "longitud": 0
     },
     "ubicacionFin": {
-      "nombre": "Lago Chico y Laguna Verde",
-      "latitud": -39.1385,
-      "longitud": -71.7103
+      "nombre": "Cumbre Cerro Ñielol, Temuco",
+      "latitud": 0,
+      "longitud": 0
     },
     "atractivos": [
-      "Lago Tinquilco",
-      "Sendero Los Lagos",
-      "Saltos de agua",
-      "Araucarias milenarias",
-      "Vista al volcán Villarrica"
+      "Esculturas Chemamüll",
+      "Bosque Nativo",
+      "Hito Histórico de Paz"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 12
+    "puntajeSustentable": 0
   },
   {
     "id": 4,
@@ -365,5 +433,73 @@
     ],
     "estado": "Publicado",
     "puntajeSustentable": 11
+  },
+  {
+    "id": 14,
+    "nombre": "Termas Geométricas",
+    "comuna": "Villarrica",
+    "imagen": "assets/imagenes/termas-geometricas.webp",
+    "altImagen": "Pasarelas de madera entre pozas termales rojas rodeadas de vegetación",
+    "descripcionBreve": "Recorre pasarelas de madera entre pozas termales en un entorno natural único.",
+    "descripcionCompleta": "Santuario termal en medio de una quebrada nativa, articulado por pasarelas rojas de madera rodeadas de vegetación exuberante.",
+    "descripcion": "Recorre pasarelas de madera entre pozas termales en un entorno natural único.",
+    "dificultad": "Media",
+    "tipoActividad": "Termas",
+    "distanciaKm": 0,
+    "horasSenderismo": 4,
+    "fechaInicio": "",
+    "horaInicio": "10:00",
+    "horario": "Todos los días - 10:00",
+    "ubicacionInicio": {
+      "nombre": "Fundo Coñaripe / Panguipulli cerca de Villarrica",
+      "latitud": 0,
+      "longitud": 0
+    },
+    "ubicacionFin": {
+      "nombre": "Fundo Coñaripe / Panguipulli cerca de Villarrica",
+      "latitud": 0,
+      "longitud": 0
+    },
+    "atractivos": [
+      "20 pozas termales",
+      "Pasarelas rojas",
+      "Cascada natural"
+    ],
+    "estado": "Publicado",
+    "puntajeSustentable": 0
+  },
+  {
+    "id": 15,
+    "nombre": "Mirador Bellavista",
+    "comuna": "Villarrica",
+    "imagen": "assets/imagenes/mirador-villarrica.webp",
+    "altImagen": "Mirador con vista panorámica del lago y el volcán desde un cerro cercano",
+    "descripcionBreve": "Disfruta de una vista panorámica completa del lago y el volcán desde las alturas.",
+    "descripcionCompleta": "Punto elevado en la zona alta de la ciudad que ofrece una vista panorámica despejada del Lago y el Volcán Villarrica.",
+    "descripcion": "Disfruta de una vista panorámica completa del lago y el volcán desde las alturas.",
+    "dificultad": "Media",
+    "tipoActividad": "Senderismo",
+    "distanciaKm": 0,
+    "horasSenderismo": 1,
+    "fechaInicio": "",
+    "horaInicio": "",
+    "horario": "Acceso libre 24/7",
+    "ubicacionInicio": {
+      "nombre": "Sector Bellavista, Villarrica",
+      "latitud": 0,
+      "longitud": 0
+    },
+    "ubicacionFin": {
+      "nombre": "Sector Bellavista, Villarrica",
+      "latitud": 0,
+      "longitud": 0
+    },
+    "atractivos": [
+      "Vista 360°",
+      "Fotografía de paisajes",
+      "Avistamiento del volcán"
+    ],
+    "estado": "Publicado",
+    "puntajeSustentable": 0
   }
 ]
