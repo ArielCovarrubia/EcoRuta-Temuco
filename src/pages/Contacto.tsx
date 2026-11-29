@@ -3,8 +3,8 @@ import type { FormEvent } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { useTitulo } from '../hooks/useTitulo';
 import { obtenerRutaAnterior } from '../router';
-import { recurso } from '../utils/recursos';
 import { COMPARTIR, CORREO, Icono, REDES, TELEFONO, UBICACION } from '../components/Iconos';
+import Imagen from '../components/Imagen';
 
 type Campo = 'nombre' | 'email' | 'mensaje';
 type Valores = Record<Campo, string>;
@@ -116,7 +116,7 @@ function Contacto() {
             )}
 
             <section className="baner" aria-label={t('a11y.banner')}>
-                <img src={recurso('assets/imagenes/contacto.webp')} alt={t('contactPage.bannerAlt')} className="baner-img" loading="lazy" />
+                <Imagen camino="assets/imagenes/contacto.webp" alt={t('contactPage.bannerAlt')} className="baner-img" sizes="(min-width: 1360px) 1320px, 100vw" prioridad />
                 <div className="contenido-baner">
                     <h2 id="titulo-baner">{t('contactPage.title')}</h2>
                     <p>{t('contact.intro')}</p>
@@ -151,7 +151,7 @@ function Contacto() {
             <section className="destacado" aria-labelledby="titulo-destacado-contacto">
                 <h2 id="titulo-destacado-contacto">{t('contactPage.businessTitle')}</h2>
                 <article className="carta-horizontal">
-                    <img src={recurso('assets/imagenes/araucania.webp')} alt={t('contactPage.businessAlt')} loading="lazy" />
+                    <Imagen camino="assets/imagenes/araucania.webp" alt={t('contactPage.businessAlt')} sizes="(max-width: 600px) 100vw, 85px" />
                     <div className="contenido-carta">
                         <h3>{t('contactPage.businessCardTitle')}</h3>
                         <p>{t('contactPage.businessCardText')}</p>

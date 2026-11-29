@@ -1,6 +1,6 @@
 import { useIdioma } from '../i18n/IdiomaContext';
 import { useTitulo } from '../hooks/useTitulo';
-import { recurso } from '../utils/recursos';
+import Imagen from '../components/Imagen';
 
 function Sustentabilidad() {
     const { t } = useIdioma();
@@ -16,7 +16,7 @@ function Sustentabilidad() {
     return (
         <main>
             <section className="baner" aria-label={t('a11y.banner')}>
-                <img src={recurso('assets/imagenes/araucania.webp')} alt={t('sustainability.bannerAlt')} className="baner-img" loading="lazy" />
+                <Imagen camino="assets/imagenes/araucania.webp" alt={t('sustainability.bannerAlt')} className="baner-img" sizes="(min-width: 1360px) 1320px, 100vw" prioridad />
                 <div className="contenido-baner">
                     <h2 id="titulo-baner">{t('sustainability.title')}</h2>
                     <p>{t('sustainability.intro')}</p>
