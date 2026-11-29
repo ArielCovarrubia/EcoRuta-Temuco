@@ -1,5 +1,6 @@
 import type { EstadoClima } from '../hooks/useClima';
 import { useIdioma } from '../i18n/IdiomaContext';
+import { Trazo } from './Iconos';
 
 function InfoClima({ clima }: { clima: EstadoClima }) {
     const { idioma, t } = useIdioma();
@@ -31,7 +32,7 @@ function InfoClima({ clima }: { clima: EstadoClima }) {
 
     return (
         <div className="info-clima">
-            <h4>{t('weather.title')}</h4>
+            <h4><Trazo nombre="sol" />{t('weather.title')}</h4>
             {filas.map(([clave, valor]) => (
                 <p key={clave}><strong>{t(clave)}:</strong> {valor}</p>
             ))}

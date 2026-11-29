@@ -26,3 +26,35 @@ export const REDES = [
     { nombre: 'Instagram', url: 'https://www.instagram.com/ecoruta2026/', icono: INSTAGRAM, pie: 'footer.instagram', menu: 'header.instagramLabel' },
     { nombre: 'X', url: 'https://x.com/EcoRuta2026', icono: X, pie: 'footer.x', menu: 'header.xLabel' }
 ];
+
+/** Iconos de línea propios (heredan el color del texto). */
+const TRAZOS = {
+    hoja: 'M20 4C10 4 5 9 5 15c0 1.5.4 2.9 1 4 8 1 14-4 14-15zM5 21c2-6 6-9 10-11',
+    correo: 'M3 6h18v12H3zM3 7l9 6 9-6',
+    telefono: 'M6 3h3l2 5-2.5 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z',
+    galleta: 'M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 10h.01M9 15h.01M14 14h.01M12.5 11h.01',
+    globo: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+    reloj: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+    cronometro: 'M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 10v4l2.5 1.500M9 2h6M12 2v4',
+    distancia: 'M6 19a2 2 0 1 0 0-.01M18 5a2 2 0 1 0 0-.01M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8',
+    montana: 'M3 20l7-13 4 7 2-3 5 9z',
+    sol: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.500M17.5 17.500L19 19M5 19l1.5-1.500M17.5 6.500L19 5',
+    info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01',
+    gota: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+    viento: 'M3 8h10a2.5 2.5 0 1 0-2.5-2.500M3 12h15a2.5 2.5 0 1 1-2.5 2.500M3 16h7',
+    visto: 'M5 12.500l4.5 4.500L19 7.5',
+    reiniciar: 'M4 12a8 8 0 1 0 2.5-5.800M4 4v5h5',
+    pin: 'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+    foto: 'M3 7h4l2-3h6l2 3h4v13H3zM12 10a3.5 3.5 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',
+    destello: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4'
+};
+
+export type NombreTrazo = keyof typeof TRAZOS;
+
+export function Trazo({ nombre }: { nombre: NombreTrazo }) {
+    return (
+        <svg className="trazo" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d={TRAZOS[nombre]} />
+        </svg>
+    );
+}
