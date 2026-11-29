@@ -1,4 +1,4 @@
-import type { Ruta, FiltrosRuta } from '../types/ruta.ts';
+import type { Ruta, FiltrosRuta, Ubicacion } from '../types/ruta.ts';
 
 /**
  * Normaliza textos para comparar sin distinguir mayúsculas ni tildes (Resuelve BUG-12).
@@ -9,6 +9,11 @@ export function normalizarTexto(texto: string): string {
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase()
         .trim();
+}
+
+/** Algunas rutas todavía no tienen coordenadas medidas (quedan en 0, 0). */
+export function tieneCoordenadas(ubicacion: Ubicacion): boolean {
+    return ubicacion.latitud !== 0 || ubicacion.longitud !== 0;
 }
 
 /**
