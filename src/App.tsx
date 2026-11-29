@@ -38,7 +38,7 @@ function usePagina() {
         if (cargando) {
             return {
                 titulo: 'EcoRuta',
-                pagina: <main><p role="status" className="mensaje-cargando-api">{t('extra.loadingRoutes')}</p></main>
+                pagina: <main className="pagina-cargando"><p role="status" className="mensaje-cargando-api">{t('extra.loadingRoutes')}</p></main>
             };
         }
         const encontrada = rutas.find(r => r.id === Number(detalle[1]));

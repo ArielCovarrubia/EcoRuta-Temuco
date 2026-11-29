@@ -8,6 +8,8 @@ import { ProveedorFavoritos } from './context/FavoritosContext';
 import '../css/style.css';
 import '../css/buscador.css';
 import './styles/ajustes.css';
+import './styles/diseno.css';
+import './styles/ciudad.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
