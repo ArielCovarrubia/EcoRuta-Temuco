@@ -48,9 +48,18 @@ Este comando instala las dependencias declaradas en `package.json`.
 npm run dev
 ```
 
-La aplicación estará disponible en:
+La aplicación estará disponible en http://localhost:5173/react.html. Para que las rutas lleguen desde la API, levántala en otra terminal (ver más abajo); si no responde, se usa el respaldo local.
 
-http://localhost:5173/react.html
+| Dirección | Página |
+|---|---|
+| `#/` | Inicio |
+| `#/temuco`, `#/pucon`, `#/villarrica` | Rutas por comuna (admite `?dificultad=…&actividad=…`) |
+| `#/ruta/:id` | Ficha de una ruta |
+| `#/contacto` | Contacto |
+| `#/sustentabilidad` | Criterios de sustentabilidad |
+| `#/herramientas/puntaje` | Calculadora interna |
+
+Los HTML de `paginas/` y los scripts de `js/` son la versión anterior: se mantienen sin cambios mientras se valida la versión en React.
 
 ### Compilar para producción
 

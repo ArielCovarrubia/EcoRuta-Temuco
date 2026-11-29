@@ -1,74 +1,46 @@
-
-import { useState } from 'react';
 import type { Ruta } from '../types/ruta';
+import { useIdioma } from '../i18n/IdiomaContext';
+import { textosRuta, traducirValor } from '../i18n/rutas';
+import { useClimaRuta } from '../hooks/useClimaRuta';
+import BotonFavorito from './BotonFavorito';
+import ChipClima from './ChipClima';
+import Imagen from './Imagen';
+import { claseNivel } from './ResumenRuta';
 
 interface TarjetaRutaProps {
     ruta: Ruta;
+    alAbrir: (ruta: Ruta) => void;
 }
 
-function obtenerFavoritos(): number[] {
-    try {
-        const guardados = localStorage.getItem('favoritos');
-        return guardados ? JSON.parse(guardados) : [];
-    } catch {
-        return [];
-    }
-}
-
-function TarjetaRuta({ ruta }: TarjetaRutaProps) {
-    const [esFavorita, setEsFavorita] = useState(() =>
-        obtenerFavoritos().includes(ruta.id)
-    );
-
-    function alternarFavorito() {
-        const favoritos = obtenerFavoritos();
-
-        let nuevosFavoritos: number[];
-
-        if (favoritos.includes(ruta.id)) {
-            nuevosFavoritos = favoritos.filter(id => id !== ruta.id);
-        } else {
-            nuevosFavoritos = [...favoritos, ruta.id];
-        }
-
-        localStorage.setItem('favoritos', JSON.stringify(nuevosFavoritos));
-        setEsFavorita(!esFavorita);
-    }
+/** Tarjeta fotográfica: toda ella abre la ventana; el botón sirve además para el teclado. */
+function TarjetaRuta({ ruta, alAbrir }: TarjetaRutaProps) {
+    const { idioma, t } = useIdioma();
+    const texto = textosRuta(ruta, idioma);
+    const { clima } = useClimaRuta(ruta);
 
     return (
-        <article className="carta">
+        <article className="carta" onClick={() => alAbrir(ruta)}>
+            <div className="carta-foto">
+                <Imagen className="ruta-img" camino={ruta.imagen} alt={texto.alt} sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw" />
+                <ChipClima clima={clima} />
+                <BotonFavorito id={ruta.id} />
+            </div>
+            <h3>{texto.nombre}</h3>
+            <p className={`carta-datos ${claseNivel(ruta.dificultad)}`}>
+                <span className="punto-nivel" aria-hidden="true" />
+                <span className="sr-only">{t('modal.difficulty')} </span>
+                {traducirValor(ruta.dificultad, t)}
+                {ruta.distanciaKm > 0 && ` · ${ruta.distanciaKm} km`}
+            </p>
+            <p className="carta-resumen">{texto.breve}</p>
             <button
                 type="button"
-                className={`btn-favorito ${esFavorita ? 'activo' : ''}`}
-                onClick={alternarFavorito}
-                aria-label={esFavorita
-                    ? `Quitar ${ruta.nombre} de favoritos`
-                    : `Agregar ${ruta.nombre} a favoritos`}
-                aria-pressed={esFavorita}
+                className="carta-accion"
+                aria-haspopup="dialog"
+                onClick={e => { e.stopPropagation(); e.currentTarget.focus(); alAbrir(ruta); }}
             >
-                {esFavorita ? '♥' : '♡'}
+                {t('extra.viewAndBook')}<span className="sr-only">: {texto.nombre}</span>
             </button>
-
-            <img
-                className="ruta-img"
-                src={`/${ruta.imagen}`}
-                alt={ruta.nombre}
-                loading="lazy"
-            />
-
-            <div>
-                <h3>{ruta.nombre}</h3>
-                <p>{ruta.descripcion}</p>
-                <p>
-                    <strong>Comuna:</strong> {ruta.comuna}
-                </p>
-                <p>
-                    <strong>Dificultad:</strong> {ruta.dificultad}
-                </p>
-                <p>
-                    <strong>Actividad:</strong> {ruta.tipoActividad}
-                </p>
-            </div>
         </article>
     );
 }

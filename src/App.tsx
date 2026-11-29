@@ -1,95 +1,73 @@
+import { useEffect } from 'react';
+import { useUbicacion } from './router';
+import { useRutas } from './context/RutasContext';
+import { useIdioma } from './i18n/IdiomaContext';
+import { COMUNAS } from './utils/comunas';
+import { normalizarTexto } from './utils/rutas';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import AvisoCookies from './components/AvisoCookies';
+import Emergencia from './components/Emergencia';
+import Inicio from './pages/Inicio';
+import Ciudad from './pages/Ciudad';
+import DetalleRuta from './pages/DetalleRuta';
+import Contacto from './pages/Contacto';
+import Sustentabilidad from './pages/Sustentabilidad';
+import Puntaje from './pages/Puntaje';
+import NoEncontrada from './pages/NoEncontrada';
 
-import { useEffect, useState } from 'react';
-import { obtenerRutasApi } from './services/rutasService.ts';
-import type { Ruta } from './types/ruta.ts';
-import ListaRutas from './components/ListaRutas';
-import MenuLateral from './components/MenuLateral';
-import { FormularioInscripcion } from './components/FormularioInscripcion';
+/** Decide qué página mostrar y qué título lleva la cabecera. */
+function usePagina() {
+    const { ruta } = useUbicacion();
+    const { rutas, cargando } = useRutas();
+    const { t } = useIdioma();
+
+    if (ruta === '/') return { titulo: 'EcoRuta Araucanía', pagina: <Inicio /> };
+
+    const comuna = COMUNAS.find(c => ruta === `/${c.clave}`);
+    if (comuna) {
+        return { titulo: `EcoRuta ${comuna.nombre}`, pagina: <Ciudad key={comuna.clave} comuna={comuna} /> };
+    }
+
+    if (ruta === '/contacto') return { titulo: 'EcoRuta Contacto', pagina: <Contacto /> };
+    if (ruta === '/sustentabilidad') return { titulo: 'EcoRuta Sustentabilidad', pagina: <Sustentabilidad /> };
+    if (ruta === '/herramientas/puntaje') return { titulo: 'EcoRuta', pagina: <Puntaje /> };
+
+    const detalle = ruta.match(/^\/ruta\/(\d+)$/);
+    if (detalle) {
+        if (cargando) {
+            return {
+                titulo: 'EcoRuta',
+                pagina: <main className="pagina-cargando"><p role="status" className="mensaje-cargando-api">{t('extra.loadingRoutes')}</p></main>
+            };
+        }
+        const encontrada = rutas.find(r => r.id === Number(detalle[1]));
+        if (encontrada) {
+            const nombre = COMUNAS.find(c => c.clave === normalizarTexto(encontrada.comuna))?.nombre;
+            return {
+                titulo: nombre ? `EcoRuta ${nombre}` : 'EcoRuta',
+                pagina: <DetalleRuta key={encontrada.id} ruta={encontrada} />
+            };
+        }
+        return { titulo: 'EcoRuta', pagina: <NoEncontrada mensaje="extra.routeNotFound" /> };
+    }
+
+    return { titulo: 'EcoRuta', pagina: <NoEncontrada mensaje="extra.notFoundText" /> };
+}
 
 function App() {
-    const [rutas, setRutas] = useState<Ruta[]>([]);
-    const [origen, setOrigen] = useState<'api' | 'respaldo' | null>(null);
-    const [cargando, setCargando] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
+    const { ruta } = useUbicacion();
+    const { titulo, pagina } = usePagina();
 
-    useEffect(() => {
-        let isMounted = true;
-
-        obtenerRutasApi()
-            .then(({ rutas: data, origen: source }) => {
-                if (!isMounted) return;
-                setRutas(data);
-                setOrigen(source);
-                setCargando(false);
-            })
-            .catch((err) => {
-                if (!isMounted) return;
-                console.error('Error al cargar rutas desde la API:', err);
-                setError('No fue posible cargar las rutas desde el servidor.');
-                setCargando(false);
-            });
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
+    useEffect(() => { window.scrollTo(0, 0); }, [ruta]);
 
     return (
         <>
-            <header>
-                <h1>EcoRuta</h1>
-                <MenuLateral />
-            </header>
-
-            <main>
-                <h2>Rutas de EcoRuta</h2>
-                <p>Descubre las rutas disponibles de nuestra plataforma.</p>
-
-                {!cargando && !error && origen && (
-                    <div className="contenedor-badge-api">
-                        <span className={origen === 'api' ? 'badge-api-conectada' : 'badge-api-respaldo'}>
-                            <span aria-hidden="true">{origen === 'api' ? '🟢' : '🟡'}</span>{' '}
-                            {origen === 'api'
-                                ? `API conectada: ${rutas.length} rutas cargadas`
-                                : `Usando respaldo local: ${rutas.length} rutas cargadas`}
-                        </span>
-                    </div>
-                )}
-
-                {cargando && (
-                    <p role="status" className="mensaje-cargando-api">
-                        Cargando rutas desde la API...
-                    </p>
-                )}
-
-                {error && (
-                    <p role="alert" className="mensaje-error-api">
-                        {error}
-                    </p>
-                )}
-
-                {!cargando && !error && (
-                    <>
-                        {rutas.length > 0 ? (
-                            <>
-                                <ListaRutas rutas={rutas} />
-                                <section aria-labelledby="seccion-inscripcion-titulo" style={{ marginTop: '2.5rem' }}>
-                                    <h3 id="seccion-inscripcion-titulo">Inscripción rápida a rutas</h3>
-                                    <FormularioInscripcion
-                                        rutas={rutas}
-                                        rutaIdInicial={rutas[0]?.id}
-                                        origen={origen}
-                                    />
-                                </section>
-                            </>
-                        ) : (
-                            <p role="status" className="mensaje-sin-resultados">
-                                No encontramos rutas disponibles. Intenta nuevamente más tarde.
-                            </p>
-                        )}
-                    </>
-                )}
-            </main>
+            <Header titulo={titulo} esInicio={ruta === '/'} />
+            {pagina}
+            <Footer />
+            <Emergencia />
+            <AvisoCookies />
         </>
     );
 }

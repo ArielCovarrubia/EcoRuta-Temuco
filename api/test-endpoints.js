@@ -3,6 +3,15 @@ import app from './dist/server.js';
 const PORT = 3001;
 const BASE = `http://127.0.0.1:${PORT}`;
 
+function fechaRelativa(dias) {
+    const d = new Date();
+    d.setDate(d.getDate() + dias);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+}
+
 async function request(path, options = {}) {
     const url = `${BASE}${path}`;
     const res = await fetch(url, options);
@@ -115,7 +124,7 @@ async function run() {
                     correo: 'ariel.qa@ecoruta.cl',
                     telefono: '+56 9 1234 5678',
                     cantidadPersonas: 2,
-                    fechaSalida: '2026-11-25',
+                    fechaSalida: fechaRelativa(7),
                     nivelExperiencia: 'Intermedio',
                     aceptaCondiciones: true
                 })

@@ -1,0 +1,1315 @@
+/* ------------------------------------------------------------------
+   Diseño de la versión React según las guías del equipo.
+   Se carga después de ajustes.css. El sitio estático no lo usa.
+   ------------------------------------------------------------------ */
+:root {
+    --verde-oscuro: #1b4332;
+    --verde: #2b6142;
+    --verde-suave: #e5f1e8;
+    --rojo: #c1272d;
+    --crema: #f6f4ee;
+    --borde: #d5ded8;
+}
+
+.trazo {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+    vertical-align: -0.2em;
+}
+
+/* ==================================================================
+   Menú lateral
+   ================================================================== */
+#menu-accesibilidad {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    color: #1f2a24;
+    text-align: left;
+}
+
+#menu-accesibilidad .menu-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.35rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+#menu-accesibilidad .menu-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: var(--verde-oscuro);
+}
+
+#menu-accesibilidad .menu-titulo .trazo {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+#menu-accesibilidad #btn-cerrar-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 1.7rem;
+    font-weight: normal;
+    line-height: 1;
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+}
+
+#menu-accesibilidad .menu-cuerpo {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.1rem 1.35rem 1.5rem;
+}
+
+#menu-accesibilidad .seccion-accesibilidad,
+#menu-accesibilidad .seccion-contactos {
+    gap: 0.75rem;
+}
+
+#menu-accesibilidad h2 {
+    margin: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--verde);
+    color: var(--verde-oscuro);
+    font-size: 1.2rem;
+}
+
+#menu-accesibilidad .grupo-tamano-texto {
+    gap: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+#menu-accesibilidad legend,
+#menu-accesibilidad .selector-idioma > label {
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+#menu-accesibilidad .botones-tamano {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+#menu-accesibilidad .btn-tamano {
+    padding: 0.6rem 0.5rem;
+    border: 1px solid var(--verde);
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1f2a24;
+    font-weight: normal;
+    box-shadow: none;
+    transform: none;
+}
+
+#menu-accesibilidad .btn-tamano:hover {
+    background: var(--verde-suave);
+}
+
+#menu-accesibilidad .btn-tamano[aria-pressed="true"] {
+    background: var(--verde);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Interruptores de contraste y modo oscuro */
+#menu-accesibilidad .interruptor {
+    justify-content: space-between;
+    padding: 0.45rem 0;
+    cursor: pointer;
+}
+
+#menu-accesibilidad .interruptor + .interruptor {
+    border-top: 1px solid var(--borde);
+    padding-top: 0.85rem;
+}
+
+#menu-accesibilidad .interruptor input {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    border: none;
+    border-radius: 999px;
+    background: #8d959b;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#menu-accesibilidad .interruptor input::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+}
+
+#menu-accesibilidad .interruptor input:checked {
+    background: var(--verde);
+}
+
+#menu-accesibilidad .interruptor input:checked::after {
+    transform: translateX(20px);
+}
+
+#menu-accesibilidad .selector-idioma {
+    display: flex;
+    flex-direction: column;
+}
+
+.selector-con-icono {
+    position: relative;
+}
+
+.selector-con-icono .trazo {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#menu-accesibilidad .selector-con-icono select {
+    padding: 0.65rem 0.75rem 0.65rem 2.5rem;
+    border: 1px solid #b9c4bd;
+    border-radius: 9px;
+    background-color: #ffffff;
+    appearance: none;
+}
+
+/* Flecha propia: la nativa queda pegada al borde. Toma el color del texto en cada modo. */
+.selector-con-icono::after {
+    content: '';
+    position: absolute;
+    right: 1.1rem;
+    top: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+/* Contactos */
+#menu-accesibilidad .seccion-contactos p {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#menu-accesibilidad .seccion-contactos p .trazo {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+#menu-accesibilidad #enlace-contacto {
+    margin-top: 0.25rem;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+    font-weight: bold;
+    text-align: center;
+}
+
+#menu-accesibilidad #enlace-contacto:hover {
+    background: #cfe6d5;
+}
+
+#menu-accesibilidad .redes-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+#menu-accesibilidad .redes-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.redes-menu .red-facebook svg { color: #1877f2; }
+.redes-menu .red-instagram svg { color: #c13584; }
+
+/* Pie: cookies a la izquierda y emergencia a la derecha, sin superponerse */
+#menu-accesibilidad .menu-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--borde);
+}
+
+#menu-accesibilidad #btn-preferencias-cookies {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    flex-shrink: 1;
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    border: 1px solid var(--verde);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--verde-oscuro);
+    font-size: 0.82rem;
+    transform: none;
+}
+
+#menu-accesibilidad #btn-preferencias-cookies:hover {
+    background: var(--verde-suave);
+}
+
+#menu-accesibilidad #btn-emergencia-menu {
+    flex: none;
+    margin-left: auto;
+    padding: 0.65rem 1.1rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--rojo);
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transform: none;
+    cursor: pointer;
+}
+
+#menu-accesibilidad #btn-emergencia-menu:hover {
+    background: #9b1c22;
+}
+
+body.menu-abierto .btn-emergencia-sticky,
+body.menu-abierto .panel-emergencia {
+    display: none;
+}
+
+/* Menú en modo oscuro */
+body.modo-oscuro #menu-accesibilidad {
+    background: #1d2b22;
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .menu-cabecera,
+body.modo-oscuro #menu-accesibilidad .menu-pie,
+body.modo-oscuro #menu-accesibilidad .interruptor + .interruptor {
+    border-color: #45614c;
+}
+
+body.modo-oscuro #menu-accesibilidad .menu-titulo,
+body.modo-oscuro #menu-accesibilidad h2 {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro #menu-accesibilidad h2 {
+    border-color: #81c784;
+}
+
+body.modo-oscuro #menu-accesibilidad #btn-cerrar-menu {
+    background: #304536;
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .btn-tamano,
+body.modo-oscuro #menu-accesibilidad .selector-con-icono select {
+    background-color: #17221b;
+    color: #edf5ee;
+    border-color: #8ba892;
+}
+
+body.modo-oscuro #menu-accesibilidad .btn-tamano[aria-pressed="true"] {
+    background: #a5d6a7;
+    color: #10180f;
+}
+
+body.modo-oscuro #menu-accesibilidad .interruptor input:checked {
+    background: #4f9d69;
+}
+
+body.modo-oscuro #menu-accesibilidad #enlace-contacto {
+    background: #304536;
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .redes-menu a {
+    border-color: #45614c;
+}
+
+body.modo-oscuro #menu-accesibilidad .redes-menu a:hover {
+    background: #304536;
+}
+
+body.modo-oscuro .redes-menu .red-facebook svg { color: #6ba8ff; }
+body.modo-oscuro .redes-menu .red-instagram svg { color: #ee7bbd; }
+
+body.modo-oscuro #menu-accesibilidad #btn-preferencias-cookies {
+    background: transparent;
+    color: #edf5ee;
+    border: 1px solid #8ba892;
+}
+
+/* Menú en alto contraste */
+body.alto-contraste #menu-accesibilidad {
+    background: #000000 !important;
+}
+
+body.alto-contraste #menu-accesibilidad .menu-cabecera,
+body.alto-contraste #menu-accesibilidad .menu-pie,
+body.alto-contraste #menu-accesibilidad .interruptor + .interruptor,
+body.alto-contraste #menu-accesibilidad h2 {
+    border-color: #ffff00;
+}
+
+body.alto-contraste #menu-accesibilidad .menu-titulo,
+body.alto-contraste #menu-accesibilidad h2 {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste #menu-accesibilidad #btn-cerrar-menu,
+body.alto-contraste #menu-accesibilidad #btn-preferencias-cookies,
+body.alto-contraste #menu-accesibilidad #btn-emergencia-menu {
+    background: #000000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste #menu-accesibilidad .btn-tamano[aria-pressed="true"] {
+    background: #ffff00 !important;
+    color: #000000 !important;
+}
+
+body.alto-contraste #menu-accesibilidad .selector-con-icono select {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste #menu-accesibilidad .interruptor input {
+    background: #000000;
+    border: 2px solid #ffffff;
+}
+
+body.alto-contraste #menu-accesibilidad .interruptor input::after {
+    top: 1px;
+    left: 1px;
+}
+
+body.alto-contraste #menu-accesibilidad .interruptor input:checked {
+    background: #ffff00;
+    border-color: #ffff00;
+}
+
+body.alto-contraste #menu-accesibilidad .interruptor input:checked::after {
+    background: #000000;
+}
+
+body.alto-contraste .redes-menu svg {
+    color: inherit !important;
+}
+
+/* ==================================================================
+   Ventana de una ruta
+   ================================================================== */
+.modal-ruta .modal-encabezado {
+    padding-right: 3.25rem;
+}
+
+.modal-ruta .modal-encabezado h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--verde-oscuro);
+}
+
+.modal-ruta .modal-encabezado h2 .trazo {
+    width: 1.35em;
+    height: 1.35em;
+    color: var(--verde);
+}
+
+.modal-ruta #btn-favorito-modal {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    border: 1px solid var(--borde);
+    box-shadow: none;
+}
+
+.modal-ruta .modal-encabezado + .modal-cuerpo {
+    margin-top: 1rem;
+}
+
+.modal-ruta .modal-btn-cerrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    top: 1.35rem;
+    right: 0.9rem;
+    border-radius: 50%;
+    font-weight: normal;
+}
+
+.etiquetas-ruta .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.punto-nivel {
+    flex: none;
+    width: 0.65em;
+    height: 0.65em;
+    border-radius: 50%;
+    background: #2e9d4a;
+}
+
+.nivel-media .punto-nivel { background: #d99a00; }
+.nivel-dificil .punto-nivel { background: var(--rojo); }
+
+.datos-ruta div {
+    border-color: transparent;
+    background: var(--verde-suave);
+}
+
+.datos-ruta dt {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #4b5d52;
+}
+
+.datos-ruta dd {
+    font-weight: 600;
+}
+
+.columnas-ruta h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--verde-oscuro);
+}
+
+.atractivos li {
+    border-color: var(--borde);
+}
+
+/* Clima en dos columnas */
+.clima-de-ruta .info-clima {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.25rem;
+    padding: 1rem 1.15rem;
+}
+
+.info-clima h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.clima-de-ruta .info-clima h4,
+.clima-de-ruta .info-clima p:last-child {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.clima-de-ruta .info-clima p {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.clima-de-ruta .info-clima p:last-child {
+    margin-top: 0.25rem;
+    font-size: 0.72rem;
+}
+
+/* Formulario */
+.columnas-ruta .tarjeta-formulario h3 {
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-top: 0;
+}
+
+.tarjeta-formulario .campo-grupo .horario-opcion {
+    position: relative;
+    padding: 0;
+    border: none;
+}
+
+.tarjeta-formulario .campo-grupo .horario-opcion input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.horario-opcion span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    font-weight: normal;
+}
+
+.horario-opcion input:checked + span {
+    border-color: var(--verde);
+    background: var(--verde-suave);
+    box-shadow: inset 0 0 0 1px var(--verde);
+    font-weight: bold;
+}
+
+.btn-toggle-terminos {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: left;
+}
+
+.tarjeta-formulario .campo-grupo select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.tarjeta-formulario .btn-submit {
+    width: 100%;
+    border-radius: 999px;
+}
+
+.modal-cuerpo a.btn-ciudad {
+    border: 1.5px solid var(--verde);
+    background: transparent;
+    color: var(--verde-oscuro);
+}
+
+.modal-cuerpo a.btn-ciudad:hover,
+.modal-cuerpo a.btn-ciudad:focus-visible {
+    background: var(--verde);
+    color: #ffffff;
+}
+
+body.modo-oscuro .modal-ruta .modal-encabezado h2,
+body.modo-oscuro .modal-ruta .modal-encabezado h2 .trazo,
+body.modo-oscuro .columnas-ruta h3 {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .modal-ruta #btn-favorito-modal {
+    background: #1d2b22;
+    color: #cfd8d2;
+    border-color: #8ba892;
+}
+
+body.modo-oscuro .modal-ruta #btn-favorito-modal.activo {
+    color: #ff6b87;
+}
+
+body.modo-oscuro .datos-ruta dt {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .horario-opcion span {
+    border-color: #8ba892;
+}
+
+body.modo-oscuro .horario-opcion input:checked + span {
+    background: #a5d6a7;
+    color: #10180f;
+}
+
+body.modo-oscuro .modal-cuerpo a.btn-ciudad {
+    border-color: #8ba892;
+    color: #edf5ee;
+}
+
+body.alto-contraste .modal-ruta .modal-encabezado h2,
+body.alto-contraste .modal-ruta .modal-encabezado h2 .trazo {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .horario-opcion span {
+    border: 1.5px solid #ffff00;
+}
+
+body.alto-contraste .horario-opcion input:checked + span {
+    background: #ffff00;
+    color: #000000;
+}
+
+body.alto-contraste .modal-cuerpo a.btn-ciudad {
+    border: 2px solid #ffff00;
+    background: #000000;
+}
+
+body.alto-contraste .modal-cuerpo a.btn-ciudad:hover,
+body.alto-contraste .modal-cuerpo a.btn-ciudad:focus-visible {
+    background: #ffff00 !important;
+    color: #000000 !important;
+}
+
+@media (min-width: 1100px) {
+    .modal-ruta .modal-btn-cerrar {
+        top: 2.1rem;
+        right: 1.4rem;
+    }
+}
+
+/* ==================================================================
+   Página de una ruta ("Ver más")
+   ================================================================== */
+.ficha .ficha-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ficha .ficha-cabecera h2 {
+    margin: 0;
+    color: var(--verde-oscuro);
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+.ficha .btn-favorito-ficha {
+    position: static;
+    flex: none;
+    font-size: 1.6rem;
+    border: 1px solid var(--borde);
+    box-shadow: none;
+}
+
+.ficha .ficha-img {
+    height: 200px;
+    margin: 1rem 0;
+}
+
+.ficha-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.ficha-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ficha-datos li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.ficha .btn-ir-inscripcion {
+    margin: 0 0 0 auto;
+    border: none;
+    cursor: pointer;
+}
+
+.clima-semanal {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--verde-suave);
+}
+
+.clima-semanal h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    color: var(--verde-oscuro);
+}
+
+.clima-ahora,
+.detalle-ruta .clima-ahora {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.1rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+}
+
+.detalle-ruta .clima-ahora p {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    line-height: 1.5;
+    color: #26362d;
+}
+
+.detalle-ruta .clima-ahora .clima-hora {
+    width: 100%;
+    font-size: 0.72rem;
+}
+
+.clima-principal .icono-clima {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+/* Los siete días en una fila; en pantallas angostas se desliza. */
+.pronostico {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(5.75rem, 1fr);
+    gap: 0.5rem;
+    overflow-x: auto;
+    list-style: none;
+    padding: 0 0 0.25rem;
+    margin: 0;
+}
+
+.pronostico:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+.pronostico li {
+    /* Contiene los textos ocultos para lectores: sin esto ensanchan la página. */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.6rem 0.4rem;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #ffffff;
+    color: #26362d;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.3;
+}
+
+.pronostico strong::first-letter {
+    text-transform: uppercase;
+}
+
+.pronostico .icono-clima {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.pronostico li > span:not(.rango) {
+    flex: 1;
+}
+
+.pronostico b {
+    font-size: 0.85rem;
+}
+
+.pronostico small {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: #1d5f9e;
+}
+
+.rango {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    margin-top: 0.2rem;
+    border-radius: 999px;
+    background: #e3e8e5;
+}
+
+.rango span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b8bd9, #f59e32);
+}
+
+.pronostico-espera {
+    margin: 0;
+}
+
+.ficha .columnas-ruta > div > h3:first-child {
+    margin-top: 0;
+}
+
+.ficha .columnas-ruta .tarjeta-formulario {
+    margin-top: 0 !important;
+}
+
+body.modo-oscuro .ficha .ficha-cabecera h2,
+body.modo-oscuro .clima-semanal h3 {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .ficha .btn-favorito-ficha {
+    background: #1d2b22;
+    color: #cfd8d2;
+    border-color: #8ba892;
+}
+
+body.modo-oscuro .ficha .btn-favorito-ficha.activo {
+    color: #ff6b87;
+}
+
+body.modo-oscuro .ficha-datos li,
+body.modo-oscuro .clima-semanal,
+body.modo-oscuro .datos-ruta div {
+    background: #304536;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .pronostico li {
+    background: #1d2b22;
+    border-color: #45614c;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .detalle-ruta .clima-ahora p {
+    color: #edf5ee;
+}
+
+body.modo-oscuro .pronostico small {
+    color: #8cc4f5;
+}
+
+body.modo-oscuro .rango {
+    background: #45614c;
+}
+
+body.alto-contraste .ficha .ficha-cabecera h2 {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .ficha-datos li,
+body.alto-contraste .clima-semanal,
+body.alto-contraste .pronostico li {
+    background: #000000 !important;
+    border: 1.5px solid #ffffff;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .clima-semanal h3 {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .detalle-ruta .clima-ahora p,
+body.alto-contraste .pronostico small {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .rango span {
+    background: #ffff00;
+}
+
+@media (min-width: 700px) {
+    .ficha .ficha-img {
+        height: 300px;
+    }
+}
+
+@media (min-width: 900px) {
+    .ficha .columnas-ruta {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
+}
+
+@media (min-width: 1100px) {
+    .ficha .ficha-img {
+        height: 360px;
+    }
+}
+
+/* ==================================================================
+   Mapa de la comuna: lista, mapa y barra de la ruta seleccionada
+   ================================================================== */
+.seccion-mapa {
+    padding: 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.mapa-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.seccion-mapa .mapa-cabecera h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: #1f2a24;
+}
+
+.btn-ver-todas,
+.mapa-seleccion a {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 9px;
+    background: var(--verde);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-ver-todas:hover,
+.mapa-seleccion a:hover {
+    background: var(--verde-oscuro);
+}
+
+.mapa-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+/* En teléfono las rutas se muestran como píldoras sobre el mapa. */
+.leyenda-mapa {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.leyenda-mapa li {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.82rem;
+}
+
+.leyenda-mapa li.activa {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: #ffffff;
+}
+
+.leyenda-mapa button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+    border: none;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.leyenda-mapa .marcador-ruta,
+.mapa-seleccion .marcador-ruta {
+    flex: none;
+    width: 28px;
+    height: 28px;
+}
+
+.leyenda-mapa li.activa .marcador-ruta {
+    background: #ffffff;
+    color: var(--verde-oscuro);
+}
+
+.leyenda-mapa a {
+    display: none;
+}
+
+.mapa-lado {
+    min-width: 0;
+}
+
+.seccion-mapa .mapa-contenedor {
+    height: 320px;
+}
+
+.mapa-contenedor .marcador-ruta.activo {
+    background: #f59e0b;
+    color: #1f1300;
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.4);
+}
+
+.mapa-seleccion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-height: 3.4rem;
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 11px;
+    background: var(--verde-suave);
+    color: #1f2a24;
+}
+
+.mapa-seleccion p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.mapa-seleccion a {
+    margin-left: auto;
+}
+
+body.modo-oscuro .seccion-mapa {
+    background: #243329;
+    border-color: #45614c;
+}
+
+body.modo-oscuro .leyenda-mapa li {
+    background: #1d2b22;
+    border-color: #45614c;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .leyenda-mapa li.activa {
+    background: #a5d6a7;
+    border-color: #a5d6a7;
+    color: #10180f;
+}
+
+body.modo-oscuro .mapa-seleccion {
+    background: #304536;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .mapa-seleccion p {
+    color: #edf5ee;
+}
+
+body.alto-contraste .seccion-mapa,
+body.alto-contraste .leyenda-mapa li,
+body.alto-contraste .mapa-seleccion {
+    background: #000000 !important;
+    border: 1.5px solid #ffffff !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .mapa-seleccion p {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .leyenda-mapa li.activa {
+    background: #ffff00 !important;
+    border-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+body.alto-contraste .leyenda-mapa li.activa .marcador-ruta {
+    background: #000000 !important;
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .btn-ver-todas,
+body.alto-contraste .mapa-seleccion a {
+    background: #000000 !important;
+    border: 2px solid #ffff00;
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .mapa-contenedor .marcador-ruta.activo {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px #ffff00;
+}
+
+/* En pantallas anchas la lista pasa al costado del mapa. */
+@media (min-width: 900px) {
+    .mapa-cuerpo {
+        grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+    }
+
+    .leyenda-mapa {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    .leyenda-mapa li {
+        flex: 1;
+        justify-content: center;
+        border-radius: 11px;
+    }
+
+    .leyenda-mapa button {
+        padding-left: 0.65rem;
+    }
+
+    .leyenda-mapa a {
+        display: block;
+        padding: 0 0.85rem 0.45rem 3rem;
+        font-weight: bold;
+        font-size: 0.78rem;
+        color: var(--verde);
+        text-decoration: none;
+    }
+
+    .leyenda-mapa a:hover {
+        text-decoration: underline;
+    }
+
+    .leyenda-mapa li.activa a {
+        color: #ffffff;
+    }
+
+    body.modo-oscuro .leyenda-mapa a {
+        color: #b8e0b8;
+    }
+
+    body.modo-oscuro .leyenda-mapa li.activa a {
+        color: #10180f;
+    }
+
+    body.alto-contraste .leyenda-mapa li.activa a {
+        color: #000000 !important;
+    }
+
+    .mapa-lado,
+    .seccion-mapa .mapa-contenedor {
+        height: 100%;
+        min-height: 25rem;
+    }
+}
+
+.detalle-ruta.ficha {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 699px) {
+    .detalle-ruta.ficha {
+        padding: 1.1rem;
+        margin: 0 auto;
+    }
+
+    .ficha .ficha-cabecera h2 {
+        font-size: 1.4rem;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Detalles comunes de la ventana y la página en ambos modos
+   ------------------------------------------------------------------ */
+body.modo-oscuro .etiquetas-ruta .etiqueta {
+    background: #304536;
+    color: #edf5ee;
+}
+
+body.alto-contraste .modal-ruta #btn-favorito-modal,
+body.alto-contraste .ficha .btn-favorito-ficha {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .modal-ruta #btn-favorito-modal.activo,
+body.alto-contraste .ficha .btn-favorito-ficha.activo {
+    color: #ffff00;
+}
+
+body.alto-contraste .ficha .btn-ciudad,
+body.alto-contraste .tarjeta-formulario .btn-submit {
+    background: #000000;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00;
+}
+
+body.alto-contraste .ficha .btn-ciudad:hover,
+body.alto-contraste .ficha .btn-ciudad:focus-visible,
+body.alto-contraste .tarjeta-formulario .btn-submit:hover:not(:disabled) {
+    background: #ffff00;
+    color: #000000 !important;
+}
+
+@media (max-width: 699px) {
+    /* El cuarto día asoma para que se note que la fila se desliza. */
+    .pronostico {
+        grid-auto-columns: 5.5rem;
+    }
+}
+
+.icono-clima {
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+}

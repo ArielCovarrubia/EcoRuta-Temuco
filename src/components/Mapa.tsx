@@ -1,0 +1,164 @@
+import { useEffect, useRef, useState } from 'react';
+import { cargarLeaflet } from '../services/leaflet';
+import type { MapaLeaflet, MarcadorLeaflet } from '../services/leaflet';
+import { useIdioma } from '../i18n/IdiomaContext';
+
+export interface PuntoMapa {
+    latitud: number;
+    longitud: number;
+    titulo: string;
+    detalle: string;
+    /** Número o letra que se dibuja dentro del marcador. */
+    marca: string;
+    /** El punto no corresponde a una ubicación confirmada. */
+    referencial?: boolean;
+    enlace?: { href: string; texto: string };
+}
+
+interface MapaProps {
+    puntos: PuntoMapa[];
+    /** Dibuja una línea entre los puntos. */
+    linea?: boolean;
+    /** Vista previa: no se mueve ni recibe foco, para no estorbar al deslizar o tocar. */
+    fijo?: boolean;
+    /** Punto a destacar; null muestra todos. Con "acercar" el mapa se centra en él. */
+    seleccion?: { indice: number; acercar: boolean } | null;
+    /** Avisa cuando se toca un punto del mapa. */
+    alSeleccionar?: (indice: number) => void;
+}
+
+function contenidoGlobo({ titulo, detalle, enlace }: PuntoMapa): HTMLElement {
+    const caja = document.createElement('div');
+    const fuerte = document.createElement('b');
+    fuerte.textContent = titulo;
+    caja.append(fuerte, document.createElement('br'), detalle);
+    if (enlace) {
+        const a = document.createElement('a');
+        a.href = enlace.href;
+        a.textContent = enlace.texto;
+        caja.append(document.createElement('br'), a);
+    }
+    return caja;
+}
+
+const posicion = (p: PuntoMapa): [number, number] => [p.latitud, p.longitud];
+
+function encuadrar(mapa: MapaLeaflet, puntos: PuntoMapa[]) {
+    if (puntos.length > 1) mapa.fitBounds(puntos.map(posicion), { padding: [40, 40], maxZoom: 15 });
+    else mapa.setView(posicion(puntos[0]), 14);
+}
+
+/** Mapa de OpenStreetMap con gestos que no atrapan el desplazamiento (HU-12). */
+function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSeleccionar }: MapaProps) {
+    const { t } = useIdioma();
+    const contenedor = useRef<HTMLDivElement>(null);
+    const instancia = useRef<MapaLeaflet | null>(null);
+    const marcadores = useRef<MarcadorLeaflet[]>([]);
+    const [listo, setListo] = useState(0);
+    const [fallo, setFallo] = useState(false);
+    const [visible, setVisible] = useState(false);
+    // El mapa solo se vuelve a crear si cambia el contenido de los puntos.
+    const clave = JSON.stringify(puntos);
+    // En una referencia: cambiar la función no obliga a crear el mapa otra vez.
+    const avisar = useRef(alSeleccionar);
+    avisar.current = alSeleccionar;
+
+    // Leaflet y las imágenes del mapa se descargan recién cuando el mapa aparece en pantalla.
+    useEffect(() => {
+        const elemento = contenedor.current;
+        if (!elemento) return;
+        if (!('IntersectionObserver' in window)) {
+            setVisible(true);
+            return;
+        }
+        const observador = new IntersectionObserver(entradas => {
+            if (entradas.some(e => e.isIntersecting)) {
+                setVisible(true);
+                observador.disconnect();
+            }
+        });
+        observador.observe(elemento);
+        return () => observador.disconnect();
+    }, []);
+
+    useEffect(() => {
+        const lista: PuntoMapa[] = JSON.parse(clave);
+        if (!visible || lista.length === 0) return;
+        let vigente = true;
+        let ajuste: number | undefined;
+
+        cargarLeaflet()
+            .then(L => {
+                if (!vigente || !contenedor.current) return;
+                const mapa = L.map(contenedor.current, fijo
+                    ? {
+                        gestureHandling: false, dragging: false, touchZoom: false, scrollWheelZoom: false,
+                        doubleClickZoom: false, boxZoom: false, keyboard: false, zoomControl: false
+                    }
+                    : { gestureHandling: true });
+                instancia.current = mapa;
+                encuadrar(mapa, lista);
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
+                }).addTo(mapa);
+                if (linea && lista.length > 1) {
+                    L.polyline(lista.map(posicion), { color: '#2e7d32', weight: 3, dashArray: '6 8' }).addTo(mapa);
+                }
+                marcadores.current = lista.map((p, i) => {
+                    const marcador = L.marker(posicion(p), {
+                        interactive: !fijo,
+                        keyboard: !fijo,
+                        icon: L.divIcon({
+                            className: `marcador-ruta${p.referencial ? ' referencial' : ''}`,
+                            html: p.marca,
+                            iconSize: [30, 30],
+                            iconAnchor: [15, 15],
+                            popupAnchor: [0, -16]
+                        }),
+                        title: p.titulo,
+                        alt: p.titulo
+                    }).addTo(mapa);
+                    if (fijo) return marcador;
+                    return marcador.bindPopup(contenidoGlobo(p)).on('click', () => avisar.current?.(i));
+                });
+                setListo(n => n + 1);
+                // Dentro de una ventana el tamaño final se conoce un instante después.
+                ajuste = window.setTimeout(() => { mapa.invalidateSize(); encuadrar(mapa, lista); }, 250);
+            })
+            .catch(error => {
+                console.error('No se pudo cargar el mapa:', error);
+                if (vigente) setFallo(true);
+            });
+
+        return () => {
+            vigente = false;
+            window.clearTimeout(ajuste);
+            marcadores.current = [];
+            instancia.current?.remove();
+            instancia.current = null;
+        };
+    }, [clave, linea, fijo, visible]);
+
+    useEffect(() => {
+        const mapa = instancia.current;
+        if (!mapa) return;
+        const lista: PuntoMapa[] = JSON.parse(clave);
+        const punto = seleccion ? lista[seleccion.indice] : undefined;
+        marcadores.current.forEach((m, i) => m.getElement()?.classList.toggle('activo', i === seleccion?.indice));
+        if (!punto) {
+            marcadores.current.forEach(m => m.closePopup());
+            encuadrar(mapa, lista);
+            return;
+        }
+        // Si se tocó el propio punto, el mapa no se mueve.
+        if (!seleccion!.acercar) return;
+        mapa.setView(posicion(punto), 15);
+        marcadores.current[seleccion!.indice]?.openPopup();
+    }, [seleccion, listo, clave]);
+
+    if (fallo) return <p className="mapa-aviso" role="status">{t('extra.mapError')}</p>;
+    return <div ref={contenedor} className="mapa-contenedor" />;
+}
+
+export default Mapa;

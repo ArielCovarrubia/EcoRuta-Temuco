@@ -1,67 +1,59 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { useIdioma } from '../i18n/IdiomaContext';
+import { textosRuta } from '../i18n/rutas';
+import { fechaLarga, mañanaLocal } from '../utils/fechas';
+import SelectorFecha from './SelectorFecha';
+import { Trazo } from './Iconos';
 import { enviarInscripcionApi } from '../services/rutasApi.ts';
 import type { Inscripcion, Ruta } from '../types/ruta.ts';
 
 export interface FormularioInscripcionProps {
-    rutas?: Ruta[];
-    rutaIdInicial?: number;
-    rutaPredeterminada?: string;
-    dificultadRuta?: string;
-    rutaId?: number | string;
+    /** Ruta en la que se inscribe la persona. */
+    ruta: Ruta;
     origen?: 'api' | 'respaldo' | null;
+    /** Muestra el calendario y la hora antes de los datos personales. */
+    fechaPrimero?: boolean;
 }
 
-export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
-    rutas = [],
-    rutaIdInicial,
-    rutaPredeterminada = '',
-    dificultadRuta = '',
-    rutaId: propRutaId,
-    origen = null
-}) => {
+export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({ ruta, origen = null, fechaPrimero = false }) => {
+    const { idioma, t } = useIdioma();
+    const { nombre: nombreRuta, horario } = textosRuta(ruta, idioma);
+    const horarios = ruta.horarios ?? (ruta.horaInicio ? [ruta.horaInicio] : []);
+    const horaPorDefecto = horarios.length === 1 ? horarios[0] : '';
+    const dias = ruta.dias?.length ? ruta.dias : [0, 1, 2, 3, 4, 5, 6];
+
     // 1. Estados
-    const idPorDefecto = rutaIdInicial ?? (propRutaId ? Number(propRutaId) : (rutas[0]?.id ?? 1));
-    const [rutaId, setRutaId] = useState<number>(idPorDefecto);
     const [nombre, setNombre] = useState<string>('');
     const [email, setEmail] = useState<string>('');
     const [telefono, setTelefono] = useState<string>('');
     const [cupos, setCupos] = useState<number>(1);
     const [fechaSalida, setFechaSalida] = useState<string>('');
+    const [horaSalida, setHoraSalida] = useState<string>(horaPorDefecto);
     const [nivelExperiencia, setNivelExperiencia] = useState<string>('Principiante');
     const [aceptaTerminos, setAceptaTerminos] = useState<boolean>(false);
     const [mostrarTerminos, setMostrarTerminos] = useState<boolean>(false);
-
-    // Sincronizar rutaId si cargan rutas asíncronamente
-    useEffect(() => {
-        if (rutas.length > 0 && (!rutaId || !rutas.some(r => r.id === rutaId))) {
-            setRutaId(rutaIdInicial ?? rutas[0].id);
-        }
-    }, [rutas, rutaIdInicial]);
-
-    // Ruta activa para calcular advertencias y metadatos
-    const rutaActual = rutas.find(r => r.id === rutaId);
 
     // Estados UI
     const [errores, setErrores] = useState<{ [key: string]: string }>({});
     const [mensajeExito, setMensajeExito] = useState<string>('');
     const [cargando, setCargando] = useState<boolean>(false);
 
-    // 2. Advertencia condicional de seguridad basada en la ruta seleccionada (RN-04)
-    const mostrarAdvertenciaSeguridad =
-        nivelExperiencia === 'Principiante' &&
-        (rutaActual?.dificultad === 'Difícil' || (!rutaActual && dificultadRuta === 'Difícil'));
+    // 2. Seguridad (RN-04): una persona principiante no puede inscribirse en una ruta difícil
+    const inscripcionBloqueada = nivelExperiencia === 'Principiante' && ruta.dificultad === 'Difícil';
 
-    const fechaMinima = new Date().toISOString().split('T')[0];
+    // Las salidas se reservan desde el día siguiente.
+    const fechaMinima = mañanaLocal();
 
     const validarFormulario = (): boolean => {
         const nuevosErrores: { [key: string]: string } = {};
         const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (!nombre.trim()) nuevosErrores.nombre = 'El nombre completo es obligatorio.';
-        if (!email.trim() || !regexEmail.test(email)) nuevosErrores.email = 'Ingresa un correo electrónico válido.';
-        if (!fechaSalida) nuevosErrores.fechaSalida = 'Selecciona una fecha de salida.';
-        if (cupos < 1 || cupos > 5) nuevosErrores.cupos = 'Los cupos deben ser entre 1 y 5.';
-        if (!aceptaTerminos) nuevosErrores.aceptaTerminos = 'Debes aceptar los términos y condiciones.';
+        if (!nombre.trim()) nuevosErrores.nombre = t('inscription.nameRequired');
+        if (!email.trim() || !regexEmail.test(email)) nuevosErrores.email = t('contact.emailInvalid');
+        if (!fechaSalida) nuevosErrores.fechaSalida = t('extra.dateRequired');
+        if (!horaSalida) nuevosErrores.horaSalida = t('extra.timeRequired');
+        if (cupos < 1 || cupos > 5) nuevosErrores.cupos = t('inscription.spotsInvalid');
+        if (!aceptaTerminos) nuevosErrores.aceptaTerminos = t('extra.termsRequired');
 
         setErrores(nuevosErrores);
         return Object.keys(nuevosErrores).length === 0;
@@ -73,49 +65,92 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
         setMensajeExito('');
 
         if (origen === 'respaldo') {
-            setErrores({ general: 'El servicio de inscripciones no está disponible sin conexión al backend.' });
+            setErrores({ general: t('extra.offline') });
             return;
         }
+
+        // El botón ya está deshabilitado; esto cubre cualquier otro intento de envío.
+        if (inscripcionBloqueada) return;
 
         if (!validarFormulario()) return;
 
         setCargando(true);
         const cargaUtil: Inscripcion = {
-            rutaId,
+            rutaId: ruta.id,
             nombreCompleto: nombre.trim(),
             correo: email.trim(),
             telefono: telefono.trim() || undefined,
             cantidadPersonas: cupos,
             fechaSalida,
+            horaSalida,
             nivelExperiencia: nivelExperiencia as Inscripcion['nivelExperiencia'],
             aceptaCondiciones: aceptaTerminos
         };
 
         try {
             const respuesta = await enviarInscripcionApi(cargaUtil);
-            setMensajeExito(`¡Gracias, ${nombre}! Tu inscripción #${respuesta.id} para ${cupos} cupo(s) en ${rutaActual?.nombre || 'la ruta'} ha sido registrada exitosamente.`);
+            setMensajeExito(t('extra.registered', {
+                name: nombre.trim(),
+                id: respuesta.id,
+                spots: cupos,
+                route: nombreRuta
+            }));
             setNombre('');
             setEmail('');
             setTelefono('');
             setCupos(1);
             setFechaSalida('');
-            setNivelExperiencia('Principiante');
+            setHoraSalida(horaPorDefecto);
             setAceptaTerminos(false);
             setErrores({});
-        } catch (err: any) {
-            setErrores({ general: err.message || 'Ocurrió un error al procesar la inscripción. Inténtalo nuevamente.' });
+        } catch (err) {
+            setErrores({ general: err instanceof Error && err.message ? err.message : t('extra.sendError') });
         } finally {
             setCargando(false);
         }
     };
 
+    const salida = (
+        <>
+            <fieldset className="campo-grupo campo-fieldset">
+                <legend>{t('extra.date')}</legend>
+                {horario && <p className="campo-ayuda">{t('extra.available', { schedule: horario })}</p>}
+                <SelectorFecha valor={fechaSalida} minima={fechaMinima} dias={dias} alElegir={setFechaSalida} />
+                {errores.fechaSalida && <span className="mensaje-error" role="alert">{errores.fechaSalida}</span>}
+            </fieldset>
+
+            <fieldset className="campo-grupo campo-fieldset">
+                <legend>{t('extra.time')}</legend>
+                {horarios.length > 0 ? (
+                    <div className="horarios">
+                        {horarios.map(h => (
+                            <label key={h} className="horario-opcion">
+                                <input type="radio" name="ins-hora" value={h} checked={horaSalida === h} onChange={() => setHoraSalida(h)} />
+                                <span><Trazo nombre="reloj" />{h}</span>
+                            </label>
+                        ))}
+                    </div>
+                ) : (
+                    <input type="time" id="ins-hora" aria-label={t('extra.time')} value={horaSalida} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setHoraSalida(e.target.value)} />
+                )}
+                {errores.horaSalida && <span className="mensaje-error" role="alert">{errores.horaSalida}</span>}
+            </fieldset>
+
+            {fechaSalida && horaSalida && (
+                <p className="salida-elegida" role="status">
+                    {t('extra.chosen', { date: fechaLarga(fechaSalida, idioma), time: horaSalida })}
+                </p>
+            )}
+        </>
+    );
+
     return (
         <form onSubmit={handleSubmit} className="tarjeta-formulario" noValidate style={{ marginTop: '1.5rem' }}>
-            <h3>Inscribirse en una ruta</h3>
+            <h3>{t('inscription.title')}</h3>
 
             {origen === 'respaldo' && (
                 <div className="aviso-modo-respaldo" role="status">
-                    ℹ️ <strong>Modo sin conexión al servidor:</strong> El backend de inscripciones no está disponible actualmente. Puedes explorar las rutas en modo local.
+                    ℹ️ <strong>{t('extra.offlineTitle')}</strong> {t('extra.offline')}
                 </div>
             )}
 
@@ -125,58 +160,36 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 </div>
             )}
 
-            <div className="campo-grupo">
-                <label htmlFor="ins-ruta">Selección de Ruta *</label>
-                {rutas && rutas.length > 0 ? (
-                    <select
-                        id="ins-ruta"
-                        value={rutaId}
-                        onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setRutaId(Number(e.target.value))}
-                    >
-                        {rutas.map(r => (
-                            <option key={r.id} value={r.id}>
-                                {r.nombre} ({r.comuna}) — Dificultad: {r.dificultad}
-                            </option>
-                        ))}
-                    </select>
-                ) : (
-                    <input
-                        type="text"
-                        id="ins-ruta"
-                        value={rutaPredeterminada || 'Cargando rutas...'}
-                        readOnly
-                    />
-                )}
-            </div>
+            {fechaPrimero && salida}
 
             <div className="campo-grupo">
-                <label htmlFor="ins-nombre">Nombre completo *</label>
+                <label htmlFor="ins-nombre">{t('inscription.fullName')}</label>
                 <input
                     type="text"
                     id="ins-nombre"
                     value={nombre}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNombre(e.target.value)}
-                    placeholder="Ej: Carlos Pérez"
+                    placeholder={t('inscription.namePlaceholder')}
                     className={errores.nombre ? 'invalido' : ''}
                 />
                 {errores.nombre && <span className="mensaje-error" role="alert">{errores.nombre}</span>}
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-email">Correo electrónico *</label>
+                <label htmlFor="ins-email">{t('inscription.email')}</label>
                 <input
                     type="email"
                     id="ins-email"
                     value={email}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-                    placeholder="ejemplo@correo.com"
+                    placeholder={t('contact.emailPlaceholder')}
                     className={errores.email ? 'invalido' : ''}
                 />
                 {errores.email && <span className="mensaje-error" role="alert">{errores.email}</span>}
             </div>
 
             <div className="campo-grupo">
-                <label htmlFor="ins-telefono">Teléfono (opcional)</label>
+                <label htmlFor="ins-telefono">{t('inscription.phone')}</label>
                 <input
                     type="tel"
                     id="ins-telefono"
@@ -186,44 +199,29 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 />
             </div>
 
-            <div className="campo-grupo">
-                <label htmlFor="ins-fecha">Fecha de salida *</label>
-                <input
-                    type="date"
-                    id="ins-fecha"
-                    min={fechaMinima}
-                    value={fechaSalida}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFechaSalida(e.target.value)}
-                    className={errores.fechaSalida ? 'invalido' : ''}
-                />
-                {errores.fechaSalida && <span className="mensaje-error" role="alert">{errores.fechaSalida}</span>}
-            </div>
+            {!fechaPrimero && salida}
 
             <div className="campo-grupo">
-                <label htmlFor="ins-experiencia">Nivel de experiencia *</label>
+                <label htmlFor="ins-experiencia">{t('extra.experience')}</label>
                 <select
                     id="ins-experiencia"
                     value={nivelExperiencia}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setNivelExperiencia(e.target.value)}
                 >
-                    <option value="Principiante">Principiante</option>
-                    <option value="Intermedio">Intermedio</option>
-                    <option value="Avanzado">Avanzado</option>
+                    <option value="Principiante">{t('extra.beginner')}</option>
+                    <option value="Intermedio">{t('extra.intermediate')}</option>
+                    <option value="Avanzado">{t('extra.advanced')}</option>
                 </select>
             </div>
 
-            {mostrarAdvertenciaSeguridad && (
-                <div
-                    className="aviso-medico"
-                    style={{ backgroundColor: '#fff3cd', color: '#856404', padding: '10px', borderRadius: '6px', marginBottom: '1rem' }}
-                    role="alert"
-                >
-                    <strong>Advertencia de Seguridad:</strong> La ruta "{rutaActual?.nombre || 'seleccionada'}" es de alta dificultad y no se recomienda para nivel principiante sin un guía certificado.
+            {inscripcionBloqueada && (
+                <div id="ins-aviso-seguridad" className="aviso-seguridad" role="alert">
+                    <strong>{t('extra.safetyTitle')}</strong> {t('extra.safety', { name: nombreRuta })}
                 </div>
             )}
 
             <div className="campo-grupo">
-                <label htmlFor="ins-cupos">Número de cupos (1 a 5) *</label>
+                <label htmlFor="ins-cupos">{t('inscription.spots')}</label>
                 <input
                     type="number"
                     id="ins-cupos"
@@ -236,15 +234,15 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 {errores.cupos && <span className="mensaje-error" role="alert">{errores.cupos}</span>}
             </div>
 
-            <div className="campo-grupo" style={{ flexDirection: 'row', alignItems: 'center', gap: '8px' }}>
+            <div className="campo-grupo campo-terminos">
                 <input
                     type="checkbox"
                     id="ins-terminos"
                     checked={aceptaTerminos}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAceptaTerminos(e.target.checked)}
                 />
-                <label htmlFor="ins-terminos" style={{ marginBottom: 0 }}>
-                    Acepto los términos y condiciones de la ruta *
+                <label htmlFor="ins-terminos">
+                    {t('extra.acceptTerms')}
                 </label>
             </div>
             {errores.aceptaTerminos && <span className="mensaje-error" role="alert">{errores.aceptaTerminos}</span>}
@@ -255,40 +253,35 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                     aria-expanded={mostrarTerminos}
                     className="btn-toggle-terminos"
                 >
-                    {mostrarTerminos ? '▲ Ocultar normativas y condiciones' : 'ℹ️ Ver normativas y restricciones de la ruta'}
+                    <Trazo nombre="info" />
+                    {t(mostrarTerminos ? 'extra.hideTerms' : 'extra.showTerms')}
                 </button>
             </div>
 
             {mostrarTerminos && (
                 <div className="panel-terminos-desplegable" role="region" aria-live="polite">
-                    <h4>Normativas de la Ruta y Exoneración de Responsabilidad</h4>
+                    <h4>{t('extra.termsTitle')}</h4>
                     <ul>
-                        <li>
-                             <strong>Prohibido el ingreso de mascotas:</strong> Para resguardar la fauna silvestre nativa (Normativa CONAF).
-                        </li>
-                        <li>
-                             <strong>Prohibido encender fuego:</strong> Queda estrictamente prohibido hacer fogatas o usar fuego abierto en todo el trayecto.
-                        </li>
-                        <li>
-                             <strong>Equipamiento obligatorio:</strong> Calzado con agarre para trekking, agua mínima (1.5L) y protección solar.
-                        </li>
-                        <li>
-                             <strong>Política "No Deje Rastro":</strong> Todo residuo generado debe regresar con el visitante.
-                        </li>
-                        <li>
-                             <strong>Deslinde de responsabilidad:</strong> EcoRuta es una plataforma comunitaria e informativa. La participación en actividades al aire libre se realiza bajo la propia responsabilidad del usuario. La administración no se responsabiliza por extravíos o accidentes derivados de la imprudencia o condiciones climáticas imprevistas.
-                        </li>
+                        {[1, 2, 3, 4, 5].map(n => (
+                            <li key={n}>
+                                <strong>{t(`extra.term${n}Title`)}</strong> {t(`extra.term${n}`)}
+                            </li>
+                        ))}
                     </ul>
                 </div>
             )}
             <button
                 type="submit"
                 className="btn-submit"
-                disabled={cargando || origen === 'respaldo'}
+                disabled={cargando || origen === 'respaldo' || inscripcionBloqueada}
+                aria-describedby={inscripcionBloqueada ? 'ins-aviso-seguridad' : undefined}
                 style={{ marginTop: '1rem' }}
-                title={origen === 'respaldo' ? 'Inscripciones no disponibles en modo respaldo local' : undefined}
+                title={origen === 'respaldo' ? t('extra.unavailable') : undefined}
             >
-                {cargando ? 'Enviando...' : origen === 'respaldo' ? 'Inscripciones no disponibles sin API' : 'Confirmar Inscripción'}
+                {t(cargando ? 'extra.sending'
+                    : origen === 'respaldo' ? 'extra.unavailable'
+                    : inscripcionBloqueada ? 'extra.notAllowed'
+                    : 'inscription.submit')}
             </button>
 
             {mensajeExito && (

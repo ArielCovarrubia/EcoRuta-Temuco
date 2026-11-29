@@ -35,6 +35,41 @@
     "urlDetalle": "paginas extra/ruta-temuco.html"
   },
   {
+    "id": 3,
+    "nombre": "Parque Nacional Huerquehue",
+    "comuna": "Temuco",
+    "imagen": "assets/imagenes/paque-huerquehue.webp",
+    "altImagen": "Sendero Los Lagos en Parque Nacional Huerquehue",
+    "descripcionBreve": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
+    "descripcionCompleta": "Área protegida de CONAF a unos 35 km de Pucón, por el camino a Caburgua. El sendero Los Lagos sube desde el lago Tinquilco entre bosque de coigües y araucarias hasta una serie de lagos de altura.",
+    "descripcion": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
+    "dificultad": "Media",
+    "tipoActividad": "Trekking",
+    "distanciaKm": 12.0,
+    "horasSenderismo": 5.5,
+    "fechaInicio": "2026-11-20",
+    "horaInicio": "08:30",
+    "ubicacionInicio": {
+      "nombre": "Acceso CONAF Lago Tinquilco",
+      "latitud": -39.1558,
+      "longitud": -71.7242
+    },
+    "ubicacionFin": {
+      "nombre": "Lago Chico y Laguna Verde",
+      "latitud": -39.1385,
+      "longitud": -71.7103
+    },
+    "atractivos": [
+      "Lago Tinquilco",
+      "Sendero Los Lagos",
+      "Saltos de agua",
+      "Araucarias milenarias",
+      "Vista al volcán Villarrica"
+    ],
+    "estado": "Publicado",
+    "puntajeSustentable": 12
+  },
+  {
     "id": 2,
     "nombre": "Isla Cautín",
     "comuna": "Temuco",
@@ -66,41 +101,6 @@
     ],
     "estado": "Publicado",
     "puntajeSustentable": 10
-  },
-  {
-    "id": 3,
-    "nombre": "Parque Nacional Huerquehue",
-    "comuna": "Pucón",
-    "imagen": "assets/imagenes/paque-huerquehue.webp",
-    "altImagen": "Sendero Los Lagos en Parque Nacional Huerquehue",
-    "descripcionBreve": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
-    "descripcionCompleta": "Área protegida de CONAF a unos 35 km de Pucón, por el camino a Caburgua. El sendero Los Lagos sube desde el lago Tinquilco entre bosque de coigües y araucarias hasta una serie de lagos de altura.",
-    "descripcion": "Lagos de altura y araucarias milenarias en un sendero de día completo.",
-    "dificultad": "Media",
-    "tipoActividad": "Trekking",
-    "distanciaKm": 12.0,
-    "horasSenderismo": 5.5,
-    "fechaInicio": "2026-11-20",
-    "horaInicio": "08:30",
-    "ubicacionInicio": {
-      "nombre": "Acceso CONAF Lago Tinquilco",
-      "latitud": -39.1558,
-      "longitud": -71.7242
-    },
-    "ubicacionFin": {
-      "nombre": "Lago Chico y Laguna Verde",
-      "latitud": -39.1385,
-      "longitud": -71.7103
-    },
-    "atractivos": [
-      "Lago Tinquilco",
-      "Sendero Los Lagos",
-      "Saltos de agua",
-      "Araucarias milenarias",
-      "Vista al volcán Villarrica"
-    ],
-    "estado": "Publicado",
-    "puntajeSustentable": 12
   },
   {
     "id": 4,

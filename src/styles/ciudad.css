@@ -1,0 +1,729 @@
+/* ------------------------------------------------------------------
+   Página de cada ciudad, según la guía de diseño.
+   Se carga al final. El sitio estático no lo usa.
+   ------------------------------------------------------------------ */
+
+main.pagina-ciudad {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    flex-wrap: nowrap;
+}
+
+.ciudad-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.25rem 1rem;
+}
+
+.ciudad-contenido > * {
+    min-width: 0;
+}
+
+.pagina-ciudad .rutas > h2,
+.pagina-ciudad .seccion-emprendedores > h2 {
+    margin: 0 0 1.1rem;
+    color: var(--verde-oscuro);
+    font-size: 1.45rem;
+    text-align: left;
+}
+
+/* ---------- Banner unificado ---------- */
+.hero-ciudad {
+    position: relative;
+}
+
+.hero-ciudad .hero-img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+.hero-ciudad::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 30, 18, 0.62), rgba(8, 30, 18, 0.45));
+}
+
+.hero-texto {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    padding: 2.75rem 1.25rem 0;
+    text-align: center;
+}
+
+.pagina-ciudad .hero-texto h2 {
+    margin: 0 0 0.35rem;
+    color: #ffffff;
+    font-size: clamp(1.45rem, 3.4vw, 2.35rem);
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.pagina-ciudad .hero-texto p {
+    margin: 0;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Ruta recomendada del día ---------- */
+.pagina-ciudad .destacado {
+    position: relative;
+    z-index: 2;
+    margin-top: -11rem;
+    margin-bottom: -1.5rem;
+}
+
+.destacado-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    min-height: 21rem;
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    background: #eef6f0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.destacado-tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 1.5rem;
+}
+
+.pagina-ciudad .destacado-tarjeta h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    color: #7a5600;
+    font-size: 0.75rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.pagina-ciudad .destacado-tarjeta h3 {
+    margin: 0;
+    color: var(--verde-oscuro);
+    font-size: 1.85rem;
+    line-height: 1.15;
+}
+
+.pagina-ciudad .destacado-tarjeta p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.pagina-ciudad .destacado-tarjeta .destacado-lugar {
+    font-weight: bold;
+}
+
+.destacado-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.destacado-datos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.pagina-ciudad .destacado-tarjeta .destacado-aviso {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid #b9d8c2;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--verde-oscuro);
+    font-size: 0.78rem;
+    font-weight: bold;
+}
+
+.destacado-boton {
+    margin-top: 0.4rem;
+    padding: 0.65rem 1.2rem;
+    border: 2px solid var(--verde);
+    border-radius: 9px;
+    background: var(--verde);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.destacado-boton:hover {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+}
+
+.destacado-foto {
+    position: relative;
+    min-height: 15rem;
+}
+
+.destacado-foto .destacado-fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.destacado-esquina {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    max-width: calc(100% - 1.8rem);
+}
+
+.destacado-esquina .btn-favorito {
+    position: static;
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+}
+
+.chip-clima {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid #dfe6e1;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    color: #1f2d25;
+    font-size: 0.78rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+/* ---------- Cantidad de rutas y filtros ---------- */
+.rutas-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.pagina-ciudad .rutas-cantidad {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.rutas-resumen .contenedor-badge-api,
+.rutas-resumen .mensaje-cargando-api {
+    margin: 0;
+}
+
+.pagina-ciudad .contenedor-buscador {
+    margin: 0 0 2.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.pagina-ciudad .formulario-filtros {
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
+
+.pagina-ciudad .grupo-filtro {
+    flex: 0 1 14rem;
+    min-width: 0;
+}
+
+.pagina-ciudad .grupo-filtro select,
+.pagina-ciudad .btn-favoritas,
+.pagina-ciudad .btn-limpiar {
+    min-height: 2.7rem;
+    border: 1px solid #b9c4bd;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.pagina-ciudad .grupo-filtro select {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    background-color: #ffffff;
+    color: #1f2d25;
+}
+
+.pagina-ciudad .btn-favoritas,
+.pagina-ciudad .btn-limpiar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.45rem 1rem;
+    background: #ffffff;
+    color: #1f2d25;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-favoritas .corazon {
+    color: var(--rojo);
+    font-size: 1.1rem;
+}
+
+.pagina-ciudad .btn-favoritas[aria-pressed="true"] {
+    border-color: var(--rojo);
+    background: #fdecee;
+    color: #8f1b21;
+}
+
+.pagina-ciudad .btn-limpiar {
+    margin-left: auto;
+}
+
+.pagina-ciudad .btn-limpiar:hover,
+.pagina-ciudad .btn-favoritas:hover {
+    border-color: var(--verde);
+}
+
+.pagina-ciudad .btn-limpiar:focus-visible,
+.pagina-ciudad .btn-favoritas:focus-visible,
+.pagina-ciudad .grupo-filtro select:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+.pagina-ciudad .mensaje-no-resultados {
+    margin: 0 0 1rem;
+}
+
+/* ---------- Tarjetas de rutas ---------- */
+.pagina-ciudad .cartas-img {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.pagina-ciudad .cartas-img .carta {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+    min-width: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pagina-ciudad .cartas-img .carta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+    border-color: var(--verde);
+}
+
+.carta-foto {
+    position: relative;
+    aspect-ratio: 16 / 10;
+}
+
+.pagina-ciudad .carta .ruta-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carta-foto .chip-clima {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    max-width: calc(100% - 4.8rem);
+}
+
+.carta-foto .btn-favorito {
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
+}
+
+.pagina-ciudad .carta h3 {
+    margin: 0;
+    padding: 0.95rem 1rem 0.3rem;
+    font-size: 1.1rem;
+}
+
+.pagina-ciudad .carta p {
+    padding: 0 1rem;
+}
+
+.pagina-ciudad .carta .carta-datos {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pagina-ciudad .carta .carta-resumen {
+    flex: 1;
+    margin: 0;
+    font-size: 0.88rem;
+}
+
+.pagina-ciudad .carta .carta-accion {
+    display: block;
+    margin: 0.9rem 1rem 1rem;
+    padding: 0.65rem;
+    border: 2px solid var(--verde);
+    border-radius: 9px;
+    background: var(--verde);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pagina-ciudad .carta:hover .carta-accion {
+    background: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+}
+
+.pagina-ciudad .carta .carta-accion:focus-visible,
+.destacado-boton:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+/* ---------- Emprendedores en formato horizontal ---------- */
+.grilla-emprendedores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 31rem), 1fr));
+    gap: 1.5rem;
+}
+
+.emprendedor {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.emprendedor:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+.emprendedor-foto {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 12rem;
+    background: var(--verde-suave);
+}
+
+.emprendedor-foto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pagina-ciudad .foto-pendiente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--verde-oscuro);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.foto-pendiente .trazo {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.emprendedor-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.1rem;
+}
+
+.pagina-ciudad .emprendedor-info h3 {
+    margin: 0;
+    color: var(--verde-oscuro);
+    font-size: 1.08rem;
+}
+
+.emprendedor-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.emprendedor-datos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.pagina-ciudad .emprendedor-info p {
+    margin: 0;
+    font-size: 0.88rem;
+}
+
+.emprendedor-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid #b9c4bd;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-whatsapp {
+    border-color: #1d7a41;
+    background: #1d7a41;
+    color: #ffffff;
+}
+
+.btn-whatsapp:hover {
+    background: #155e31;
+}
+
+.pagina-ciudad .emprendedor-info .emprendedor-redes {
+    font-size: 0.78rem;
+}
+
+/* ---------- Tabletas y teléfonos ---------- */
+@media (max-width: 999px) {
+    .pagina-ciudad .cartas-img {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 759px) {
+    .ciudad-contenido {
+        gap: 2.5rem;
+        padding: 0 0.9rem 0.5rem;
+    }
+
+    .hero-ciudad .hero-img {
+        height: 17rem;
+    }
+
+    .hero-texto {
+        padding-top: 1.5rem;
+    }
+
+    .pagina-ciudad .hero-texto p {
+        font-size: 0.88rem;
+    }
+
+    .pagina-ciudad .destacado {
+        margin-top: -5.5rem;
+        margin-bottom: -0.75rem;
+    }
+
+    /* La foto va arriba y los datos debajo. */
+    .destacado-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 12.5rem auto;
+        min-height: 33rem;
+    }
+
+    .destacado-foto {
+        order: -1;
+        min-height: 0;
+    }
+
+    .destacado-tarjeta {
+        justify-content: flex-start;
+        padding: 1.15rem;
+    }
+
+    .destacado-boton {
+        align-self: stretch;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 639px) {
+    .pagina-ciudad .cartas-img {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagina-ciudad .grupo-filtro {
+        flex: 1 1 calc(50% - 0.75rem);
+    }
+
+    .pagina-ciudad .btn-favoritas,
+    .pagina-ciudad .btn-limpiar {
+        flex: 1;
+        margin: 0;
+    }
+}
+
+@media (max-width: 559px) {
+    .emprendedor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .emprendedor-foto {
+        min-height: 9rem;
+    }
+}
+
+/* ---------- Modo oscuro ---------- */
+body.modo-oscuro .pagina-ciudad .rutas > h2,
+body.modo-oscuro .pagina-ciudad .seccion-emprendedores > h2,
+body.modo-oscuro .pagina-ciudad .destacado-tarjeta h3,
+body.modo-oscuro .pagina-ciudad .emprendedor-info h3 {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .destacado-panel,
+body.modo-oscuro .pagina-ciudad .contenedor-buscador,
+body.modo-oscuro .emprendedor {
+    border-color: #45614c;
+    background: #243329;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .pagina-ciudad .destacado-tarjeta h2 {
+    color: #ffd166;
+}
+
+body.modo-oscuro .pagina-ciudad .destacado-tarjeta .destacado-aviso,
+body.modo-oscuro .pagina-ciudad .grupo-filtro select,
+body.modo-oscuro .pagina-ciudad .btn-favoritas,
+body.modo-oscuro .pagina-ciudad .btn-limpiar,
+body.modo-oscuro .chip-clima {
+    border-color: #8ba892;
+    background: #17221b;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .pagina-ciudad .btn-favoritas[aria-pressed="true"] {
+    border-color: #ff8a8f;
+    background: #4a1f22;
+    color: #ffe3e4;
+}
+
+body.modo-oscuro .emprendedor-foto {
+    background: #304536;
+}
+
+body.modo-oscuro .pagina-ciudad .foto-pendiente {
+    color: #edf5ee;
+}
+
+/* ---------- Alto contraste ---------- */
+body.alto-contraste .destacado-panel,
+body.alto-contraste .pagina-ciudad .contenedor-buscador,
+body.alto-contraste .emprendedor {
+    border: 1.5px solid #ffffff;
+    background: #000000;
+    color: #ffffff;
+}
+
+body.alto-contraste .pagina-ciudad .destacado-tarjeta h2 {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .pagina-ciudad .destacado-tarjeta h3,
+body.alto-contraste .pagina-ciudad .seccion-emprendedores > h2,
+body.alto-contraste .pagina-ciudad .emprendedor-info h3,
+body.alto-contraste .pagina-ciudad p {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .pagina-ciudad .destacado-tarjeta .destacado-aviso,
+body.alto-contraste .chip-clima,
+body.alto-contraste .destacado-esquina .btn-favorito,
+body.alto-contraste .carta-foto .btn-favorito,
+body.alto-contraste .pagina-ciudad .btn-favoritas {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
+}
+
+body.alto-contraste .destacado-esquina .btn-favorito.activo,
+body.alto-contraste .carta-foto .btn-favorito.activo,
+body.alto-contraste .pagina-ciudad .btn-favoritas[aria-pressed="true"],
+body.alto-contraste .btn-whatsapp,
+body.alto-contraste .destacado-boton,
+body.alto-contraste .pagina-ciudad .carta .carta-accion {
+    border-color: #ffff00;
+    background: #ffff00;
+    color: #000000 !important;
+}
+
+body.alto-contraste .btn-favoritas .corazon {
+    color: inherit;
+}
+
+body.alto-contraste .pagina-ciudad .foto-pendiente {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .emprendedor-foto {
+    background: #000000;
+    border-right: 1.5px solid #ffffff;
+}
