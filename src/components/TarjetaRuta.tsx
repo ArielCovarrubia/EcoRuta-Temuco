@@ -1,40 +1,46 @@
 import type { Ruta } from '../types/ruta';
-import type { EstadoClima } from '../hooks/useClima';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { textosRuta } from '../i18n/rutas';
-import { recurso } from '../utils/recursos';
+import { textosRuta, traducirValor } from '../i18n/rutas';
+import { useClimaRuta } from '../hooks/useClimaRuta';
 import BotonFavorito from './BotonFavorito';
-import InfoClima from './InfoClima';
+import ChipClima from './ChipClima';
+import Imagen from './Imagen';
+import { claseNivel } from './ResumenRuta';
 
 interface TarjetaRutaProps {
     ruta: Ruta;
-    clima: EstadoClima;
     alAbrir: (ruta: Ruta) => void;
 }
 
-function TarjetaRuta({ ruta, clima, alAbrir }: TarjetaRutaProps) {
-    const { idioma } = useIdioma();
+/** Tarjeta fotográfica: toda ella abre la ventana; el botón sirve además para el teclado. */
+function TarjetaRuta({ ruta, alAbrir }: TarjetaRutaProps) {
+    const { idioma, t } = useIdioma();
     const texto = textosRuta(ruta, idioma);
+    const { clima } = useClimaRuta(ruta);
 
     return (
-        <article
-            className="carta"
-            tabIndex={0}
-            role="button"
-            aria-haspopup="dialog"
-            onClick={() => alAbrir(ruta)}
-            onKeyDown={e => {
-                if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) {
-                    e.preventDefault();
-                    alAbrir(ruta);
-                }
-            }}
-        >
-            <BotonFavorito id={ruta.id} />
-            <img className="ruta-img" src={recurso(ruta.imagen)} alt={texto.alt} loading="lazy" />
+        <article className="carta" onClick={() => alAbrir(ruta)}>
+            <div className="carta-foto">
+                <Imagen className="ruta-img" camino={ruta.imagen} alt={texto.alt} sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw" />
+                <ChipClima clima={clima} />
+                <BotonFavorito id={ruta.id} />
+            </div>
             <h3>{texto.nombre}</h3>
-            <p>{texto.breve}</p>
-            <InfoClima clima={clima} />
+            <p className={`carta-datos ${claseNivel(ruta.dificultad)}`}>
+                <span className="punto-nivel" aria-hidden="true" />
+                <span className="sr-only">{t('modal.difficulty')} </span>
+                {traducirValor(ruta.dificultad, t)}
+                {ruta.distanciaKm > 0 && ` · ${ruta.distanciaKm} km`}
+            </p>
+            <p className="carta-resumen">{texto.breve}</p>
+            <button
+                type="button"
+                className="carta-accion"
+                aria-haspopup="dialog"
+                onClick={e => { e.stopPropagation(); e.currentTarget.focus(); alAbrir(ruta); }}
+            >
+                {t('extra.viewAndBook')}<span className="sr-only">: {texto.nombre}</span>
+            </button>
         </article>
     );
 }

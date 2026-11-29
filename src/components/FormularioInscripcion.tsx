@@ -1,50 +1,37 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { textosRuta, traducirValor } from '../i18n/rutas';
-import { hoyLocal } from '../utils/fechas';
+import { textosRuta } from '../i18n/rutas';
+import { fechaLarga, mañanaLocal } from '../utils/fechas';
+import SelectorFecha from './SelectorFecha';
+import { Trazo } from './Iconos';
 import { enviarInscripcionApi } from '../services/rutasApi.ts';
 import type { Inscripcion, Ruta } from '../types/ruta.ts';
 
 export interface FormularioInscripcionProps {
-    rutas?: Ruta[];
-    rutaIdInicial?: number;
-    rutaPredeterminada?: string;
-    dificultadRuta?: string;
-    rutaId?: number | string;
+    /** Ruta en la que se inscribe la persona. */
+    ruta: Ruta;
     origen?: 'api' | 'respaldo' | null;
+    /** Muestra el calendario y la hora antes de los datos personales. */
+    fechaPrimero?: boolean;
 }
 
-export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
-    rutas = [],
-    rutaIdInicial,
-    rutaPredeterminada = '',
-    dificultadRuta = '',
-    rutaId: propRutaId,
-    origen = null
-}) => {
+export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({ ruta, origen = null, fechaPrimero = false }) => {
     const { idioma, t } = useIdioma();
+    const { nombre: nombreRuta, horario } = textosRuta(ruta, idioma);
+    const horarios = ruta.horarios ?? (ruta.horaInicio ? [ruta.horaInicio] : []);
+    const horaPorDefecto = horarios.length === 1 ? horarios[0] : '';
+    const dias = ruta.dias?.length ? ruta.dias : [0, 1, 2, 3, 4, 5, 6];
 
     // 1. Estados
-    const idPorDefecto = rutaIdInicial ?? (propRutaId ? Number(propRutaId) : (rutas[0]?.id ?? 1));
-    const [rutaId, setRutaId] = useState<number>(idPorDefecto);
     const [nombre, setNombre] = useState<string>('');
     const [email, setEmail] = useState<string>('');
     const [telefono, setTelefono] = useState<string>('');
     const [cupos, setCupos] = useState<number>(1);
     const [fechaSalida, setFechaSalida] = useState<string>('');
+    const [horaSalida, setHoraSalida] = useState<string>(horaPorDefecto);
     const [nivelExperiencia, setNivelExperiencia] = useState<string>('Principiante');
     const [aceptaTerminos, setAceptaTerminos] = useState<boolean>(false);
     const [mostrarTerminos, setMostrarTerminos] = useState<boolean>(false);
-
-    // Sincronizar rutaId si cargan rutas asíncronamente
-    useEffect(() => {
-        if (rutas.length > 0 && (!rutaId || !rutas.some(r => r.id === rutaId))) {
-            setRutaId(rutaIdInicial ?? rutas[0].id);
-        }
-    }, [rutas, rutaIdInicial]);
-
-    // Ruta activa para calcular advertencias y metadatos
-    const rutaActual = rutas.find(r => r.id === rutaId);
 
     // Estados UI
     const [errores, setErrores] = useState<{ [key: string]: string }>({});
@@ -52,11 +39,10 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
     const [cargando, setCargando] = useState<boolean>(false);
 
     // 2. Seguridad (RN-04): una persona principiante no puede inscribirse en una ruta difícil
-    const inscripcionBloqueada =
-        nivelExperiencia === 'Principiante' &&
-        (rutaActual?.dificultad === 'Difícil' || (!rutaActual && dificultadRuta === 'Difícil'));
+    const inscripcionBloqueada = nivelExperiencia === 'Principiante' && ruta.dificultad === 'Difícil';
 
-    const fechaMinima = hoyLocal();
+    // Las salidas se reservan desde el día siguiente.
+    const fechaMinima = mañanaLocal();
 
     const validarFormulario = (): boolean => {
         const nuevosErrores: { [key: string]: string } = {};
@@ -65,6 +51,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
         if (!nombre.trim()) nuevosErrores.nombre = t('inscription.nameRequired');
         if (!email.trim() || !regexEmail.test(email)) nuevosErrores.email = t('contact.emailInvalid');
         if (!fechaSalida) nuevosErrores.fechaSalida = t('extra.dateRequired');
+        if (!horaSalida) nuevosErrores.horaSalida = t('extra.timeRequired');
         if (cupos < 1 || cupos > 5) nuevosErrores.cupos = t('inscription.spotsInvalid');
         if (!aceptaTerminos) nuevosErrores.aceptaTerminos = t('extra.termsRequired');
 
@@ -89,12 +76,13 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
 
         setCargando(true);
         const cargaUtil: Inscripcion = {
-            rutaId,
+            rutaId: ruta.id,
             nombreCompleto: nombre.trim(),
             correo: email.trim(),
             telefono: telefono.trim() || undefined,
             cantidadPersonas: cupos,
             fechaSalida,
+            horaSalida,
             nivelExperiencia: nivelExperiencia as Inscripcion['nivelExperiencia'],
             aceptaCondiciones: aceptaTerminos
         };
@@ -105,13 +93,14 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 name: nombre.trim(),
                 id: respuesta.id,
                 spots: cupos,
-                route: rutaActual ? textosRuta(rutaActual, idioma).nombre : ''
+                route: nombreRuta
             }));
             setNombre('');
             setEmail('');
             setTelefono('');
             setCupos(1);
             setFechaSalida('');
+            setHoraSalida(horaPorDefecto);
             setAceptaTerminos(false);
             setErrores({});
         } catch (err) {
@@ -120,6 +109,40 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
             setCargando(false);
         }
     };
+
+    const salida = (
+        <>
+            <fieldset className="campo-grupo campo-fieldset">
+                <legend>{t('extra.date')}</legend>
+                {horario && <p className="campo-ayuda">{t('extra.available', { schedule: horario })}</p>}
+                <SelectorFecha valor={fechaSalida} minima={fechaMinima} dias={dias} alElegir={setFechaSalida} />
+                {errores.fechaSalida && <span className="mensaje-error" role="alert">{errores.fechaSalida}</span>}
+            </fieldset>
+
+            <fieldset className="campo-grupo campo-fieldset">
+                <legend>{t('extra.time')}</legend>
+                {horarios.length > 0 ? (
+                    <div className="horarios">
+                        {horarios.map(h => (
+                            <label key={h} className="horario-opcion">
+                                <input type="radio" name="ins-hora" value={h} checked={horaSalida === h} onChange={() => setHoraSalida(h)} />
+                                <span><Trazo nombre="reloj" />{h}</span>
+                            </label>
+                        ))}
+                    </div>
+                ) : (
+                    <input type="time" id="ins-hora" aria-label={t('extra.time')} value={horaSalida} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setHoraSalida(e.target.value)} />
+                )}
+                {errores.horaSalida && <span className="mensaje-error" role="alert">{errores.horaSalida}</span>}
+            </fieldset>
+
+            {fechaSalida && horaSalida && (
+                <p className="salida-elegida" role="status">
+                    {t('extra.chosen', { date: fechaLarga(fechaSalida, idioma), time: horaSalida })}
+                </p>
+            )}
+        </>
+    );
 
     return (
         <form onSubmit={handleSubmit} className="tarjeta-formulario" noValidate style={{ marginTop: '1.5rem' }}>
@@ -137,29 +160,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 </div>
             )}
 
-            <div className="campo-grupo">
-                <label htmlFor="ins-ruta">{t('extra.route')}</label>
-                {rutas && rutas.length > 0 ? (
-                    <select
-                        id="ins-ruta"
-                        value={rutaId}
-                        onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setRutaId(Number(e.target.value))}
-                    >
-                        {rutas.map(r => (
-                            <option key={r.id} value={r.id}>
-                                {textosRuta(r, idioma).nombre} ({r.comuna}) — {t('modal.difficulty')} {traducirValor(r.dificultad, t)}
-                            </option>
-                        ))}
-                    </select>
-                ) : (
-                    <input
-                        type="text"
-                        id="ins-ruta"
-                        value={rutaPredeterminada || 'Cargando rutas...'}
-                        readOnly
-                    />
-                )}
-            </div>
+            {fechaPrimero && salida}
 
             <div className="campo-grupo">
                 <label htmlFor="ins-nombre">{t('inscription.fullName')}</label>
@@ -198,18 +199,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 />
             </div>
 
-            <div className="campo-grupo">
-                <label htmlFor="ins-fecha">{t('extra.date')}</label>
-                <input
-                    type="date"
-                    id="ins-fecha"
-                    min={fechaMinima}
-                    value={fechaSalida}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFechaSalida(e.target.value)}
-                    className={errores.fechaSalida ? 'invalido' : ''}
-                />
-                {errores.fechaSalida && <span className="mensaje-error" role="alert">{errores.fechaSalida}</span>}
-            </div>
+            {!fechaPrimero && salida}
 
             <div className="campo-grupo">
                 <label htmlFor="ins-experiencia">{t('extra.experience')}</label>
@@ -226,7 +216,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
 
             {inscripcionBloqueada && (
                 <div id="ins-aviso-seguridad" className="aviso-seguridad" role="alert">
-                    <strong>{t('extra.safetyTitle')}</strong> {t('extra.safety', { name: rutaActual ? textosRuta(rutaActual, idioma).nombre : '' })}
+                    <strong>{t('extra.safetyTitle')}</strong> {t('extra.safety', { name: nombreRuta })}
                 </div>
             )}
 
@@ -244,14 +234,14 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                 {errores.cupos && <span className="mensaje-error" role="alert">{errores.cupos}</span>}
             </div>
 
-            <div className="campo-grupo" style={{ flexDirection: 'row', alignItems: 'center', gap: '8px' }}>
+            <div className="campo-grupo campo-terminos">
                 <input
                     type="checkbox"
                     id="ins-terminos"
                     checked={aceptaTerminos}
                     onChange={(e: React.ChangeEvent<HTMLInputElement>) => setAceptaTerminos(e.target.checked)}
                 />
-                <label htmlFor="ins-terminos" style={{ marginBottom: 0 }}>
+                <label htmlFor="ins-terminos">
                     {t('extra.acceptTerms')}
                 </label>
             </div>
@@ -263,6 +253,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({
                     aria-expanded={mostrarTerminos}
                     className="btn-toggle-terminos"
                 >
+                    <Trazo nombre="info" />
                     {t(mostrarTerminos ? 'extra.hideTerms' : 'extra.showTerms')}
                 </button>
             </div>

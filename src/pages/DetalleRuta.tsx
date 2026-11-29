@@ -1,17 +1,22 @@
 import type { Ruta } from '../types/ruta';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { textosRuta, traducirValor } from '../i18n/rutas';
+import { textosRuta } from '../i18n/rutas';
 import { useTitulo } from '../hooks/useTitulo';
 import { obtenerRutaAnterior } from '../router';
-import { recurso } from '../utils/recursos';
 import { COMUNAS } from '../utils/comunas';
 import { normalizarTexto } from '../utils/rutas';
 import BotonFavorito from '../components/BotonFavorito';
-import Mapa from '../components/Mapa';
+import { useRutas } from '../context/RutasContext';
+import { FichaDatos, RecorridoRuta } from '../components/ResumenRuta';
+import MapaRuta from '../components/MapaRuta';
+import ClimaSemanal from '../components/ClimaSemanal';
+import { FormularioInscripcion } from '../components/FormularioInscripcion';
+import Imagen from '../components/Imagen';
 
 function DetalleRuta({ ruta }: { ruta: Ruta }) {
     const { idioma, t } = useIdioma();
     const texto = textosRuta(ruta, idioma);
+    const { origen } = useRutas();
     const comuna = COMUNAS.find(c => c.clave === normalizarTexto(ruta.comuna)) ?? COMUNAS[0];
     const anterior = obtenerRutaAnterior();
 
@@ -19,26 +24,38 @@ function DetalleRuta({ ruta }: { ruta: Ruta }) {
 
     return (
         <main>
-            <section className="detalle-ruta">
-                <BotonFavorito id={ruta.id} className="btn-favorito-ficha" />
-                <h2>{texto.nombre}</h2>
-                <img src={recurso(ruta.imagen)} alt={texto.alt} loading="lazy" />
-                <p>{texto.completa}</p>
-                <p><strong>{t('routePage.locationLabel')}</strong> {ruta.comuna}, Chile</p>
-                <p><strong>{t('routePage.durationLabel')}</strong> {ruta.horasSenderismo} {t('extra.hours')}</p>
-                <p><strong>{t('modal.difficulty')}</strong> {traducirValor(ruta.dificultad, t)}</p>
-                <p><strong>{t('modal.attractions')}</strong> {texto.atractivos.join(', ')}</p>
+            <section className="detalle-ruta ficha" aria-labelledby="titulo-ruta">
+                <div className="ficha-cabecera">
+                    <h2 id="titulo-ruta">{texto.nombre}</h2>
+                    <BotonFavorito id={ruta.id} className="btn-favorito-ficha" />
+                </div>
+                <Imagen className="ficha-img" camino={ruta.imagen} alt={texto.alt} sizes="(min-width: 1260px) 1140px, 100vw" prioridad />
 
-                <section className="seccion-mapa" style={{ margin: '1.5rem 0' }}>
-                    <h2>{t('routes.mapTitle')}</h2>
-                    <Mapa
-                        latitud={ruta.ubicacionInicio.latitud}
-                        longitud={ruta.ubicacionInicio.longitud}
-                        titulo={texto.nombre}
-                        detalle={t('routePage.startPoint')}
-                        abrirGlobo
-                    />
-                </section>
+                <div className="ficha-barra">
+                    <FichaDatos ruta={ruta} />
+                    <button
+                        type="button"
+                        className="btn-ciudad btn-ir-inscripcion"
+                        onClick={() => document.getElementById('inscripcion')?.scrollIntoView({ behavior: 'smooth' })}
+                    >
+                        {t('extra.signUp')}
+                    </button>
+                </div>
+
+                <ClimaSemanal ruta={ruta} />
+
+                <div className="columnas-ruta">
+                    <div>
+                        <h3>{t('extra.about')}</h3>
+                        {texto.destacado && texto.destacado !== texto.completa && <p>{texto.destacado}</p>}
+                        <p>{texto.completa}</p>
+                        <RecorridoRuta ruta={ruta} />
+                        <MapaRuta ruta={ruta} />
+                    </div>
+                    <div id="inscripcion">
+                        <FormularioInscripcion key={ruta.id} ruta={ruta} origen={origen} fechaPrimero />
+                    </div>
+                </div>
 
                 <a href={`#${anterior === `/${comuna.clave}` ? anterior : `/${comuna.clave}`}`} className="btn-ciudad">
                     {t('routes.back')}
