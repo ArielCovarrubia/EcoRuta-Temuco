@@ -7,6 +7,10 @@ interface TextoRuta {
     brief: string;
     full: string;
     attractions: string[];
+    highlight?: string;
+    schedule?: string;
+    duration?: string;
+    location?: string;
 }
 
 const CLAVES_VALORES: Record<string, string> = {
@@ -37,6 +41,13 @@ export function textosRuta(ruta: Ruta, idioma: Idioma) {
         breve: en?.brief ?? ruta.descripcionBreve,
         completa: en?.full ?? ruta.descripcionCompleta,
         atractivos: en?.attractions ?? ruta.atractivos,
+        horario: en?.schedule ?? ruta.horario,
+        destacado: en?.highlight ?? ruta.destacado,
+        duracion: en?.duration ?? ruta.duracion,
+        comoLlegar: en?.location ?? ruta.comoLlegar,
+        // Si el punto se llama igual que "cómo llegar", también se muestra traducido.
+        inicio: ruta.ubicacionInicio.nombre === ruta.comoLlegar && en?.location ? en.location : ruta.ubicacionInicio.nombre,
+        fin: ruta.ubicacionFin.nombre === ruta.comoLlegar && en?.location ? en.location : ruta.ubicacionFin.nombre,
         alt: idioma === 'en' ? nombre : ruta.altImagen || ruta.nombre
     };
 }

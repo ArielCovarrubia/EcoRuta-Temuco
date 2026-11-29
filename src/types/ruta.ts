@@ -31,6 +31,13 @@ export interface Ruta {
     horasSenderismo: number;
     fechaInicio: string;
     horaInicio: string;
+    horario?: string; // Atención habitual en texto
+    dias?: number[]; // Días con salida: 0 = domingo ... 6 = sábado
+    horarios?: string[]; // Horas de salida "HH:MM"; vacío = acceso libre
+    duracion?: string;
+    destacado?: string;
+    comoLlegar?: string;
+    ubicacionAproximada?: boolean;
     ubicacionInicio: Ubicacion;
     ubicacionFin: Ubicacion;
     atractivos: string[];
@@ -51,6 +58,7 @@ export interface Inscripcion {
     rutaId: number;
     nombreRuta?: string;
     fechaSalida: string;
+    horaSalida?: string;
     nombreCompleto: string;
     correo: string;
     telefono?: string;

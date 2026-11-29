@@ -1,25 +1,45 @@
 import { useEffect, useState } from 'react';
 import { consultarClima } from '../services/climaApi';
 import type { DatosClima } from '../services/climaApi';
-import type { InfoComuna } from '../utils/comunas';
 
 export type EstadoClima =
     | { tipo: 'consultando' }
     | { tipo: 'error' }
     | { tipo: 'datos'; datos: DatosClima };
 
-/** Una sola consulta por comuna, compartida por todas sus tarjetas (HU-04). */
-export function useClima(comuna: InfoComuna): EstadoClima {
+export interface Lugar {
+    latitud: number;
+    longitud: number;
+    nombre: string;
+}
+
+const VIGENCIA = 10 * 60 * 1000;
+const consultas = new Map<string, { momento: number; pedido: Promise<DatosClima> }>();
+
+/** Varias partes de la página piden el mismo lugar (destacada, tarjeta, ventana): se consulta una vez. */
+function pedirClima(latitud: number, longitud: number, nombre: string): Promise<DatosClima> {
+    const clave = `${latitud},${longitud},${nombre}`;
+    const previa = consultas.get(clave);
+    if (previa && Date.now() - previa.momento < VIGENCIA) return previa.pedido;
+
+    const pedido = consultarClima(latitud, longitud, nombre);
+    consultas.set(clave, { momento: Date.now(), pedido });
+    pedido.catch(() => consultas.delete(clave));
+    return pedido;
+}
+
+/** Clima actual de un lugar (HU-04). */
+export function useClima({ latitud, longitud, nombre }: Lugar): EstadoClima {
     const [estado, setEstado] = useState<EstadoClima>({ tipo: 'consultando' });
 
     useEffect(() => {
         let vigente = true;
         setEstado({ tipo: 'consultando' });
-        consultarClima(comuna.latitud, comuna.longitud, comuna.nombre)
+        pedirClima(latitud, longitud, nombre)
             .then(datos => { if (vigente) setEstado({ tipo: 'datos', datos }); })
             .catch(() => { if (vigente) setEstado({ tipo: 'error' }); });
         return () => { vigente = false; };
-    }, [comuna]);
+    }, [latitud, longitud, nombre]);
 
     return estado;
 }

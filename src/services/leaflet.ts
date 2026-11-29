@@ -1,18 +1,28 @@
 // Leaflet se carga desde unpkg solo en las páginas que muestran un mapa.
 export interface MapaLeaflet {
     setView(centro: [number, number], zoom: number): MapaLeaflet;
+    fitBounds(puntos: [number, number][], opciones: { padding: [number, number]; maxZoom: number }): MapaLeaflet;
+    invalidateSize(): void;
     remove(): void;
 }
 export interface MarcadorLeaflet {
     addTo(mapa: MapaLeaflet): MarcadorLeaflet;
     bindPopup(contenido: HTMLElement): MarcadorLeaflet;
     openPopup(): MarcadorLeaflet;
-    setPopupContent(contenido: HTMLElement): void;
+    closePopup(): MarcadorLeaflet;
+    on(evento: 'click', accion: () => void): MarcadorLeaflet;
+    getElement(): HTMLElement | undefined;
 }
+export interface IconoLeaflet { readonly __icono?: never }
 export interface Leaflet {
-    map(elemento: HTMLElement, opciones: { gestureHandling: boolean }): MapaLeaflet;
+    map(elemento: HTMLElement, opciones: {
+        gestureHandling: boolean; dragging?: boolean; touchZoom?: boolean; scrollWheelZoom?: boolean;
+        doubleClickZoom?: boolean; boxZoom?: boolean; keyboard?: boolean; zoomControl?: boolean;
+    }): MapaLeaflet;
     tileLayer(url: string, opciones: { maxZoom: number; attribution: string }): { addTo(mapa: MapaLeaflet): void };
-    marker(posicion: [number, number]): MarcadorLeaflet;
+    marker(posicion: [number, number], opciones?: { icon?: IconoLeaflet; title?: string; alt?: string; interactive?: boolean; keyboard?: boolean }): MarcadorLeaflet;
+    divIcon(opciones: { className: string; html: string; iconSize: [number, number]; iconAnchor: [number, number]; popupAnchor: [number, number] }): IconoLeaflet;
+    polyline(puntos: [number, number][], opciones: { color: string; weight: number; dashArray: string }): { addTo(mapa: MapaLeaflet): void };
 }
 
 const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
