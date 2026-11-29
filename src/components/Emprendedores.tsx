@@ -3,6 +3,9 @@ import { obtenerEmprendedoresApi } from '../services/emprendedoresApi';
 import type { Emprendedor } from '../types/Emprendedor';
 import { useIdioma, buscarTraduccion } from '../i18n/IdiomaContext';
 import { normalizarTexto } from '../utils/rutas';
+import { recurso } from '../utils/recursos';
+import { FOTOS_EMPRENDEDORES } from '../utils/fotosEmprendedores';
+import { Trazo } from './Iconos';
 
 function claveDescripcion(texto: string): string {
     return normalizarTexto(texto)
@@ -35,29 +38,45 @@ function Emprendedores({ comuna }: { comuna: string }) {
         e.descripcion;
 
     return (
-        <div id="contenedor-emprendedores" className="grilla-ciudades">
+        <div id="contenedor-emprendedores" className="grilla-emprendedores">
             {error && <p className="mensaje-error">{t('routes.error')}</p>}
             {!error && !lista && <p className="mensaje-estado mensaje-cargando">{t('routes.loading')}</p>}
             {lista?.length === 0 && <p className="mensaje-info">{t('routes.empty')}</p>}
-            {lista?.map(emp => (
-                <article className="carta-ciudad" key={emp.id}>
-                    <h3>{emp.nombre}</h3>
-                    <p><strong>{t('routes.location')}:</strong> {emp.ubicacion}</p>
-                    <p>{descripcion(emp)}</p>
-                    <p><strong>{t('routes.score')}:</strong> {emp.puntajeSustentable} / 12</p>
-                    <div className="contacto-emprendedor" style={{ marginTop: '0.8rem', textAlign: 'center' }}>
-                        <a
-                            href={`https://wa.me/${String(emp.whatsapp ?? '').replace(/\D/g, '')}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-ciudad"
-                        >
-                            WhatsApp
-                        </a>
-                        <p style={{ fontSize: '0.8rem', marginTop: '0.4rem', color: '#4a5568' }}>{emp.redesSociales}</p>
-                    </div>
-                </article>
-            ))}
+            {lista?.map(emp => {
+                const foto = emp.imagen || FOTOS_EMPRENDEDORES[Number(emp.id)];
+
+                return (
+                    <article className="emprendedor" key={emp.id}>
+                        <div className="emprendedor-foto">
+                            {foto ? (
+                                <img src={/^https?:/.test(foto) ? foto : recurso(foto)} alt={emp.nombre} loading="lazy" decoding="async" />
+                            ) : (
+                                <p className="foto-pendiente"><Trazo nombre="foto" />{t('extra.photoPending')}</p>
+                            )}
+                        </div>
+                        <div className="emprendedor-info">
+                            <h3>{emp.nombre}</h3>
+                            <ul className="emprendedor-datos">
+                                <li><Trazo nombre="pin" /><span className="sr-only">{t('routes.location')}: </span>{emp.ubicacion}</li>
+                                <li><Trazo nombre="hoja" />{t('routes.score')}: {emp.puntajeSustentable} / 12</li>
+                            </ul>
+                            <p className="emprendedor-descripcion">{descripcion(emp)}</p>
+                            <div className="emprendedor-acciones">
+                                <a
+                                    href={`https://wa.me/${String(emp.whatsapp ?? '').replace(/\D/g, '')}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-whatsapp"
+                                    aria-label={`WhatsApp: ${emp.nombre}`}
+                                >
+                                    <Trazo nombre="telefono" />WhatsApp
+                                </a>
+                            </div>
+                            {emp.redesSociales && <p className="emprendedor-redes">{emp.redesSociales}</p>}
+                        </div>
+                    </article>
+                );
+            })}
         </div>
     );
 }

@@ -1,11 +1,15 @@
 import { useRef } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { traducirValor } from '../i18n/rutas';
+import { Trazo } from './Iconos';
 
 export interface Filtros {
     dificultad: string;
     actividad: string;
+    favoritas: boolean;
 }
+
+export const SIN_FILTROS: Filtros = { dificultad: '', actividad: '', favoritas: false };
 
 // Lista cerrada de valores (RN-07).
 export const DIFICULTADES = ['Fácil', 'Media', 'Difícil'];
@@ -22,8 +26,8 @@ function FiltrosRutas({ filtros, alCambiar }: Props) {
     const refActividad = useRef<HTMLSelectElement>(null);
 
     const campos = [
-        { id: 'dificultad' as const, etiqueta: 'routes.difficulty', opciones: DIFICULTADES, ref: refDificultad },
-        { id: 'actividad' as const, etiqueta: 'routes.activityType', opciones: ACTIVIDADES, ref: refActividad }
+        { id: 'dificultad' as const, etiqueta: 'routes.difficulty', vacio: 'extra.filterDifficulty', opciones: DIFICULTADES, ref: refDificultad },
+        { id: 'actividad' as const, etiqueta: 'routes.activityType', vacio: 'extra.filterActivity', opciones: ACTIVIDADES, ref: refActividad }
     ];
     const activos = campos.filter(c => filtros[c.id]);
 
@@ -32,22 +36,34 @@ function FiltrosRutas({ filtros, alCambiar }: Props) {
             <form className="formulario-filtros" aria-label={t('a11y.filters')} onSubmit={e => e.preventDefault()}>
                 {campos.map(campo => (
                     <div className="grupo-filtro" key={campo.id}>
-                        <label htmlFor={`filtro-${campo.id}`}>{t(campo.etiqueta)}</label>
+                        <label htmlFor={`filtro-${campo.id}`} className="sr-only">{t(campo.etiqueta)}</label>
                         <select
                             ref={campo.ref}
                             id={`filtro-${campo.id}`}
                             value={filtros[campo.id]}
                             onChange={e => alCambiar({ ...filtros, [campo.id]: e.target.value })}
                         >
-                            <option value="">{t('routes.all')}</option>
+                            {/* Sin elegir nada, la lista muestra su propio nombre. */}
+                            <option value="">{t(campo.vacio)}</option>
                             {campo.opciones.map(valor => (
                                 <option key={valor} value={valor}>{traducirValor(valor, t)}</option>
                             ))}
                         </select>
                     </div>
                 ))}
-                <button type="button" className="btn-limpiar" onClick={() => alCambiar({ dificultad: '', actividad: '' })}>
-                    {t('routes.clearFilters')}
+                <button
+                    type="button"
+                    id="filtro-favoritas"
+                    className="btn-favoritas"
+                    aria-pressed={filtros.favoritas}
+                    onClick={() => alCambiar({ ...filtros, favoritas: !filtros.favoritas })}
+                >
+                    <span className="corazon" aria-hidden="true">♥</span>
+                    {t('extra.favorites')}
+                </button>
+                <button type="button" className="btn-limpiar" aria-label={t('routes.clearFilters')} onClick={() => alCambiar(SIN_FILTROS)}>
+                    <Trazo nombre="reiniciar" />
+                    {t('extra.clear')}
                 </button>
             </form>
 
