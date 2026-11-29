@@ -25,14 +25,29 @@
       "longitud": -72.5881
     },
     "atractivos": [
-      "Miradores de la ciudad",
-      "Bosque nativo",
-      "Zona de copihues",
-      "La Patagua (sitio histórico)"
+      "Pataguas monumentales",
+      "Mirador Antupirén",
+      "Centro de Información Ambiental"
     ],
     "estado": "Publicado",
     "puntajeSustentable": 11,
-    "urlDetalle": "paginas extra/ruta-temuco.html"
+    "urlDetalle": "paginas extra/ruta-temuco.html",
+    "destacado": "Monumento Natural ubicado a pasos del centro de Temuco. Cuenta con senderos rodeados de selva valdiviana e impresionantes miradores hacia la ciudad.",
+    "duracion": "2 horas",
+    "horario": "Lunes a Domingo - 08:30 AM",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [
+      "08:30"
+    ],
+    "comoLlegar": "Av. Arturo Prat final, Temuco"
   },
   {
     "id": 3,
@@ -60,14 +75,28 @@
       "longitud": -71.7103
     },
     "atractivos": [
-      "Lago Tinquilco",
-      "Sendero Los Lagos",
-      "Saltos de agua",
+      "Laguna Verde",
+      "Lago Toro",
       "Araucarias milenarias",
-      "Vista al volcán Villarrica"
+      "Cascadas"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 12
+    "puntajeSustentable": 12,
+    "destacado": "Recorrido entre milenarias araucarias y hermosas lagunas cordilleranas de origen volcánico. Un clásico del trekking en la Araucanía.",
+    "duracion": "5 a 6 horas",
+    "horario": "Martes a Domingo - 08:00 AM",
+    "dias": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "horarios": [
+      "08:00"
+    ],
+    "comoLlegar": "Sector Lago Tinquilco, Caburgua / Temuco"
   },
   {
     "id": 12,
@@ -84,16 +113,16 @@
     "horasSenderismo": 4,
     "fechaInicio": "",
     "horaInicio": "09:00",
-    "horario": "Miércoles a Domingo - 09:00",
+    "horario": "Miércoles a Domingo - 09:00 AM",
     "ubicacionInicio": {
-      "nombre": "Comuna de Curacautín / Ruta internacional",
-      "latitud": 0,
-      "longitud": 0
+      "nombre": "Cráter Navidad",
+      "latitud": -38.370027,
+      "longitud": -71.552389
     },
     "ubicacionFin": {
-      "nombre": "Comuna de Curacautín / Ruta internacional",
-      "latitud": 0,
-      "longitud": 0
+      "nombre": "Cráter Navidad",
+      "latitud": -38.370027,
+      "longitud": -71.552389
     },
     "atractivos": [
       "Cráter Navidad",
@@ -101,7 +130,21 @@
       "Vistas al Volcán Lonquimay"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 0
+    "puntajeSustentable": 0,
+    "destacado": "Espectacular sendero entre escoriales volcánicos y bosques nativos a los pies del volcán Lonquimay.",
+    "duracion": "4 horas",
+    "dias": [
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "horarios": [
+      "09:00"
+    ],
+    "comoLlegar": "Comuna de Curacautín / Ruta internacional",
+    "ubicacionAproximada": true
   },
   {
     "id": 2,
@@ -129,12 +172,40 @@
       "longitud": -72.5915
     },
     "atractivos": [
-      "Ribera del río Cautín",
-      "Senderos planos",
-      "Áreas de picnic"
+      "Plaza de los Plátanos",
+      "Ciclovías",
+      "Juegos inclusivos",
+      "Vegetación riberana"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 10
+    "puntajeSustentable": 10,
+    "destacado": "Extenso parque urbano junto al río Cautín con ciclovías, plazas temáticas y senderos de caminata accesible.",
+    "duracion": "1.5 horas (caminata familiar)",
+    "horario": "Todos los días - 07:00 AM a 08:00 PM",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00"
+    ],
+    "comoLlegar": "Borde Río Cautín, Temuco"
   },
   {
     "id": 13,
@@ -151,16 +222,16 @@
     "horasSenderismo": 1,
     "fechaInicio": "",
     "horaInicio": "09:00",
-    "horario": "Martes a Domingo - 09:00",
+    "horario": "Martes a Domingo - 09:00 AM",
     "ubicacionInicio": {
       "nombre": "Cumbre Cerro Ñielol, Temuco",
-      "latitud": 0,
-      "longitud": 0
+      "latitud": -38.7245,
+      "longitud": -72.5881
     },
     "ubicacionFin": {
       "nombre": "Cumbre Cerro Ñielol, Temuco",
-      "latitud": 0,
-      "longitud": 0
+      "latitud": -38.7245,
+      "longitud": -72.5881
     },
     "atractivos": [
       "Esculturas Chemamüll",
@@ -168,7 +239,22 @@
       "Hito Histórico de Paz"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 0
+    "puntajeSustentable": 0,
+    "destacado": "Sitio de alto valor histórico y cultural mapuche, donde se ubican los Chemamüll y el hito del parlamento de 1881.",
+    "duracion": "1 hora (recorrido cultural)",
+    "dias": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "horarios": [
+      "09:00"
+    ],
+    "comoLlegar": "Cumbre Cerro Ñielol, Temuco",
+    "ubicacionAproximada": true
   },
   {
     "id": 4,
@@ -193,15 +279,27 @@
     "ubicacionFin": {
       "nombre": "Mirador Base de la Cascada",
       "latitud": -39.3155,
-      "longitud": -71.7570
+      "longitud": -71.757
     },
     "atractivos": [
-      "Cascada",
-      "Bosque nativo"
+      "Cascada de 30m",
+      "Flora nativa",
+      "Avistamiento de aves local"
     ],
     "estado": "Publicado",
     "puntajeSustentable": 9,
-    "urlDetalle": "paginas extra/ruta-pucon.html"
+    "urlDetalle": "paginas extra/ruta-pucon.html",
+    "destacado": "Camina hasta esta impresionante cascada escondida de 30 metros de caída entre denso bosque nativo y rocas volcánicas.",
+    "duracion": "2 horas (caminata suave)",
+    "horario": "Sábados y Domingos - 09:00 AM",
+    "dias": [
+      6,
+      0
+    ],
+    "horarios": [
+      "09:00"
+    ],
+    "comoLlegar": "Km 30 camino a Palguín, Pucón"
   },
   {
     "id": 5,
@@ -225,16 +323,32 @@
     },
     "ubicacionFin": {
       "nombre": "Sendero Ribera Río Liucura",
-      "latitud": -39.2330,
+      "latitud": -39.233,
       "longitud": -71.6505
     },
     "atractivos": [
-      "Piscinas termales al aire libre",
-      "Río Liucura",
+      "Aguas termales",
+      "Hidromasaje natural",
       "Bosque nativo"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 10
+    "puntajeSustentable": 10,
+    "destacado": "Piscinas de aguas termales naturales a orillas del río Liucura. Perfecto para una jornada de descanso y revitalización.",
+    "duracion": "4 horas (recreativo)",
+    "horario": "Todos los días - 10:00 AM",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [
+      "10:00"
+    ],
+    "comoLlegar": "Sector Huife Alto, Pucón"
   },
   {
     "id": 6,
@@ -262,12 +376,28 @@
       "longitud": -71.8331
     },
     "atractivos": [
-      "Cascadas",
-      "Pozas de agua turquesa",
-      "Miradores"
+      "Pozas turquesa",
+      "Pasarelas de madera",
+      "Cascadas menores"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 10
+    "puntajeSustentable": 10,
+    "destacado": "Pozas profundas de agua color turquesa formadas por vertientes subterráneas del Lago Caburgua que afloran entre la vegetación.",
+    "duracion": "1.5 horas (pasarelas accesibles)",
+    "horario": "Lunes a Domingo - 09:30 AM",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [
+      "09:30"
+    ],
+    "comoLlegar": "Sector Caburgua, Pucón"
   },
   {
     "id": 7,
@@ -297,10 +427,25 @@
     "atractivos": [
       "Araucarias milenarias",
       "Lagunas de altura",
-      "Mirador a los volcanes"
+      "Vista panorámica de volcanes"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 12
+    "puntajeSustentable": 12,
+    "destacado": "Una de las primeras reservas privadas del país. Trekking exigente rodeado de araucarias milenarias y miradores hacia los volcanes.",
+    "duracion": "6 a 8 horas (exigente)",
+    "horario": "Martes a Domingo - 08:30 AM",
+    "dias": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "horarios": [
+      "08:30"
+    ],
+    "comoLlegar": "Sector Pichares, Pucón"
   },
   {
     "id": 8,
@@ -328,12 +473,29 @@
       "longitud": -71.8845
     },
     "atractivos": [
-      "Rafting",
-      "Río Trancura",
-      "Paisaje de cañón"
+      "Rápidos clase III/IV",
+      "Cañón rocoso",
+      "Bosque templado lluvioso"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 10
+    "puntajeSustentable": 10,
+    "destacado": "Recorrido de rafting y senderismo a lo largo del cañón del río Trancura, combinando adrenalina y hermosos paisajes cordilleranos.",
+    "duracion": "3 horas (actividad acuática)",
+    "horario": "Diario - 11:00 AM y 03:00 PM",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [
+      "11:00",
+      "15:00"
+    ],
+    "comoLlegar": "Río Trancura, Pucón"
   },
   {
     "id": 9,
@@ -361,13 +523,27 @@
       "longitud": -72.2198
     },
     "atractivos": [
-      "Lago Villarrica",
-      "Vista al volcán",
-      "Playa"
+      "Playa grande",
+      "Esculturas locales",
+      "Atardecer sobre el lago"
     ],
     "estado": "Publicado",
     "puntajeSustentable": 10,
-    "urlDetalle": "paginas extra/ruta-villarrica.html"
+    "urlDetalle": "paginas extra/ruta-villarrica.html",
+    "destacado": "Paseo peatonal bordeando el lago Villarrica con playas de arena volcánica y vistas privilegiadas al volcán.",
+    "duracion": "1.5 horas (caminata contemplativa)",
+    "horario": "Acceso libre 24/7",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [],
+    "comoLlegar": "Av. Costanera, Villarrica"
   },
   {
     "id": 10,
@@ -395,11 +571,33 @@
       "longitud": -72.2285
     },
     "atractivos": [
-      "Colección mapuche",
-      "Historia local"
+      "Platería mapuche",
+      "Cerámica ancestral",
+      "Documentos históricos"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 9
+    "puntajeSustentable": 9,
+    "destacado": "Exhibición permanente de cerámica, platería y piezas arqueológicas que rescatan la rica historia de la cultura Mapuche.",
+    "duracion": "1 hora (visita guiada)",
+    "horario": "Lunes a Viernes - 10:00 AM a 06:00 PM",
+    "dias": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "horarios": [
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00"
+    ],
+    "comoLlegar": "Pedro de Valdivia 365, Villarrica"
   },
   {
     "id": 11,
@@ -427,12 +625,26 @@
       "longitud": -72.2245
     },
     "atractivos": [
-      "Artesanía",
       "Gastronomía mapuche",
-      "Tradiciones"
+      "Artesanía en madera y telar",
+      "Música folclórica"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 11
+    "puntajeSustentable": 11,
+    "destacado": "Espacio cultural y gastronómico donde artesanos locales ofrecen productos típicos, textiles en telar y comida tradicional.",
+    "duracion": "2 horas (gastronomía y compras)",
+    "horario": "Miércoles a Domingo - 11:00 AM",
+    "dias": [
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "horarios": [
+      "11:00"
+    ],
+    "comoLlegar": "Sector Muelle Histórico, Villarrica"
   },
   {
     "id": 14,
@@ -449,16 +661,16 @@
     "horasSenderismo": 4,
     "fechaInicio": "",
     "horaInicio": "10:00",
-    "horario": "Todos los días - 10:00",
+    "horario": "Todos los días - 10:00 AM",
     "ubicacionInicio": {
       "nombre": "Fundo Coñaripe / Panguipulli cerca de Villarrica",
-      "latitud": 0,
-      "longitud": 0
+      "latitud": -39.500891,
+      "longitud": -71.874238
     },
     "ubicacionFin": {
       "nombre": "Fundo Coñaripe / Panguipulli cerca de Villarrica",
-      "latitud": 0,
-      "longitud": 0
+      "latitud": -39.500891,
+      "longitud": -71.874238
     },
     "atractivos": [
       "20 pozas termales",
@@ -466,7 +678,23 @@
       "Cascada natural"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 0
+    "puntajeSustentable": 0,
+    "destacado": "Santuario termal en medio de una quebrada nativa, articulado por pasarelas rojas de madera rodeadas de vegetación exuberante.",
+    "duracion": "4 horas",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [
+      "10:00"
+    ],
+    "comoLlegar": "Fundo Coñaripe / Panguipulli cerca de Villarrica",
+    "ubicacionAproximada": true
   },
   {
     "id": 15,
@@ -500,6 +728,19 @@
       "Avistamiento del volcán"
     ],
     "estado": "Publicado",
-    "puntajeSustentable": 0
+    "puntajeSustentable": 0,
+    "destacado": "Punto elevado en la zona alta de la ciudad que ofrece una vista panorámica despejada del Lago y el Volcán Villarrica.",
+    "duracion": "1 hora",
+    "dias": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "horarios": [],
+    "comoLlegar": "Sector Bellavista, Villarrica"
   }
 ]

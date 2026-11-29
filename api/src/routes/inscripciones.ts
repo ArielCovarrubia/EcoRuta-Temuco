@@ -117,6 +117,9 @@ router.post('/', (req: Request, res: Response) => {
             rutaId,
             nombreRuta: ruta?.nombre || 'Ruta seleccionada',
             fechaSalida,
+            horaSalida: typeof body.horaSalida === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(body.horaSalida)
+                ? body.horaSalida
+                : undefined,
             nombreCompleto: nombre,
             correo,
             telefono: typeof body.telefono === 'string' ? body.telefono.trim() : undefined,
