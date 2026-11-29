@@ -5,7 +5,8 @@ import type { Idioma } from '../i18n/IdiomaContext';
 import { TAMANOS, usePreferencias } from '../context/PreferenciasContext';
 import { useFocoAtrapado } from '../hooks/useFocoAtrapado';
 import { useUbicacion } from '../router';
-import { REDES } from './Iconos';
+import { Icono, REDES, Trazo } from './Iconos';
+import { ABRIR_EMERGENCIA } from './Emergencia';
 
 const CLAVES_TAMANO = {
     'pequeno': 'header.small',
@@ -35,6 +36,12 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
     }, [abierto]);
 
     useEffect(() => { setAbierto(false); }, [ruta]);
+
+    // Mientras el menú está abierto, su propio botón de emergencia reemplaza al flotante.
+    useEffect(() => {
+        document.body.classList.toggle('menu-abierto', abierto);
+        return () => document.body.classList.remove('menu-abierto');
+    }, [abierto]);
 
     useFocoAtrapado(panel, abierto && visible, () => setAbierto(false));
 
@@ -74,91 +81,112 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
                 aria-hidden={!abierto}
                 hidden={!visible}
             >
-                <button id="btn-cerrar-menu" type="button" aria-label={t('header.menuClose')} onClick={() => setAbierto(false)}>
-                    ×
-                </button>
+                <div className="menu-cabecera">
+                    <p className="menu-titulo"><Trazo nombre="hoja" />{t('extra.menuTitle')}</p>
+                    <button id="btn-cerrar-menu" type="button" aria-label={t('header.menuClose')} onClick={() => setAbierto(false)}>
+                        ×
+                    </button>
+                </div>
 
-                <section className="seccion-contactos">
-                    <h2>{t('header.contacts')}</h2>
-                    <p>{t('header.emailPending')}</p>
-                    <p>{t('header.phonePending')}</p>
-                    <a id="enlace-contacto" href="#/contacto" onClick={() => setAbierto(false)}>
-                        <span>{t('header.contact')}</span>
-                    </a>
-                    <div className="redes-menu">
-                        {REDES.map(red => (
-                            <a key={red.nombre} href={red.url} target="_blank" rel="noopener noreferrer" aria-label={t(red.menu)}>
-                                {red.nombre}
-                            </a>
-                        ))}
-                    </div>
-                </section>
+                <div className="menu-cuerpo">
+                    <section className="seccion-accesibilidad">
+                        <h2>{t('header.accessibility')}</h2>
+                        <fieldset className="grupo-tamano-texto">
+                            <legend>{t('header.textSize')}</legend>
+                            <div className="botones-tamano">
+                                {TAMANOS.map(tamano => (
+                                    <button
+                                        key={tamano}
+                                        type="button"
+                                        className="btn-tamano"
+                                        aria-pressed={p.tamano === tamano}
+                                        onClick={() => {
+                                            p.cambiarTamano(tamano);
+                                            setAnuncio(t('extra.textSizeSet', { name: t(CLAVES_TAMANO[tamano]) }));
+                                        }}
+                                    >
+                                        {t(CLAVES_TAMANO[tamano])}
+                                    </button>
+                                ))}
+                            </div>
+                        </fieldset>
 
-                <section className="seccion-accesibilidad">
-                    <h2>{t('header.accessibility')}</h2>
-                    <fieldset className="grupo-tamano-texto">
-                        <legend>{t('header.textSize')}</legend>
-                        <div className="botones-tamano">
-                            {TAMANOS.map(tamano => (
-                                <button
-                                    key={tamano}
-                                    type="button"
-                                    className="btn-tamano"
-                                    aria-pressed={p.tamano === tamano}
-                                    onClick={() => {
-                                        p.cambiarTamano(tamano);
-                                        setAnuncio(t('extra.textSizeSet', { name: t(CLAVES_TAMANO[tamano]) }));
-                                    }}
-                                >
-                                    {t(CLAVES_TAMANO[tamano])}
-                                </button>
+                        <p className="sr-only" aria-live="polite" aria-atomic="true">{anuncio}</p>
+
+                        <label className="interruptor">
+                            <span>{t('header.highContrast')}</span>
+                            <input
+                                type="checkbox"
+                                role="switch"
+                                id="contraste-alto"
+                                checked={p.contraste}
+                                onChange={e => p.cambiarContraste(e.target.checked)}
+                                onKeyDown={alPulsarEnter(() => p.cambiarContraste(!p.contraste))}
+                            />
+                        </label>
+                        <label className="interruptor">
+                            <span>{t('header.darkMode')}</span>
+                            <input
+                                type="checkbox"
+                                role="switch"
+                                id="btn-tema"
+                                checked={p.oscuro}
+                                onChange={e => p.cambiarOscuro(e.target.checked)}
+                                onKeyDown={alPulsarEnter(() => p.cambiarOscuro(!p.oscuro))}
+                            />
+                        </label>
+
+                        <div className="selector-idioma">
+                            <label htmlFor="selector-idioma">{t('header.language')}</label>
+                            <div className="selector-con-icono">
+                                <Trazo nombre="globo" />
+                                <select id="selector-idioma" value={idioma} onChange={e => p.cambiarIdioma(e.target.value as Idioma)}>
+                                    <option value="es">Español</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="seccion-contactos">
+                        <h2>{t('header.contacts')}</h2>
+                        <p><Trazo nombre="correo" />{t('header.emailPending')}</p>
+                        <p><Trazo nombre="telefono" />{t('header.phonePending')}</p>
+                        <a id="enlace-contacto" href="#/contacto" onClick={() => setAbierto(false)}>
+                            <span>{t('extra.contactUs')}</span>
+                        </a>
+                        <div className="redes-menu">
+                            {REDES.map(red => (
+                                <a key={red.nombre} className={`red-${red.nombre.toLowerCase()}`} href={red.url} target="_blank" rel="noopener noreferrer" aria-label={t(red.menu)}>
+                                    <Icono camino={red.icono} lado={18} />
+                                    {red.nombre}
+                                </a>
                             ))}
                         </div>
-                    </fieldset>
+                    </section>
+                </div>
 
-                    <p className="sr-only" aria-live="polite" aria-atomic="true">{anuncio}</p>
-
-                    <label>
-                        <input
-                            type="checkbox"
-                            id="contraste-alto"
-                            checked={p.contraste}
-                            onChange={e => p.cambiarContraste(e.target.checked)}
-                            onKeyDown={alPulsarEnter(() => p.cambiarContraste(!p.contraste))}
-                        />
-                        <span>{t('header.highContrast')}</span>
-                    </label>
-                    <label>
-                        <input
-                            type="checkbox"
-                            id="btn-tema"
-                            checked={p.oscuro}
-                            onChange={e => p.cambiarOscuro(e.target.checked)}
-                            onKeyDown={alPulsarEnter(() => p.cambiarOscuro(!p.oscuro))}
-                        />
-                        <span>{t('header.darkMode')}</span>
-                    </label>
-
-                    <div className="selector-idioma">
-                        <label htmlFor="selector-idioma">{t('header.language')}</label>
-                        <select id="selector-idioma" value={idioma} onChange={e => p.cambiarIdioma(e.target.value as Idioma)}>
-                            <option value="es">Español</option>
-                            <option value="en">English</option>
-                        </select>
-                    </div>
-
+                <div className="menu-pie">
                     {p.decisionCookies && (
                         <button
                             id="btn-preferencias-cookies"
                             type="button"
-                            className="btn-tamano"
                             aria-haspopup="dialog"
                             onClick={() => { setAbierto(false); p.abrirPanel(); }}
                         >
+                            <Trazo nombre="galleta" />
                             {t('extra.cookiePreferences')}
                         </button>
                     )}
-                </section>
+                    <button
+                        id="btn-emergencia-menu"
+                        type="button"
+                        aria-label={t('emergency.openLabel')}
+                        onClick={() => { setAbierto(false); window.dispatchEvent(new Event(ABRIR_EMERGENCIA)); }}
+                    >
+                        {t('emergency.button')}
+                    </button>
+                </div>
             </aside>
         </>
     );

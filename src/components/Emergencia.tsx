@@ -10,6 +10,9 @@ const TELEFONOS = [
 
 const CONSULTA_ESCRITORIO = '(hover: hover) and (pointer: fine)';
 
+/** Evento con el que otras partes de la página (el menú) abren este directorio. */
+export const ABRIR_EMERGENCIA = 'ecoruta:emergencia';
+
 /** Directorio de emergencias (RN-03): llamada directa en móviles y copia en escritorio. */
 function Emergencia() {
     const { t } = useIdioma();
@@ -27,6 +30,13 @@ function Emergencia() {
     }, []);
 
     useEffect(() => { if (abierto) panel.current?.focus(); }, [abierto]);
+
+    useEffect(() => {
+        // Se abre un instante después para que el menú alcance a devolver el foco antes.
+        const abrir = () => window.setTimeout(() => setAbierto(true), 0);
+        window.addEventListener(ABRIR_EMERGENCIA, abrir);
+        return () => window.removeEventListener(ABRIR_EMERGENCIA, abrir);
+    }, []);
 
     async function copiar(numero: string) {
         try {
