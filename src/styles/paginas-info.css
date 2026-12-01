@@ -1,0 +1,922 @@
+/* ------------------------------------------------------------------
+   Páginas informativas (Contacto y Criterios de sustentabilidad).
+   Siguen la estética de la página de ciudad: portada con foto,
+   tarjetas blancas con borde suave y botones verdes.
+   No modifica el header ni el footer.
+   ------------------------------------------------------------------ */
+
+main.pagina-info {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 0 3rem;
+    gap: 0;
+    flex-wrap: nowrap;
+}
+
+.info-contenido {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1240px;
+    margin: -4.5rem auto 0;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 2;
+}
+
+.info-contenido > * {
+    min-width: 0;
+}
+
+/* ---------- Portada ---------- */
+.portada-info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 300px;
+}
+
+.portada-info-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portada-info::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 30, 18, 0.62), rgba(8, 30, 18, 0.45));
+}
+
+.portada-info-texto {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 6.5rem;
+    text-align: center;
+}
+
+.pagina-info .portada-info-texto h2 {
+    margin: 0 0 0.4rem;
+    color: #ffffff;
+    font-size: clamp(1.45rem, 3.4vw, 2.35rem);
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.pagina-info .portada-info-texto p {
+    max-width: 44rem;
+    margin: 0 auto;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Tarjetas ---------- */
+.pagina-info .tarjeta-info {
+    margin: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.pagina-info .tarjeta-info h3 {
+    margin: 0;
+    color: var(--verde-oscuro);
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.tarjeta-info-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.pagina-info .tarjeta-info-intro {
+    margin: 0.35rem 0 1.25rem;
+    color: #4a5a50;
+    font-size: 0.92rem;
+}
+
+.pagina-info .tarjeta-info-nota {
+    margin: 1rem 0 0;
+    color: #4a5a50;
+    font-size: 0.88rem;
+}
+
+.insignia-info {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Botón principal, igual al de "Ver ruta y reservar" */
+.boton-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.2rem;
+    border: 2px solid var(--verde);
+    border-radius: 9px;
+    background: var(--verde);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-info:hover {
+    border-color: var(--verde-oscuro);
+    background: var(--verde-oscuro);
+}
+
+.boton-info:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+/* Tarjeta de llamada a la acción ("¿Tienes un emprendimiento?") */
+.pagina-info .tarjeta-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #b9d8c2;
+    border-radius: 16px;
+    background: var(--verde-suave);
+}
+
+.pagina-info .tarjeta-cta > div {
+    flex: 1 1 14rem;
+}
+
+.pagina-info .tarjeta-cta h3 {
+    margin: 0 0 0.25rem;
+    color: var(--verde-oscuro);
+    font-size: 1.1rem;
+}
+
+.pagina-info .tarjeta-cta p {
+    margin: 0;
+    color: #34453a;
+    font-size: 0.9rem;
+}
+
+.cta-icono {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--verde);
+    font-size: 1.25rem;
+}
+
+.tarjeta-cta-vertical {
+    flex-direction: column;
+    text-align: center;
+}
+
+.pagina-info .tarjeta-cta-vertical > div {
+    flex: none;
+}
+
+/* ---------- Volver a la página anterior ----------
+   Barra de alto cero que acompaña el scroll: el botón queda flotando
+   sobre la esquina de la portada, alineado con el contenido, y lo sigue
+   al bajar sin empujar nada. */
+.barra-retorno {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 20;
+    width: 100%;
+    max-width: 1240px;
+    height: 0;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.pagina-info .barra-retorno .enlace-retorno {
+    margin: 0.9rem 0 0;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--borde);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--verde-oscuro);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(6px);
+}
+
+.pagina-info .barra-retorno .enlace-retorno:hover {
+    background: var(--verde-suave);
+}
+
+/* ---------- Contacto ----------
+   Izquierda: datos de contacto y formulario. Derecha: mapa y llamado a
+   la acción. Las dos columnas terminan a la misma altura. */
+.contacto-grilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.contacto-principal,
+.contacto-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contacto-principal > .tarjeta-formulario {
+    flex: 1;
+}
+
+/* Tres datos en tarjetas con el ícono sobre el borde */
+.datos-contacto-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 1.6rem 0.9rem;
+    margin: 2.1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.datos-contacto-info li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1.75rem 0.6rem 0.9rem;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: #fbfcfb;
+    text-align: center;
+}
+
+.datos-contacto-info .icono-dato {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid #b9d8c2;
+    border-radius: 50%;
+    background: var(--verde-suave);
+    color: var(--verde);
+    transform: translate(-50%, -50%);
+}
+
+.datos-contacto-info .etiqueta-dato {
+    color: #1f2a24;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.datos-contacto-info .valor-dato {
+    color: #34453a;
+    font-size: 0.9rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.datos-contacto-info a.valor-dato:hover {
+    color: var(--verde);
+    text-decoration: underline;
+}
+
+.datos-contacto-info .botones-redes {
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0;
+}
+
+.datos-contacto-info .botones-redes a {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    color: #1f2a24;
+}
+
+.datos-contacto-info .botones-redes a:hover {
+    background: var(--verde-suave);
+    color: var(--verde);
+}
+
+.pagina-contacto .tarjeta-formulario form {
+    margin-top: 1.25rem;
+}
+
+.pagina-contacto .tarjeta-formulario .campo-grupo label {
+    color: #1f2a24;
+    font-weight: 600;
+}
+
+.pagina-contacto .tarjeta-formulario .btn-submit {
+    width: auto;
+    padding: 0.7rem 1.6rem;
+    border-radius: 9px;
+    background: var(--verde);
+}
+
+.pagina-contacto .tarjeta-formulario .btn-submit:hover:not(:disabled) {
+    background: var(--verde-oscuro);
+}
+
+/* Mapa de la región: ocupa todo el alto que queda en la columna */
+.tarjeta-mapa {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.pagina-info .tarjeta-mapa .tarjeta-info-intro {
+    margin-bottom: 1rem;
+}
+
+.mapa-region {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.mapa-region .mapa-contenedor {
+    flex: 1;
+    min-height: 22rem;
+    height: auto;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+
+.pagina-info .mapa-region-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: #4a5a50;
+    font-size: 0.82rem;
+}
+
+.leyenda-borde {
+    flex: none;
+    width: 1.4rem;
+    height: 0.8rem;
+    border: 3px solid #1b4332;
+    border-radius: 3px;
+    background: rgba(46, 125, 50, 0.12);
+}
+
+/* Pines del mapa de la región */
+.marcador-pin svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    transition: transform 0.15s ease;
+    transform-origin: 50% 100%;
+}
+
+.marcador-pin path {
+    fill: #2b6142;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+}
+
+.marcador-pin circle {
+    fill: #ffffff;
+}
+
+.marcador-pin.referencial path {
+    fill: #6b7d71;
+}
+
+.marcador-pin:hover svg,
+.marcador-pin:focus-visible svg,
+.marcador-pin.activo svg {
+    transform: scale(1.15);
+}
+
+.marcador-pin.activo path {
+    fill: #f59e0b;
+}
+
+.marcador-pin:focus-visible {
+    outline: none;
+}
+
+.marcador-pin:focus-visible svg {
+    filter: drop-shadow(0 0 0 #2878ff) drop-shadow(0 0 3px #2878ff);
+}
+
+body.alto-contraste .marcador-pin path {
+    fill: #ffff00;
+    stroke: #000000;
+}
+
+body.alto-contraste .marcador-pin circle {
+    fill: #000000;
+}
+
+/* ---------- Criterios ---------- */
+.criterios-grilla {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.criterios-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* El llamado a la acción ocupa el alto restante, centrado */
+.criterios-lateral .tarjeta-cta-vertical {
+    flex: 1;
+    justify-content: center;
+}
+
+.seccion-sendero {
+    grid-column: 1 / -1;
+}
+
+.lista-criterios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.criterio {
+    padding: 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #fbfcfb;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.criterio:hover {
+    border-color: #a9cbb3;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+}
+
+.criterio-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.criterio-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 1.2rem;
+}
+
+.criterio-puntos {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pagina-info .criterio h4 {
+    margin: 0 0 0.3rem;
+    color: #1f2a24;
+    font-size: 0.98rem;
+}
+
+.pagina-info .criterio p {
+    margin: 0;
+    color: #4a5a50;
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+.lista-niveles {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nivel {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.nivel-punto {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-top: 0.3rem;
+    border-radius: 50%;
+}
+
+.pagina-info .nivel p {
+    margin: 0;
+    font-size: 0.86rem;
+}
+
+.pagina-info .nivel .nivel-titulo {
+    margin-bottom: 0.15rem;
+    color: #1f2a24;
+    font-size: 0.92rem;
+}
+
+.nivel-approved {
+    border-color: #a8d5b3;
+    background: #edf7ef;
+}
+
+.nivel-approved .nivel-punto {
+    background: #2e8b47;
+}
+
+.nivel-pending {
+    border-color: #ecd38a;
+    background: #fdf6e3;
+}
+
+.nivel-pending .nivel-punto {
+    background: #d9a21b;
+}
+
+.nivel-rejected {
+    border-color: #d5d9d6;
+    background: #f3f4f3;
+}
+
+.nivel-rejected .nivel-punto {
+    background: #8a948d;
+}
+
+/* Línea del proceso: horizontal en pantallas anchas, vertical en teléfono */
+.linea-sendero {
+    --tam-paso: 2.4rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+}
+
+.paso-sendero {
+    position: relative;
+    padding: 0 0.5rem;
+    text-align: center;
+}
+
+/* Tramo de línea que une cada paso con el siguiente */
+.paso-sendero:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--tam-paso) / 2 - 1.5px);
+    left: calc(50% + var(--tam-paso) / 2);
+    width: calc(100% - var(--tam-paso));
+    height: 3px;
+    border-radius: 3px;
+    background: var(--verde);
+}
+
+.paso-numero {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tam-paso);
+    height: var(--tam-paso);
+    border-radius: 50%;
+    background: var(--verde);
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 0 0 5px var(--verde-suave);
+}
+
+.pagina-info .paso-titulo {
+    margin: 0.75rem 0 0.2rem;
+    color: #1f2a24;
+    font-weight: 700;
+}
+
+.pagina-info .paso-texto {
+    margin: 0;
+    color: #4a5a50;
+    font-size: 0.86rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .criterio {
+        transition: none;
+    }
+
+    .criterio:hover {
+        transform: none;
+    }
+}
+
+/* ---------- Tablet y teléfono ---------- */
+@media (max-width: 899px) {
+    .contacto-grilla,
+    .criterios-grilla {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 759px) {
+    .portada-info {
+        min-height: 15rem;
+    }
+
+    .portada-info-texto {
+        padding: 2.25rem 1rem 5.5rem;
+    }
+
+    /* Con el botón "Volver" flotando arriba, el título baja para no quedar pegado. */
+    .barra-retorno + .portada-info .portada-info-texto {
+        padding-top: 4.5rem;
+    }
+
+    .pagina-info .portada-info-texto p {
+        font-size: 0.9rem;
+    }
+
+    .info-contenido {
+        gap: 1.25rem;
+        margin-top: -3.5rem;
+        padding: 0 0.9rem;
+    }
+
+    .barra-retorno {
+        padding: 0 0.9rem;
+    }
+
+    .pagina-info .tarjeta-info {
+        padding: 1.2rem;
+    }
+
+    .pagina-contacto .tarjeta-formulario .btn-submit {
+        width: 100%;
+    }
+
+    .linea-sendero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .paso-sendero {
+        display: grid;
+        grid-template-columns: var(--tam-paso) minmax(0, 1fr);
+        column-gap: 0.9rem;
+        padding: 0;
+        text-align: left;
+    }
+
+    .paso-numero {
+        grid-row: span 2;
+    }
+
+    .pagina-info .paso-titulo {
+        margin-top: 0.3rem;
+    }
+
+    .paso-sendero:not(:last-child)::after {
+        top: var(--tam-paso);
+        left: calc(var(--tam-paso) / 2 - 1.5px);
+        width: 3px;
+        height: calc(100% - var(--tam-paso) + 1.25rem);
+    }
+}
+
+/* Teléfono angosto: los tres datos de contacto pasan a filas con el ícono a la izquierda */
+@media (max-width: 560px) {
+    .datos-contacto-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.7rem;
+        margin-top: 1.1rem;
+    }
+
+    .datos-contacto-info li {
+        display: grid;
+        grid-template-columns: 2.6rem minmax(0, 1fr);
+        column-gap: 0.85rem;
+        align-items: center;
+        padding: 0.7rem 0.85rem;
+        text-align: left;
+    }
+
+    .datos-contacto-info .icono-dato {
+        position: static;
+        grid-row: span 2;
+        transform: none;
+    }
+
+    .datos-contacto-info .botones-redes {
+        justify-content: flex-start;
+    }
+
+    .mapa-region .mapa-contenedor {
+        min-height: 18rem;
+    }
+}
+
+/* ---------- Modo oscuro ---------- */
+body.modo-oscuro .datos-contacto-info li {
+    border-color: #45614c;
+    background: #1d2b22;
+}
+
+body.modo-oscuro .datos-contacto-info .etiqueta-dato,
+body.modo-oscuro .datos-contacto-info .botones-redes a {
+    color: #edf5ee;
+}
+
+body.modo-oscuro .datos-contacto-info .valor-dato,
+body.modo-oscuro .pagina-info .mapa-region-leyenda {
+    color: #c5d6ca;
+}
+
+body.modo-oscuro .leyenda-borde {
+    border-color: #b8e0b8;
+    background: rgba(184, 224, 184, 0.15);
+}
+
+body.modo-oscuro .datos-contacto-info .icono-dato {
+    border-color: #45614c;
+    background: #304536;
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .pagina-info .tarjeta-info,
+body.modo-oscuro .criterio {
+    border-color: #45614c;
+    background: #243329;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .criterio {
+    background: #1d2b22;
+}
+
+body.modo-oscuro .pagina-info .tarjeta-info h3,
+body.modo-oscuro .pagina-info .tarjeta-cta h3 {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .pagina-info .tarjeta-info-intro,
+body.modo-oscuro .pagina-info .tarjeta-info-nota,
+body.modo-oscuro .pagina-info .criterio p,
+body.modo-oscuro .pagina-info .paso-texto {
+    color: #c5d6ca;
+}
+
+body.modo-oscuro .pagina-info .criterio h4,
+body.modo-oscuro .pagina-info .paso-titulo,
+body.modo-oscuro .pagina-contacto .tarjeta-formulario .campo-grupo label {
+    color: #edf5ee;
+}
+
+body.modo-oscuro .insignia-info,
+body.modo-oscuro .criterio-puntos,
+body.modo-oscuro .criterio-icono {
+    background: #304536;
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .pagina-info .tarjeta-cta {
+    border-color: #45614c;
+    background: #1f3326;
+}
+
+body.modo-oscuro .pagina-info .tarjeta-cta p {
+    color: #c5d6ca;
+}
+
+body.modo-oscuro .cta-icono {
+    background: #304536;
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .nivel-approved { border-color: #3f7a50; background: #1f3a28; }
+body.modo-oscuro .nivel-pending { border-color: #8a7330; background: #3a3218; }
+body.modo-oscuro .nivel-rejected { border-color: #59625c; background: #2a302c; }
+
+body.modo-oscuro .pagina-info .nivel .nivel-titulo,
+body.modo-oscuro .pagina-info .nivel p {
+    color: #edf5ee;
+}
+
+body.modo-oscuro .paso-numero {
+    box-shadow: 0 0 0 5px #304536;
+}
+
+body.modo-oscuro .pagina-info .barra-retorno .enlace-retorno {
+    border-color: #45614c;
+    background: rgba(29, 43, 34, 0.94);
+    color: #b8e0b8;
+}
+
+/* ---------- Alto contraste ---------- */
+body.alto-contraste .datos-contacto-info li,
+body.alto-contraste .pagina-info .tarjeta-info,
+body.alto-contraste .pagina-info .tarjeta-cta,
+body.alto-contraste .criterio,
+body.alto-contraste .nivel {
+    border: 1.5px solid #ffffff !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .pagina-info .tarjeta-info h3,
+body.alto-contraste .pagina-info .tarjeta-cta h3,
+body.alto-contraste .pagina-info .criterio h4,
+body.alto-contraste .pagina-info .paso-titulo,
+body.alto-contraste .pagina-info .nivel .nivel-titulo {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste .pagina-info p {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .datos-contacto-info .etiqueta-dato,
+body.alto-contraste .datos-contacto-info .botones-redes a {
+    color: #ffffff !important;
+}
+
+body.alto-contraste .datos-contacto-info a.valor-dato {
+    color: #ffff00 !important;
+    text-decoration: underline;
+}
+
+body.alto-contraste .insignia-info,
+body.alto-contraste .criterio-puntos,
+body.alto-contraste .criterio-icono,
+body.alto-contraste .cta-icono,
+body.alto-contraste .datos-contacto-info .icono-dato {
+    border: 1px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
+}
+
+body.alto-contraste .paso-numero,
+body.alto-contraste .paso-sendero::after {
+    background: #ffff00;
+    color: #000000;
+    box-shadow: none;
+}
+
+body.alto-contraste .boton-info,
+body.alto-contraste .pagina-contacto .tarjeta-formulario .btn-submit {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
+}
+
+body.alto-contraste .pagina-info .barra-retorno .enlace-retorno {
+    border: 1.5px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
+}
