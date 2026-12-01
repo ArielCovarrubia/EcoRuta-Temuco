@@ -10,6 +10,7 @@ import '../css/buscador.css';
 import './styles/ajustes.css';
 import './styles/diseno.css';
 import './styles/ciudad.css';
+import './styles/paginas-info.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>

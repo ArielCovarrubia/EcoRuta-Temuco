@@ -3,8 +3,10 @@ import type { FormEvent } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { useTitulo } from '../hooks/useTitulo';
 import { obtenerRutaAnterior } from '../router';
-import { COMPARTIR, CORREO, Icono, REDES, TELEFONO, UBICACION } from '../components/Iconos';
-import Imagen from '../components/Imagen';
+import { CORREO, Icono, PERSONAS, REDES, TELEFONO, Trazo } from '../components/Iconos';
+import MapaRegion from '../components/MapaRegion';
+import PortadaInfo from '../components/PortadaInfo';
+import { CONTACTO, ENLACE_CORREO, ENLACE_TELEFONO } from '../utils/contacto';
 
 type Campo = 'nombre' | 'email' | 'mensaje';
 type Valores = Record<Campo, string>;
@@ -68,8 +70,8 @@ function FormularioContacto() {
     );
 
     return (
-        <div className="tarjeta-formulario">
-            <h3>{t('contact.formTitle')}</h3>
+        <section className="tarjeta-info tarjeta-formulario" aria-labelledby="titulo-formulario">
+            <h3 id="titulo-formulario">{t('contact.formTitle')}</h3>
             <form ref={formulario} noValidate onSubmit={enviar}>
                 <div className="campo-grupo">
                     <label htmlFor="nombre">{t('contactPage.nameLabel')}</label>
@@ -89,7 +91,7 @@ function FormularioContacto() {
                 <button type="submit" className="btn-submit">{t('contact.send')}</button>
                 <p className="mensaje-exito" aria-live="polite">{enviado ? t('contact.success') : ''}</p>
             </form>
-        </div>
+        </section>
     );
 }
 
@@ -99,66 +101,76 @@ function Contacto() {
     useTitulo(t('meta.contactTitle'), t('meta.contactDescription'));
 
     const datos = [
-        { icono: UBICACION, etiqueta: 'routes.location', valor: 'contactPage.regionValue' },
-        { icono: TELEFONO, etiqueta: 'contact.phone', valor: 'contact.pending' },
-        { icono: CORREO, etiqueta: 'contact.email', valor: 'contact.pending' }
+        { icono: TELEFONO, etiqueta: 'contact.phone', valor: CONTACTO.telefono, enlace: ENLACE_TELEFONO },
+        { icono: CORREO, etiqueta: 'contact.email', valor: CONTACTO.correo, enlace: ENLACE_CORREO }
     ];
 
     return (
-        <main className="contenedor-principal">
+        <main className="pagina-info pagina-contacto">
             {anterior && (
-                <a href={`#${anterior}`} className="enlace-retorno">
-                    <span>
-                        <span>{t('routes.back')}</span>{' '}
-                        <span className="texto-retorno-extra">{t('a11y.backToPrevious')}</span>
-                    </span>
-                </a>
+                <div className="barra-retorno">
+                    <a href={`#${anterior}`} className="enlace-retorno">
+                        <span>
+                            <span>{t('routes.back')}</span>{' '}
+                            <span className="texto-retorno-extra">{t('a11y.backToPrevious')}</span>
+                        </span>
+                    </a>
+                </div>
             )}
 
-            <section className="baner" aria-label={t('a11y.banner')}>
-                <Imagen camino="assets/imagenes/contacto.webp" alt={t('contactPage.bannerAlt')} className="baner-img" sizes="(min-width: 1360px) 1320px, 100vw" prioridad />
-                <div className="contenido-baner">
-                    <h2 id="titulo-baner">{t('contactPage.title')}</h2>
-                    <p>{t('contact.intro')}</p>
-                </div>
-            </section>
+            <PortadaInfo
+                imagen="assets/imagenes/contacto.webp"
+                alt={t('contactPage.bannerAlt')}
+                titulo={t('contactPage.title')}
+                texto={t('contact.intro')}
+            />
 
-            <section className="contacto" aria-labelledby="titulo-contacto">
-                <h2 id="titulo-contacto">{t('contact.information')}</h2>
-                <ul className="datos-contacto">
-                    {datos.map(d => (
-                        <li className="dato-contacto" key={d.etiqueta}>
-                            <span className="icono-dato" aria-hidden="true"><Icono camino={d.icono} /></span>
-                            <p className="etiqueta-dato">{t(d.etiqueta)}</p>
-                            <p className="valor-dato">{t(d.valor)}</p>
-                        </li>
-                    ))}
-                    <li className="dato-contacto">
-                        <span className="icono-dato" aria-hidden="true"><Icono camino={COMPARTIR} /></span>
-                        <p className="etiqueta-dato">{t('footer.followUs')}</p>
-                        <div className="botones-redes">
-                            {REDES.map(red => (
-                                <a key={red.nombre} href={red.url} target="_blank" rel="noopener noreferrer" aria-label={t(red.pie)}>
-                                    <Icono camino={red.icono} lado={18} />
-                                </a>
+            <div className="info-contenido contacto-grilla">
+                <div className="contacto-principal">
+                    <section className="tarjeta-info" aria-labelledby="titulo-contacto">
+                        <h3 id="titulo-contacto">{t('contact.information')}</h3>
+                        <ul className="datos-contacto-info">
+                            {datos.map(d => (
+                                <li key={d.etiqueta}>
+                                    <span className="icono-dato" aria-hidden="true"><Icono camino={d.icono} lado={20} /></span>
+                                    <span className="etiqueta-dato">{t(d.etiqueta)}</span>
+                                    <a className="valor-dato" href={d.enlace}>{d.valor}</a>
+                                </li>
                             ))}
-                        </div>
-                    </li>
-                </ul>
-                <FormularioContacto />
-            </section>
+                            <li>
+                                <span className="icono-dato" aria-hidden="true"><Icono camino={PERSONAS} lado={20} /></span>
+                                <span className="etiqueta-dato">{t('info.followUs')}</span>
+                                <span className="botones-redes">
+                                    {REDES.map(red => (
+                                        <a key={red.nombre} href={red.url} target="_blank" rel="noopener noreferrer" aria-label={t(red.pie)}>
+                                            <Icono camino={red.icono} lado={17} />
+                                        </a>
+                                    ))}
+                                </span>
+                            </li>
+                        </ul>
+                    </section>
 
-            <section className="destacado" aria-labelledby="titulo-destacado-contacto">
-                <h2 id="titulo-destacado-contacto">{t('contactPage.businessTitle')}</h2>
-                <article className="carta-horizontal">
-                    <Imagen camino="assets/imagenes/araucania.webp" alt={t('contactPage.businessAlt')} sizes="(max-width: 600px) 100vw, 85px" />
-                    <div className="contenido-carta">
-                        <h3>{t('contactPage.businessCardTitle')}</h3>
-                        <p>{t('contactPage.businessCardText')}</p>
-                    </div>
-                    <a href="#/sustentabilidad" className="carta-btn">{t('contactPage.businessLink')}</a>
-                </article>
-            </section>
+                    <FormularioContacto />
+                </div>
+
+                <div className="contacto-lateral">
+                    <section className="tarjeta-info tarjeta-mapa" aria-labelledby="titulo-mapa-region">
+                        <h3 id="titulo-mapa-region">{t('info.mapTitle')}</h3>
+                        <p className="tarjeta-info-intro">{t('contactPage.regionValue')}</p>
+                        <MapaRegion />
+                    </section>
+
+                    <section className="tarjeta-cta" aria-labelledby="titulo-destacado-contacto">
+                        <span className="cta-icono" aria-hidden="true"><Trazo nombre="hoja" /></span>
+                        <div>
+                            <h3 id="titulo-destacado-contacto">{t('contactPage.businessTitle')}</h3>
+                            <p>{t('info.businessCtaText')}</p>
+                        </div>
+                        <a href="#/sustentabilidad" className="boton-info">{t('contactPage.businessLink')}</a>
+                    </section>
+                </div>
+            </div>
         </main>
     );
 }

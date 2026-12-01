@@ -35,14 +35,23 @@ main.pagina-ciudad {
 }
 
 /* ---------- Banner unificado ---------- */
+/* La foto cubre el fondo y el texto queda en el flujo: si el texto crece
+   (tamaño "Muy grande"), la portada crece con él y la tarjeta destacada
+   nunca lo tapa. El padding inferior reserva el espacio que sube la tarjeta. */
 .hero-ciudad {
+    --solape-destacado: 11rem;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 340px;
 }
 
 .hero-ciudad .hero-img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: 340px;
+    height: 100%;
     object-fit: cover;
 }
 
@@ -54,10 +63,9 @@ main.pagina-ciudad {
 }
 
 .hero-texto {
-    position: absolute;
-    inset: 0 0 auto;
+    position: relative;
     z-index: 1;
-    padding: 2.75rem 1.25rem 0;
+    padding: 2.75rem 1.25rem calc(var(--solape-destacado) + 1.5rem);
     text-align: center;
 }
 
@@ -563,8 +571,9 @@ main.pagina-ciudad {
         padding: 0 0.9rem 0.5rem;
     }
 
-    .hero-ciudad .hero-img {
-        height: 17rem;
+    .hero-ciudad {
+        --solape-destacado: 5.5rem;
+        min-height: 17rem;
     }
 
     .hero-texto {

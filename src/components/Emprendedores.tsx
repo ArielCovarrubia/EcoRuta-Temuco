@@ -7,6 +7,7 @@ import { recurso } from '../utils/recursos';
 import { FOTOS_EMPRENDEDORES } from '../utils/fotosEmprendedores';
 import { Trazo } from './Iconos';
 
+/** Clave de traducción a partir de un texto: minúsculas, sin tildes y con guiones. */
 function claveDescripcion(texto: string): string {
     return normalizarTexto(texto)
         .replace(/[^a-z0-9]+/g, '-')
@@ -32,6 +33,9 @@ function Emprendedores({ comuna }: { comuna: string }) {
         return () => { vigente = false; };
     }, [comuna]);
 
+    const nombre = (e: Emprendedor) =>
+        buscarTraduccion(idioma, `entrepreneurNames.${claveDescripcion(e.nombre)}`) || e.nombre;
+
     const descripcion = (e: Emprendedor) =>
         (idioma === 'en' && e.descripcionEn) ||
         buscarTraduccion(idioma, `entrepreneurDescriptions.${claveDescripcion(e.descripcion)}`) ||
@@ -44,18 +48,19 @@ function Emprendedores({ comuna }: { comuna: string }) {
             {lista?.length === 0 && <p className="mensaje-info">{t('routes.empty')}</p>}
             {lista?.map(emp => {
                 const foto = emp.imagen || FOTOS_EMPRENDEDORES[Number(emp.id)];
+                const titulo = nombre(emp);
 
                 return (
                     <article className="emprendedor" key={emp.id}>
                         <div className="emprendedor-foto">
                             {foto ? (
-                                <img src={/^https?:/.test(foto) ? foto : recurso(foto)} alt={emp.nombre} loading="lazy" decoding="async" />
+                                <img src={/^https?:/.test(foto) ? foto : recurso(foto)} alt={titulo} loading="lazy" decoding="async" />
                             ) : (
                                 <p className="foto-pendiente"><Trazo nombre="foto" />{t('extra.photoPending')}</p>
                             )}
                         </div>
                         <div className="emprendedor-info">
-                            <h3>{emp.nombre}</h3>
+                            <h3>{titulo}</h3>
                             <ul className="emprendedor-datos">
                                 <li><Trazo nombre="pin" /><span className="sr-only">{t('routes.location')}: </span>{emp.ubicacion}</li>
                                 <li><Trazo nombre="hoja" />{t('routes.score')}: {emp.puntajeSustentable} / 12</li>
@@ -67,7 +72,7 @@ function Emprendedores({ comuna }: { comuna: string }) {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn-whatsapp"
-                                    aria-label={`WhatsApp: ${emp.nombre}`}
+                                    aria-label={`WhatsApp: ${titulo}`}
                                 >
                                     <Trazo nombre="telefono" />WhatsApp
                                 </a>

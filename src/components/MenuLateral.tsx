@@ -7,6 +7,7 @@ import { useFocoAtrapado } from '../hooks/useFocoAtrapado';
 import { useUbicacion } from '../router';
 import { Icono, REDES, Trazo } from './Iconos';
 import { ABRIR_EMERGENCIA } from './Emergencia';
+import { CONTACTO, ENLACE_CORREO, ENLACE_TELEFONO } from '../utils/contacto';
 
 const CLAVES_TAMANO = {
     'pequeno': 'header.small',
@@ -23,7 +24,7 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
     const [abierto, setAbierto] = useState(false);
     const [visible, setVisible] = useState(false);
     const [anuncio, setAnuncio] = useState('');
-    const panel = useRef<HTMLElement>(null);
+    const panel = useRef<HTMLDivElement>(null);
 
     // El panel permanece montado 300 ms al cerrar para que se vea la animación.
     useEffect(() => {
@@ -71,7 +72,8 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
             </div>
 
             <div id="fondo-menu-lateral" hidden={!abierto} onClick={() => setAbierto(false)} />
-            <aside
+            {/* div y no <aside>: role="dialog" no está permitido en <aside> (axe: aria-allowed-role). */}
+            <div
                 ref={panel}
                 id="menu-accesibilidad"
                 className={abierto && visible ? 'abierto' : ''}
@@ -150,8 +152,14 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
 
                     <section className="seccion-contactos">
                         <h2>{t('header.contacts')}</h2>
-                        <p><Trazo nombre="correo" />{t('header.emailPending')}</p>
-                        <p><Trazo nombre="telefono" />{t('header.phonePending')}</p>
+                        <a className="dato-contacto-menu" href={ENLACE_CORREO}>
+                            <Trazo nombre="correo" />
+                            <span><span className="sr-only">{t('contact.email')}: </span>{CONTACTO.correo}</span>
+                        </a>
+                        <a className="dato-contacto-menu" href={ENLACE_TELEFONO}>
+                            <Trazo nombre="telefono" />
+                            <span><span className="sr-only">{t('contact.phone')}: </span>{CONTACTO.telefono}</span>
+                        </a>
                         <a id="enlace-contacto" href="#/contacto" onClick={() => setAbierto(false)}>
                             <span>{t('extra.contactUs')}</span>
                         </a>
@@ -187,7 +195,7 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
                         {t('emergency.button')}
                     </button>
                 </div>
-            </aside>
+            </div>
         </>
     );
 }
