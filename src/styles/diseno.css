@@ -229,9 +229,27 @@
     overflow-wrap: anywhere;
 }
 
-#menu-accesibilidad .seccion-contactos p .trazo {
+#menu-accesibilidad .seccion-contactos p .trazo,
+#menu-accesibilidad .dato-contacto-menu .trazo {
+    flex: none;
     width: 1.35rem;
     height: 1.35rem;
+}
+
+/* Correo y teléfono: enlaces discretos con el mismo aspecto que el texto. */
+#menu-accesibilidad .seccion-contactos .dato-contacto-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: -0.35rem -0.5rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 8px;
+    color: inherit;
+}
+
+#menu-accesibilidad .seccion-contactos .dato-contacto-menu:hover {
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
 }
 
 #menu-accesibilidad #enlace-contacto {
@@ -267,30 +285,47 @@
 .redes-menu .red-facebook svg { color: #1877f2; }
 .redes-menu .red-instagram svg { color: #c13584; }
 
-/* Pie: cookies a la izquierda y emergencia a la derecha, sin superponerse */
+/* Pie: cookies y emergencia lado a lado, misma altura y misma forma.
+   Solo comparten fila si caben sin partir palabras; si no (texto
+   "Muy grande" en pantallas angostas), cada uno ocupa su propia fila. */
 #menu-accesibilidad .menu-pie {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: stretch;
     gap: 0.6rem;
     padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--borde);
 }
 
-#menu-accesibilidad #btn-preferencias-cookies {
+#menu-accesibilidad #btn-preferencias-cookies,
+#menu-accesibilidad #btn-emergencia-menu {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.45rem;
     min-width: 0;
-    flex-shrink: 1;
-    padding: 0.55rem 0.7rem;
-    text-align: left;
+    min-height: 2.9rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    text-align: center;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    transform: none;
+    cursor: pointer;
+}
+
+/* Puede usar dos líneas, pero nunca más angosto que su palabra más larga. */
+#menu-accesibilidad #btn-preferencias-cookies {
+    flex: 1 1 7.5em;
+    min-width: min-content;
     border: 1px solid var(--verde);
-    border-radius: 9px;
     background: transparent;
     color: var(--verde-oscuro);
-    font-size: 0.82rem;
-    transform: none;
+    font-size: 0.85rem;
+}
+
+#menu-accesibilidad #btn-preferencias-cookies .trazo {
+    flex: none;
 }
 
 #menu-accesibilidad #btn-preferencias-cookies:hover {
@@ -298,17 +333,13 @@
 }
 
 #menu-accesibilidad #btn-emergencia-menu {
-    flex: none;
-    margin-left: auto;
-    padding: 0.65rem 1.1rem;
+    flex: 1 1 auto;
+    white-space: nowrap;
     border: none;
-    border-radius: 999px;
     background: var(--rojo);
     color: #ffffff;
     font-weight: bold;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    transform: none;
-    cursor: pointer;
 }
 
 #menu-accesibilidad #btn-emergencia-menu:hover {
@@ -1090,6 +1121,52 @@ body.alto-contraste .rango span {
 
 .leyenda-mapa a {
     display: none;
+}
+
+/* Al pasar el mouse, cada ruta de la lista se levanta y su marcador crece
+   para mostrar que se puede elegir y ver en el mapa. */
+.leyenda-mapa li,
+.leyenda-mapa .marcador-ruta,
+.leyenda-mapa a span {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.leyenda-mapa a span {
+    display: inline-block;
+}
+
+@media (hover: hover) {
+    .leyenda-mapa li:not(.activa):hover,
+    .leyenda-mapa li:not(.activa):focus-within {
+        border-color: var(--verde);
+        box-shadow: 0 6px 16px rgba(27, 94, 32, 0.16);
+        transform: translateY(-2px);
+    }
+
+    .leyenda-mapa li:hover .marcador-ruta,
+    .leyenda-mapa li:focus-within .marcador-ruta {
+        transform: scale(1.12);
+    }
+
+    .leyenda-mapa li:hover a span,
+    .leyenda-mapa a:focus-visible span {
+        transform: translateX(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .leyenda-mapa li,
+    .leyenda-mapa .marcador-ruta,
+    .leyenda-mapa a span {
+        transition: none;
+    }
+
+    .leyenda-mapa li:hover,
+    .leyenda-mapa li:focus-within,
+    .leyenda-mapa li:hover .marcador-ruta,
+    .leyenda-mapa li:hover a span {
+        transform: none;
+    }
 }
 
 .mapa-lado {
