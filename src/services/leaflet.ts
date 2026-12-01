@@ -18,11 +18,15 @@ export interface Leaflet {
     map(elemento: HTMLElement, opciones: {
         gestureHandling: boolean; dragging?: boolean; touchZoom?: boolean; scrollWheelZoom?: boolean;
         doubleClickZoom?: boolean; boxZoom?: boolean; keyboard?: boolean; zoomControl?: boolean;
+        zoomSnap?: number;
     }): MapaLeaflet;
     tileLayer(url: string, opciones: { maxZoom: number; attribution: string }): { addTo(mapa: MapaLeaflet): void };
     marker(posicion: [number, number], opciones?: { icon?: IconoLeaflet; title?: string; alt?: string; interactive?: boolean; keyboard?: boolean }): MarcadorLeaflet;
     divIcon(opciones: { className: string; html: string; iconSize: [number, number]; iconAnchor: [number, number]; popupAnchor: [number, number] }): IconoLeaflet;
     polyline(puntos: [number, number][], opciones: { color: string; weight: number; dashArray: string }): { addTo(mapa: MapaLeaflet): void };
+    polygon(puntos: [number, number][], opciones: {
+        color: string; weight: number; fillColor: string; fillOpacity: number; interactive: boolean;
+    }): { addTo(mapa: MapaLeaflet): void };
 }
 
 const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';

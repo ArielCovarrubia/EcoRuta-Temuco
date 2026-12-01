@@ -25,7 +25,16 @@ interface MapaProps {
     seleccion?: { indice: number; acercar: boolean } | null;
     /** Avisa cuando se toca un punto del mapa. */
     alSeleccionar?: (indice: number) => void;
+    /** Contorno de una zona (lista de [latitud, longitud]) que se destaca y encuadra. */
+    contorno?: [number, number][];
+    /** "numero": círculo con la marca (por defecto). "pin": alfiler en forma de gota. */
+    forma?: 'numero' | 'pin';
 }
+
+/** Alfiler en forma de gota con un punto blanco al centro. */
+const PIN = '<svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true" focusable="false">'
+    + '<path d="M14 1C7 1 1.5 6.5 1.5 13.4 1.5 23 14 37 14 37s12.5-14 12.5-23.6C26.5 6.5 21 1 14 1z"/>'
+    + '<circle cx="14" cy="13.5" r="4.6"/></svg>';
 
 function contenidoGlobo({ titulo, detalle, enlace }: PuntoMapa): HTMLElement {
     const caja = document.createElement('div');
@@ -43,13 +52,14 @@ function contenidoGlobo({ titulo, detalle, enlace }: PuntoMapa): HTMLElement {
 
 const posicion = (p: PuntoMapa): [number, number] => [p.latitud, p.longitud];
 
-function encuadrar(mapa: MapaLeaflet, puntos: PuntoMapa[]) {
-    if (puntos.length > 1) mapa.fitBounds(puntos.map(posicion), { padding: [40, 40], maxZoom: 15 });
+function encuadrar(mapa: MapaLeaflet, puntos: PuntoMapa[], contorno?: [number, number][]) {
+    if (contorno?.length) mapa.fitBounds(contorno, { padding: [12, 12], maxZoom: 12 });
+    else if (puntos.length > 1) mapa.fitBounds(puntos.map(posicion), { padding: [40, 40], maxZoom: 15 });
     else mapa.setView(posicion(puntos[0]), 14);
 }
 
 /** Mapa de OpenStreetMap con gestos que no atrapan el desplazamiento (HU-12). */
-function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSeleccionar }: MapaProps) {
+function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSeleccionar, contorno, forma = 'numero' }: MapaProps) {
     const { t } = useIdioma();
     const contenedor = useRef<HTMLDivElement>(null);
     const instancia = useRef<MapaLeaflet | null>(null);
@@ -59,6 +69,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
     const [visible, setVisible] = useState(false);
     // El mapa solo se vuelve a crear si cambia el contenido de los puntos.
     const clave = JSON.stringify(puntos);
+    const claveContorno = JSON.stringify(contorno ?? []);
     // En una referencia: cambiar la función no obliga a crear el mapa otra vez.
     const avisar = useRef(alSeleccionar);
     avisar.current = alSeleccionar;
@@ -83,6 +94,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
 
     useEffect(() => {
         const lista: PuntoMapa[] = JSON.parse(clave);
+        const zona: [number, number][] = JSON.parse(claveContorno);
         if (!visible || lista.length === 0) return;
         let vigente = true;
         let ajuste: number | undefined;
@@ -95,13 +107,19 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                         gestureHandling: false, dragging: false, touchZoom: false, scrollWheelZoom: false,
                         doubleClickZoom: false, boxZoom: false, keyboard: false, zoomControl: false
                     }
-                    : { gestureHandling: true });
+                    // Con un contorno, el zoom fraccionario deja que la zona llene el recuadro.
+                    : { gestureHandling: true, zoomSnap: zona.length ? 0.25 : 1 });
                 instancia.current = mapa;
-                encuadrar(mapa, lista);
+                encuadrar(mapa, lista, zona);
                 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 19,
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
                 }).addTo(mapa);
+                if (zona.length) {
+                    L.polygon(zona, {
+                        color: '#1b4332', weight: 3, fillColor: '#2e7d32', fillOpacity: 0.08, interactive: false
+                    }).addTo(mapa);
+                }
                 if (linea && lista.length > 1) {
                     L.polyline(lista.map(posicion), { color: '#2e7d32', weight: 3, dashArray: '6 8' }).addTo(mapa);
                 }
@@ -109,13 +127,21 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                     const marcador = L.marker(posicion(p), {
                         interactive: !fijo,
                         keyboard: !fijo,
-                        icon: L.divIcon({
-                            className: `marcador-ruta${p.referencial ? ' referencial' : ''}`,
-                            html: p.marca,
-                            iconSize: [30, 30],
-                            iconAnchor: [15, 15],
-                            popupAnchor: [0, -16]
-                        }),
+                        icon: forma === 'pin'
+                            ? L.divIcon({
+                                className: `marcador-pin${p.referencial ? ' referencial' : ''}`,
+                                html: PIN,
+                                iconSize: [28, 38],
+                                iconAnchor: [14, 37],
+                                popupAnchor: [0, -34]
+                            })
+                            : L.divIcon({
+                                className: `marcador-ruta${p.referencial ? ' referencial' : ''}`,
+                                html: p.marca,
+                                iconSize: [30, 30],
+                                iconAnchor: [15, 15],
+                                popupAnchor: [0, -16]
+                            }),
                         title: p.titulo,
                         alt: p.titulo
                     }).addTo(mapa);
@@ -124,7 +150,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                 });
                 setListo(n => n + 1);
                 // Dentro de una ventana el tamaño final se conoce un instante después.
-                ajuste = window.setTimeout(() => { mapa.invalidateSize(); encuadrar(mapa, lista); }, 250);
+                ajuste = window.setTimeout(() => { mapa.invalidateSize(); encuadrar(mapa, lista, zona); }, 250);
             })
             .catch(error => {
                 console.error('No se pudo cargar el mapa:', error);
@@ -138,24 +164,25 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
             instancia.current?.remove();
             instancia.current = null;
         };
-    }, [clave, linea, fijo, visible]);
+    }, [clave, claveContorno, linea, fijo, visible, forma]);
 
     useEffect(() => {
         const mapa = instancia.current;
         if (!mapa) return;
         const lista: PuntoMapa[] = JSON.parse(clave);
+        const zona: [number, number][] = JSON.parse(claveContorno);
         const punto = seleccion ? lista[seleccion.indice] : undefined;
         marcadores.current.forEach((m, i) => m.getElement()?.classList.toggle('activo', i === seleccion?.indice));
         if (!punto) {
             marcadores.current.forEach(m => m.closePopup());
-            encuadrar(mapa, lista);
+            encuadrar(mapa, lista, zona);
             return;
         }
         // Si se tocó el propio punto, el mapa no se mueve.
         if (!seleccion!.acercar) return;
         mapa.setView(posicion(punto), 15);
         marcadores.current[seleccion!.indice]?.openPopup();
-    }, [seleccion, listo, clave]);
+    }, [seleccion, listo, clave, claveContorno]);
 
     if (fallo) return <p className="mapa-aviso" role="status">{t('extra.mapError')}</p>;
     return <div ref={contenedor} className="mapa-contenedor" />;
