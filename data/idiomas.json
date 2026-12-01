@@ -17,8 +17,8 @@
             "menuOpen": "Abrir menú",
             "menuLabel": "Menú principal",
             "menuClose": "Cerrar menú",
-            "emailPending": "Correo: Pendiente de confirmar",
-            "phonePending": "Teléfono: Pendiente de confirmar",
+            "emailPending": "Correo: EcoRuta@rutas.cl",
+            "phonePending": "Teléfono: +56 9 12345678",
             "facebookLabel": "Facebook de EcoRuta",
             "instagramLabel": "Instagram de EcoRuta",
             "xLabel": "X de EcoRuta"
@@ -323,7 +323,10 @@
             "tallados-en-madera-nativa-y-tenidos-tradicionales": "Tallados en madera nativa y teñidos tradicionales.",
             "reposteria-artesanal-con-frutos-silvestres-de-la-araucania": "Repostería artesanal con frutos silvestres de La Araucanía.",
             "arriendo-de-bicicletas-ecologicas-y-excursiones-guiadas-a-lo": "Arriendo de bicicletas ecológicas y excursiones guiadas a lo largo de la ribera de Isla Cautín.",
-            "alojamiento-con-energia-solar-y-huerto-organico": "Alojamiento con energía solar y huerto orgánico"
+            "alojamiento-con-energia-solar-y-huerto-organico": "Alojamiento con energía solar y huerto orgánico.",
+            "arriendo-de-bicicletas-de-colihue-y-excursiones-guiadas-por-": "Arriendo de bicicletas de colihue y excursiones guiadas por la ribera del lago Villarrica.",
+            "tours-de-senderismo-de-bajo-impacto-ambiental": "Tours de senderismo de bajo impacto ambiental.",
+            "arriendo-de-bicicletas-electricas-para-recorridos-urbanos": "Arriendo de bicicletas eléctricas para recorridos urbanos."
         },
         "routePage": {
             "featuredAlt": "Ruta destacada",
@@ -464,8 +467,8 @@
             "menuOpen": "Open menu",
             "menuLabel": "Main menu",
             "menuClose": "Close menu",
-            "emailPending": "Email: To be confirmed",
-            "phonePending": "Phone: To be confirmed",
+            "emailPending": "Email: EcoRuta@rutas.cl",
+            "phonePending": "Phone: +56 9 12345678",
             "facebookLabel": "EcoRuta on Facebook",
             "instagramLabel": "EcoRuta on Instagram",
             "xLabel": "EcoRuta on X"
@@ -770,7 +773,10 @@
             "tallados-en-madera-nativa-y-tenidos-tradicionales": "Native wood carvings and traditional dyeing.",
             "reposteria-artesanal-con-frutos-silvestres-de-la-araucania": "Artisan pastries made with wild fruits from La Araucanía.",
             "arriendo-de-bicicletas-ecologicas-y-excursiones-guiadas-a-lo": "Eco-friendly bike rentals and guided excursions along the Cautín Island riverbank.",
-            "alojamiento-con-energia-solar-y-huerto-organico": "Lodging powered by solar energy, with an organic garden."
+            "alojamiento-con-energia-solar-y-huerto-organico": "Lodging powered by solar energy, with an organic garden.",
+            "arriendo-de-bicicletas-de-colihue-y-excursiones-guiadas-por-": "Colihue bamboo bike rentals and guided excursions along the shore of Lake Villarrica.",
+            "tours-de-senderismo-de-bajo-impacto-ambiental": "Low-impact hiking tours.",
+            "arriendo-de-bicicletas-electricas-para-recorridos-urbanos": "Electric bike rentals for city rides."
         },
         "routePage": {
             "featuredAlt": "Featured route",
@@ -891,6 +897,18 @@
                 "location": "Bellavista area, Villarrica",
                 "attractions": "360° views, landscape photography, volcano watching"
             }
+        },
+        "entrepreneurNames": {
+            "cabanas-y-guiado-ecocanelo": "EcoCanelo Cabins & Guided Tours",
+            "artesanias-pewenche": "Pewenche Crafts",
+            "sabores-del-bosque": "Forest Flavors",
+            "recorridos-cautin": "Cautín Tours",
+            "hostal-ecotemuco": "EcoTemuco Hostel",
+            "hostal-ecovillarrica": "EcoVillarrica Hostel",
+            "depo-turismo": "Depo Tourism",
+            "depo-turismo-09": "Depo Tourism",
+            "guias-pucon-exp": "Pucón Exp Guides",
+            "rent-a-bike-pucon": "Rent-a-Bike Pucón"
         }
     }
 }

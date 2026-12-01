@@ -14,7 +14,7 @@
         "nombre": "Artesanías Pewenche",
         "descripcion": "Tallados en madera nativa y teñidos tradicionales.",
         "ubicacion": "Villarrica",
-        "whatsapp": "+ 56 9 8765 4321",
+        "whatsapp": "+56 9 8765 4321",
         "redesSociales": "@artesanias_pewenche",
         "puntajeSustentable": 8,
         "estado": "Pendiente"
@@ -38,5 +38,45 @@
         "redesSociales": "@recorridos_cautin",
         "puntajeSustentable": 5,
         "estado": "Inactivo"
+    },
+    {
+        "id": 5,
+        "nombre": "Hostal EcoTemuco",
+        "descripcion": "Alojamiento con energía solar y huerto orgánico.",
+        "ubicacion": "Temuco",
+        "whatsapp": "+56 9 4425 0281",
+        "redesSociales": "@hostal_ecotemuco",
+        "puntajeSustentable": 9,
+        "estado": "Publicado"
+    },
+    {
+        "id": 6,
+        "nombre": "Depo Turismo",
+        "descripcion": "Arriendo de bicicletas de colihue y excursiones guiadas por la ribera del lago Villarrica.",
+        "ubicacion": "Villarrica",
+        "whatsapp": "+56 9 4434 3853",
+        "redesSociales": "@ecovillarrica",
+        "puntajeSustentable": 8,
+        "estado": "Publicado"
+    },
+    {
+        "id": 7,
+        "nombre": "Guías Pucón Exp",
+        "descripcion": "Tours de senderismo de bajo impacto ambiental.",
+        "ubicacion": "Pucón",
+        "whatsapp": "+56 9 4193 1938",
+        "redesSociales": "@guiaspucon",
+        "puntajeSustentable": 7,
+        "estado": "Inactivo"
+    },
+    {
+        "id": 8,
+        "nombre": "Rent-a-Bike Pucón",
+        "descripcion": "Arriendo de bicicletas eléctricas para recorridos urbanos.",
+        "ubicacion": "Pucón",
+        "whatsapp": "+56 9 0291 1947",
+        "redesSociales": "@rentbike_pucon",
+        "puntajeSustentable": 10,
+        "estado": "Pendiente"
     }
 ]
