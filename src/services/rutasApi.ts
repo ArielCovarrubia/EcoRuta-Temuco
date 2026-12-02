@@ -74,6 +74,7 @@ export function normalizarRuta(raw: any): Ruta {
         ubicacionInicio: raw.ubicacionInicio || { nombre: raw.comuna, latitud: 0, longitud: 0 },
         ubicacionFin: raw.ubicacionFin || raw.ubicacionInicio || { nombre: raw.comuna, latitud: 0, longitud: 0 },
         trazado: normalizarTrazado(raw.trazado),
+        trazadoOrigen: raw.trazadoOrigen === 'calculado' || raw.trazadoOrigen === 'aproximado' ? raw.trazadoOrigen : undefined,
         atractivos: Array.isArray(raw.atractivos) ? raw.atractivos : [],
         estado: raw.estado || 'Publicado',
         puntajeSustentable: typeof raw.puntajeSustentable === 'number' ? raw.puntajeSustentable : 10,

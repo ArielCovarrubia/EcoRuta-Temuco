@@ -9,7 +9,7 @@ import { tieneCoordenadas } from '../utils/rutas';
  *    el inicio y el fin. Sigue senderos y calles reales, pero puede no ser el sendero oficial.
  * 3. "recta": no hay trazado confiable; se mantiene la línea punteada entre inicio y fin.
  */
-export type FuenteTrazado = 'datos' | 'calculado' | 'recta';
+export type FuenteTrazado = 'datos' | 'calculado' | 'aproximado' | 'recta';
 
 // Servicio público de FOSSGIS (el mismo que usa openstreetmap.org para indicaciones a pie).
 const SERVICIO = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
@@ -22,6 +22,14 @@ function distanciaM(a: [number, number], b: [number, number]): number {
     const dLon = (b[1] - a[1]) * rad;
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
     return 2 * 6371000 * Math.asin(Math.sqrt(h));
+}
+
+/** Si OSRM movió el inicio o el fin hasta el camino más cercano, la línea se une al marcador A/B. */
+export function unirConExtremos(puntos: [number, number][], inicio: [number, number], fin: [number, number]): [number, number][] {
+    const resultado = [...puntos];
+    if (distanciaM(inicio, resultado[0]) > 0.5) resultado.unshift(inicio);
+    if (distanciaM(fin, resultado[resultado.length - 1]) > 0.5) resultado.push(fin);
+    return resultado;
 }
 
 interface RespuestaOsrm {
@@ -46,7 +54,7 @@ async function calcular(inicio: [number, number], fin: [number, number], senal: 
     const recta = distanciaM(inicio, fin);
     // Se descarta si no hay ruta, si los extremos quedan lejos de un camino o si el rodeo es absurdo.
     const confiable = datos.code === 'Ok' && ruta && desvio <= DESVIO_MAXIMO_M && ruta.distance <= Math.max(recta * 4, 1500);
-    const trazado = confiable ? ruta.geometry.coordinates.map(([lon, lat]) => [lat, lon] as [number, number]) : null;
+    const trazado = confiable ? unirConExtremos(ruta.geometry.coordinates.map(([lon, lat]) => [lat, lon] as [number, number]), inicio, fin) : null;
     try { sessionStorage.setItem(clave, JSON.stringify(trazado)); } catch { /* sin espacio: no importa */ }
     return trazado;
 }
@@ -67,7 +75,7 @@ export function useTrazado(ruta: Ruta): { trazado?: [number, number][]; fuente: 
         return () => control.abort();
     }, [propio, distintos, a.latitud, a.longitud, b.latitud, b.longitud]);
 
-    if (propio) return { trazado: propio, fuente: 'datos' };
+    if (propio) return { trazado: propio, fuente: ruta.trazadoOrigen === 'oficial' || !ruta.trazadoOrigen ? 'datos' : ruta.trazadoOrigen };
     if (calculado) return { trazado: calculado, fuente: 'calculado' };
     return { fuente: 'recta' };
 }
