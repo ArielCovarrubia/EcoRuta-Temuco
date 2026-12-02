@@ -726,10 +726,6 @@ body.alto-contraste .marcador-pin circle {
 /* ---------- Mis inscripciones ----------
    Página sin portada: tarjeta principal a la izquierda y, a la derecha,
    consulta por código y ayuda. */
-.pagina-mis-inscripciones {
-    background: linear-gradient(180deg, #f4f8f5 0%, #ffffff 100%);
-}
-
 .pagina-mis-inscripciones .info-contenido {
     margin-top: 0;
     padding-top: 1.25rem;
@@ -947,10 +943,6 @@ body.alto-contraste .marcador-pin circle {
     .mis-inscripciones-grilla {
         grid-template-columns: minmax(0, 1fr);
     }
-}
-
-body.modo-oscuro .pagina-mis-inscripciones {
-    background: none;
 }
 
 body.modo-oscuro .mis-inscripciones-vacio {

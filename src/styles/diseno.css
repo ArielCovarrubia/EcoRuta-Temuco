@@ -1959,3 +1959,23 @@ body.modo-oscuro #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
 .leaflet-container.mapa-tactil .leaflet-marker-icon {
     touch-action: pan-x pan-y !important;
 }
+
+/* Footer siempre al fondo: si el contenido es corto (texto pequeño, pantallas
+   altas o ventana reducida), el contenido principal se estira y empuja el footer. */
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+#root > main {
+    flex: 1 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#root > #header-container,
+#root > #footer-container {
+    flex-shrink: 0;
+}
