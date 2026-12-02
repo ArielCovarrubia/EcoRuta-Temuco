@@ -103,6 +103,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
         if (!visible || lista.length === 0) return;
         let vigente = true;
         let ajuste: number | undefined;
+        let quitarActivador = () => {};
 
         cargarLeaflet()
             .then(L => {
@@ -115,6 +116,18 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                     // Con un contorno, el zoom fraccionario deja que la zona llene el recuadro.
                     : { gestureHandling: true, zoomSnap: zona.length ? 0.25 : 1 });
                 instancia.current = mapa;
+                if (!fijo) {
+                    // El plugin de gestos activa el arrastre solo con "mouseover". Como el mapa se crea
+                    // al aparecer en pantalla, el puntero suele estar ya encima y ese evento nunca llega:
+                    // el mapa quedaba sin poder arrastrarse. Se activa al primer movimiento del mouse.
+                    // En pantallas táctiles se mantiene el gesto de dos dedos.
+                    const elemento = contenedor.current;
+                    const activar = (evento: PointerEvent) => {
+                        if (evento.pointerType === 'mouse' && !mapa.dragging.enabled()) mapa.dragging.enable();
+                    };
+                    elemento.addEventListener('pointermove', activar);
+                    quitarActivador = () => elemento.removeEventListener('pointermove', activar);
+                }
                 encuadrar(mapa, lista, zona, recorrido);
                 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 19,
@@ -169,6 +182,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
         return () => {
             vigente = false;
             window.clearTimeout(ajuste);
+            quitarActivador();
             marcadores.current = [];
             instancia.current?.remove();
             instancia.current = null;

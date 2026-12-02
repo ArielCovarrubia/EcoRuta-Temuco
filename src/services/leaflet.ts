@@ -4,6 +4,7 @@ export interface MapaLeaflet {
     fitBounds(puntos: [number, number][], opciones: { padding: [number, number]; maxZoom: number }): MapaLeaflet;
     invalidateSize(): void;
     remove(): void;
+    dragging: { enable(): void; enabled(): boolean };
 }
 export interface MarcadorLeaflet {
     addTo(mapa: MapaLeaflet): MarcadorLeaflet;
