@@ -1,5 +1,6 @@
 import { recurso } from '../utils/recursos';
-// Ancho de cada foto optimizada de public/assets/imagenes; todas tienen copia de 750 px en /750.
+// Ancho de cada foto optimizada de public/assets/imagenes. Todas tienen copia de 400 px
+// en /400 (para celulares) y las de más de 750 px, además, copia de 750 px en /750.
 import anchos from '../utils/imagenes.json';
 
 interface ImagenProps {
@@ -18,8 +19,9 @@ function Imagen({ camino, alt, sizes, prioridad = false, className, id }: Imagen
     const ancho = (anchos as Record<string, number | undefined>)[nombre];
     const src = recurso(camino);
     // Una foto sin versiones (por ejemplo, una nueva enviada por la API) se muestra tal cual.
-    const srcSet = ancho && ancho > 750
-        ? `${recurso(camino.replace(nombre, `750/${nombre}`))} 750w, ${src} ${ancho}w`
+    const copia = (lado: number) => `${recurso(camino.replace(nombre, `${lado}/${nombre}`))} ${lado}w`;
+    const srcSet = ancho
+        ? [copia(400), ancho > 750 ? copia(750) : '', `${src} ${ancho}w`].filter(Boolean).join(', ')
         : undefined;
 
     return (

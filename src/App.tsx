@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useUbicacion } from './router';
 import { useRutas } from './context/RutasContext';
 import { useIdioma } from './i18n/IdiomaContext';
@@ -9,12 +9,15 @@ import Footer from './components/Footer';
 import AvisoCookies from './components/AvisoCookies';
 import Emergencia from './components/Emergencia';
 import Inicio from './pages/Inicio';
-import Ciudad from './pages/Ciudad';
-import DetalleRuta from './pages/DetalleRuta';
-import Contacto from './pages/Contacto';
-import Sustentabilidad from './pages/Sustentabilidad';
-import Puntaje from './pages/Puntaje';
 import NoEncontrada from './pages/NoEncontrada';
+
+// Cada página se descarga recién cuando se visita, para no cargar código que esa vista no usa.
+const Ciudad = lazy(() => import('./pages/Ciudad'));
+const DetalleRuta = lazy(() => import('./pages/DetalleRuta'));
+const Contacto = lazy(() => import('./pages/Contacto'));
+const Sustentabilidad = lazy(() => import('./pages/Sustentabilidad'));
+const Puntaje = lazy(() => import('./pages/Puntaje'));
+const MisInscripciones = lazy(() => import('./pages/MisInscripciones'));
 
 /** Decide qué página mostrar y qué título lleva la cabecera. */
 function usePagina() {
@@ -31,6 +34,7 @@ function usePagina() {
 
     if (ruta === '/contacto') return { titulo: 'EcoRuta Contacto', pagina: <Contacto /> };
     if (ruta === '/sustentabilidad') return { titulo: 'EcoRuta Sustentabilidad', pagina: <Sustentabilidad /> };
+    if (ruta === '/mis-inscripciones') return { titulo: 'EcoRuta', pagina: <MisInscripciones /> };
     if (ruta === '/herramientas/puntaje') return { titulo: 'EcoRuta', pagina: <Puntaje /> };
 
     const detalle = ruta.match(/^\/ruta\/(\d+)$/);
@@ -64,7 +68,9 @@ function App() {
     return (
         <>
             <Header titulo={titulo} esInicio={ruta === '/'} />
-            {pagina}
+            <Suspense fallback={<main className="pagina-cargando" aria-busy="true" />}>
+                {pagina}
+            </Suspense>
             <Footer />
             <Emergencia />
             <AvisoCookies />
