@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
+import { useEscritorio } from '../hooks/useEscritorio';
 
 const TELEFONOS = [
     { numero: '133', nombre: 'emergency.carabineros', llamar: 'emergency.callCarabineros' },
@@ -7,8 +8,6 @@ const TELEFONOS = [
     { numero: '132', nombre: 'emergency.firefighters', llamar: 'emergency.callFirefighters' },
     { numero: '130', nombre: 'emergency.conaf', llamar: 'emergency.callConaf' }
 ];
-
-const CONSULTA_ESCRITORIO = '(hover: hover) and (pointer: fine)';
 
 /** Evento con el que otras partes de la página (el menú) abren este directorio. */
 export const ABRIR_EMERGENCIA = 'ecoruta:emergencia';
@@ -18,18 +17,32 @@ function Emergencia() {
     const { t } = useIdioma();
     const [abierto, setAbierto] = useState(false);
     const [estado, setEstado] = useState('');
-    const [escritorio, setEscritorio] = useState(() => window.matchMedia(CONSULTA_ESCRITORIO).matches);
+    const escritorio = useEscritorio();
     const boton = useRef<HTMLButtonElement>(null);
     const panel = useRef<HTMLElement>(null);
 
-    useEffect(() => {
-        const consulta = window.matchMedia(CONSULTA_ESCRITORIO);
-        const actualizar = () => setEscritorio(consulta.matches);
-        consulta.addEventListener('change', actualizar);
-        return () => consulta.removeEventListener('change', actualizar);
-    }, []);
-
     useEffect(() => { if (abierto) panel.current?.focus(); }, [abierto]);
+
+    // Esc cierra el panel y devuelve el foco al botón que lo abrió (BUG-02).
+    // Si otra ventana (el modal de ruta) ya atendió la tecla, no se hace nada.
+    useEffect(() => {
+        if (!abierto) return;
+        function teclado(evento: KeyboardEvent) {
+            if (evento.key !== 'Escape' || evento.defaultPrevented) return;
+            evento.preventDefault();
+            setAbierto(false);
+            setEstado('');
+            boton.current?.focus();
+        }
+        document.addEventListener('keydown', teclado);
+        return () => document.removeEventListener('keydown', teclado);
+    }, [abierto]);
+
+    function cerrar() {
+        setAbierto(false);
+        setEstado('');
+        boton.current?.focus();
+    }
 
     useEffect(() => {
         // Se abre un instante después para que el menú alcance a devolver el foco antes.
@@ -86,7 +99,7 @@ function Emergencia() {
                 <button
                     id="cerrar-panel-emergencia"
                     type="button"
-                    onClick={() => { setAbierto(false); boton.current?.focus(); }}
+                    onClick={cerrar}
                 >
                     {t('emergency.close')}
                 </button>

@@ -1,4 +1,4 @@
-import { esRutaValida } from '../src/services/rutasApi.ts';
+import { esRutaValida, normalizarRuta, normalizarTrazado } from '../src/services/rutasApi.ts';
 import { filtrarRutas, obtenerRutaDelDia, normalizarTexto } from '../src/utils/rutas.ts';
 import type { Ruta, FiltrosRuta } from '../src/types/ruta.ts';
 import fs from 'node:fs';
@@ -81,6 +81,51 @@ export function correrPruebasRutas() {
 
                 const rInexistente = obtenerRutaDelDia(rutasValidadas, 'CiudadInexistente');
                 assert(rInexistente === null, 'Comuna inexistente debe retornar null');
+            }
+        },
+        {
+            nombre: 'Trazado oficial: normalizarRuta conserva un trazado [latitud, longitud] válido',
+            ejecutar: () => {
+                const trazado: [number, number][] = [[-38.7297, -72.5898], [-38.7280, -72.5905], [-38.7245, -72.5881]];
+                const cruda = { ...rutasValidadas[0], trazado };
+                const normalizada = normalizarRuta(cruda);
+                assert(Array.isArray(normalizada.trazado), 'El trazado debe sobrevivir a la normalización');
+                assert(normalizada.trazado!.length === 3, 'Debe conservar todos los puntos');
+                assert(normalizada.trazado![0][0] === -38.7297 && normalizada.trazado![0][1] === -72.5898,
+                    'Debe mantener el orden [latitud, longitud]');
+                assert(normalizada.trazado !== trazado, 'Debe ser una copia, no la misma referencia');
+            }
+        },
+        {
+            nombre: 'Trazado oficial: normalizarTrazado descarta trazados mal formados',
+            ejecutar: () => {
+                assert(normalizarTrazado(undefined) === undefined, 'Sin trazado debe quedar undefined');
+                assert(normalizarTrazado([[-38.7, -72.5]]) === undefined, 'Un solo punto no es un recorrido');
+                assert(normalizarTrazado([[-38.7, -72.5], ['-38.8', -72.6]]) === undefined, 'Coordenadas como texto se rechazan');
+                assert(normalizarTrazado([[-38.7, -72.5], [-38.8]]) === undefined, 'Puntos incompletos se rechazan');
+                assert(normalizarTrazado([[-38.7, -72.5], [-138.8, -72.6]]) === undefined, 'Latitud fuera de rango se rechaza');
+                assert(normalizarTrazado([[-38.7, -72.5], [NaN, -72.6]]) === undefined, 'NaN se rechaza');
+                assert(normalizarRuta(rutasValidadas[0]).trazado === undefined, 'Una ruta sin trazado no inventa uno');
+            }
+        },
+        {
+            nombre: 'Ruta del día: cambia al azar, sin orden fijo ni repetir el día anterior',
+            ejecutar: () => {
+                const comuna = 'Temuco';
+                const deTemuco = filtrarRutas(rutasValidadas, { comuna });
+                const ids: number[] = [];
+                for (let d = 0; d < 120; d++) {
+                    const r = obtenerRutaDelDia(rutasValidadas, comuna, new Date(2026, 11, 1 + d));
+                    assert(r !== null, 'Debe retornar una ruta');
+                    ids.push(r!.id);
+                }
+                for (let d = 1; d < ids.length; d++) {
+                    assert(ids[d] !== ids[d - 1], `Se repitió la ruta en días seguidos (día ${d})`);
+                }
+                assert(new Set(ids).size === deTemuco.length, 'Con el tiempo deben aparecer todas las rutas de la comuna');
+                // El orden antiguo recorría las rutas en ciclo (día % cantidad): no debe seguir ese patrón.
+                const ciclica = ids.every((id, d) => d < deTemuco.length || id === ids[d - deTemuco.length]);
+                assert(!ciclica, 'La selección no debe repetirse en un ciclo fijo');
             }
         },
         {

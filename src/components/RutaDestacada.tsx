@@ -30,7 +30,8 @@ function RutaDestacada({ ruta }: { ruta: Ruta }) {
 
     return (
         <section className="destacado" aria-labelledby="titulo-destacado">
-            <article className="destacado-panel">
+            {/* div y no <article>: así el <h2> encabeza la sección (W3C: "Section lacks heading"). */}
+            <div className="destacado-panel">
                 <div className="destacado-tarjeta">
                     <h2 id="titulo-destacado"><Trazo nombre="destello" />{t('routes.recommended')}</h2>
                     <h3>{texto.nombre}</h3>
@@ -55,7 +56,7 @@ function RutaDestacada({ ruta }: { ruta: Ruta }) {
                         <BotonFavorito id={ruta.id} className="destacado-favorito" />
                     </div>
                 </div>
-            </article>
+            </div>
         </section>
     );
 }

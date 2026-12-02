@@ -16,8 +16,32 @@ export function tieneCoordenadas(ubicacion: Ubicacion): boolean {
     return ubicacion.latitud !== 0 || ubicacion.longitud !== 0;
 }
 
+/** Número pseudoaleatorio estable a partir de un texto (FNV-1a de 32 bits). */
+function semilla(texto: string): number {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < texto.length; i++) {
+        h ^= texto.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+    }
+    // Mezcla final para repartir mejor los bits bajos.
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13;
+    return h >>> 0;
+}
+
+function claveDia(fecha: Date): string {
+    return [fecha.getFullYear(), fecha.getMonth() + 1, fecha.getDate()].join('-');
+}
+
+// Desde esta fecha se encadenan los días para que la ruta nunca se repita dos días seguidos.
+const INICIO_SORTEO = new Date(2026, 0, 1);
+
 /**
- * Selección determinista de la ruta recomendada del día según el día del año (HU-10).
+ * Ruta recomendada del día para una comuna.
+ * Cada día se elige al azar (sin seguir un orden fijo) entre las rutas de la comuna,
+ * sin repetir la del día anterior. El azar usa una semilla con la fecha local y la comuna:
+ * durante el día es la misma para todos y no cambia al recargar la página.
  */
 export function obtenerRutaDelDia(listaRutas: Ruta[], comuna: string, fecha: Date = new Date()): Ruta | null {
     if (!listaRutas || listaRutas.length === 0) return null;
@@ -27,14 +51,25 @@ export function obtenerRutaDelDia(listaRutas: Ruta[], comuna: string, fecha: Dat
     );
 
     if (rutasComuna.length === 0) return null;
+    if (rutasComuna.length === 1) return rutasComuna[0];
 
-    const diaDelAño = Math.floor(
-        (Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()) -
-         Date.UTC(fecha.getFullYear(), 0, 0)) / 86400000
-    );
+    const zona = normalizarTexto(comuna);
+    const total = rutasComuna.length;
+    const objetivo = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+    const sorteo = (dia: Date) => semilla(`${claveDia(dia)}|${zona}`);
 
-    const indiceSeleccionado = Math.abs(diaDelAño) % rutasComuna.length;
-    return rutasComuna[indiceSeleccionado];
+    if (objetivo < INICIO_SORTEO) return rutasComuna[sorteo(objetivo) % total];
+
+    // Día a día: se sortea entre las rutas que no salieron el día anterior.
+    let anterior = sorteo(INICIO_SORTEO) % total;
+    const dia = new Date(INICIO_SORTEO);
+    while (dia < objetivo) {
+        dia.setDate(dia.getDate() + 1);
+        let indice = sorteo(dia) % (total - 1);
+        if (indice >= anterior) indice++;
+        anterior = indice;
+    }
+    return rutasComuna[anterior];
 }
 
 /**
