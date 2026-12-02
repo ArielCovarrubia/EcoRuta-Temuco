@@ -339,6 +339,10 @@ body.alto-contraste #panel-preferencias p {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
+.marcador-ruta.fin {
+    background: #c62828;
+}
+
 .marcador-ruta.referencial {
     background: #8d6e00;
     border-style: dashed;

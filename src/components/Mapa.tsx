@@ -199,9 +199,14 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                     }).addTo(mapa);
                 }
                 if (recorrido.length > 1) {
+                    // La línea siempre empieza en el marcador A y termina en el B, a cualquier zoom,
+                    // aunque el trazado venga de un GPX o de OSRM con los extremos ligeramente corridos.
+                    const unido = lista.length > 1
+                        ? [posicion(lista[0]), ...recorrido, posicion(lista[lista.length - 1])]
+                        : recorrido;
                     // Recorrido real: línea continua con borde blanco para que se lea sobre cualquier fondo.
-                    L.polyline(recorrido, { color: '#ffffff', weight: 7, opacity: 0.9, interactive: false }).addTo(mapa);
-                    L.polyline(recorrido, { color: '#1b5e20', weight: 4, interactive: false }).addTo(mapa);
+                    L.polyline(unido, { color: '#ffffff', weight: 7, opacity: 0.9, interactive: false }).addTo(mapa);
+                    L.polyline(unido, { color: '#1b5e20', weight: 4, interactive: false }).addTo(mapa);
                 } else if (linea && lista.length > 1) {
                     L.polyline(lista.map(posicion), { color: '#2e7d32', weight: 3, dashArray: '6 8' }).addTo(mapa);
                 }
@@ -218,7 +223,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                                 popupAnchor: [0, -34]
                             })
                             : L.divIcon({
-                                className: `marcador-ruta${p.referencial ? ' referencial' : ''}`,
+                                className: `marcador-ruta${p.referencial ? ' referencial' : ''}${p.marca === 'B' ? ' fin' : ''}`,
                                 html: p.marca,
                                 iconSize: [30, 30],
                                 iconAnchor: [15, 15],
