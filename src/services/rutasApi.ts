@@ -27,9 +27,28 @@ export function esRutaValida(obj: any): obj is Ruta {
 }
 
 /**
+ * Valida el recorrido oficial de una ruta: al menos dos puntos [latitud, longitud]
+ * con números válidos. Si algún punto viene mal formado, se descarta el trazado completo
+ * (el mapa usa entonces el recorrido calculado o la línea recta).
+ */
+export function normalizarTrazado(raw: unknown): [number, number][] | undefined {
+    if (!Array.isArray(raw) || raw.length < 2) return undefined;
+    const puntos: [number, number][] = [];
+    for (const punto of raw) {
+        if (!Array.isArray(punto) || punto.length !== 2) return undefined;
+        const [latitud, longitud] = punto;
+        if (typeof latitud !== 'number' || typeof longitud !== 'number') return undefined;
+        if (!Number.isFinite(latitud) || !Number.isFinite(longitud)) return undefined;
+        if (Math.abs(latitud) > 90 || Math.abs(longitud) > 180) return undefined;
+        puntos.push([latitud, longitud]);
+    }
+    return puntos;
+}
+
+/**
  * Normaliza una ruta asegurando campos compatibles hacia atrás.
  */
-function normalizarRuta(raw: any): Ruta {
+export function normalizarRuta(raw: any): Ruta {
     return {
         id: raw.id,
         nombre: raw.nombre,
@@ -54,6 +73,7 @@ function normalizarRuta(raw: any): Ruta {
         ubicacionAproximada: raw.ubicacionAproximada === true,
         ubicacionInicio: raw.ubicacionInicio || { nombre: raw.comuna, latitud: 0, longitud: 0 },
         ubicacionFin: raw.ubicacionFin || raw.ubicacionInicio || { nombre: raw.comuna, latitud: 0, longitud: 0 },
+        trazado: normalizarTrazado(raw.trazado),
         atractivos: Array.isArray(raw.atractivos) ? raw.atractivos : [],
         estado: raw.estado || 'Publicado',
         puntajeSustentable: typeof raw.puntajeSustentable === 'number' ? raw.puntajeSustentable : 10,
