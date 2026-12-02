@@ -22,6 +22,7 @@ function MapaRuta({ ruta }: { ruta: Ruta }) {
                     <b>A</b> {t('extra.startPlace')} · <b>B</b> {t('extra.endPlace')}.{' '}
                     {fuente === 'datos' ? t('trace.official')
                         : fuente === 'calculado' ? t('trace.calculated')
+                        : fuente === 'aproximado' ? t('trace.approximate')
                         : t('extra.lineNote')}
                 </p>
             )}
