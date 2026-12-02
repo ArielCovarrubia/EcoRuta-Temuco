@@ -5,6 +5,9 @@ import { fechaLarga, mañanaLocal } from '../utils/fechas';
 import SelectorFecha from './SelectorFecha';
 import { Trazo } from './Iconos';
 import { enviarInscripcionApi } from '../services/rutasApi.ts';
+import ComprobanteInscripcion from './ComprobanteInscripcion';
+import { crearCodigo, guardarComprobante } from '../utils/misInscripciones';
+import type { Comprobante } from '../utils/misInscripciones';
 import type { Inscripcion, Ruta } from '../types/ruta.ts';
 
 export interface FormularioInscripcionProps {
@@ -36,6 +39,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({ ru
     // Estados UI
     const [errores, setErrores] = useState<{ [key: string]: string }>({});
     const [mensajeExito, setMensajeExito] = useState<string>('');
+    const [comprobante, setComprobante] = useState<Comprobante | null>(null);
     const [cargando, setCargando] = useState<boolean>(false);
 
     // 2. Seguridad (RN-04): una persona principiante no puede inscribirse en una ruta difícil
@@ -63,6 +67,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({ ru
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setMensajeExito('');
+        setComprobante(null);
 
         if (origen === 'respaldo') {
             setErrores({ general: t('extra.offline') });
@@ -89,6 +94,18 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({ ru
 
         try {
             const respuesta = await enviarInscripcionApi(cargaUtil);
+            const nuevo: Comprobante = {
+                codigo: crearCodigo(respuesta.id, respuesta.fechaRegistro),
+                id: respuesta.id,
+                rutaId: ruta.id,
+                ruta: nombreRuta,
+                fechaSalida,
+                horaSalida,
+                cupos,
+                fechaRegistro: respuesta.fechaRegistro
+            };
+            guardarComprobante(nuevo);
+            setComprobante(nuevo);
             setMensajeExito(t('extra.registered', {
                 name: nombre.trim(),
                 id: respuesta.id,
@@ -289,6 +306,7 @@ export const FormularioInscripcion: React.FC<FormularioInscripcionProps> = ({ ru
                     {mensajeExito}
                 </p>
             )}
+            {comprobante && <ComprobanteInscripcion comprobante={comprobante} />}
         </form>
     );
 };
