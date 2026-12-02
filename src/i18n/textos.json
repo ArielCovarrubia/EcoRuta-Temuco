@@ -152,7 +152,7 @@
     },
     "booking": {
       "title": "Mis inscripciones",
-      "intro": "Inscripciones hechas desde este navegador, con su código de reserva.",
+      "intro": "Inscripciones registradas desde este navegador con su código de reserva.",
       "code": "Código de reserva",
       "copyCode": "Copiar código",
       "codeCopied": "Código de reserva copiado en el portapapeles.",
@@ -160,18 +160,37 @@
       "time": "Hora",
       "spots": "Cupos",
       "viewAll": "Ver mis inscripciones",
-      "empty": "Todavía no tienes inscripciones guardadas en este navegador.",
       "explore": "Explorar rutas",
       "viewRoute": "Ver ruta",
       "remove": "Quitar de la lista",
-      "privacy": "Se guardan solo en este navegador. Si borras los datos del sitio o usas otro equipo, no aparecerán aquí; guarda tu código de reserva.",
+      "privacy": "Las inscripciones se guardan localmente en este navegador. Si borras el historial o cambias de dispositivo, no aparecerán aquí. Guarda siempre tu código de reserva.",
       "menuLink": "Mis inscripciones",
-      "date": "Fecha de salida"
+      "date": "Fecha de salida",
+      "emptyTitle": "Todavía no tienes inscripciones guardadas",
+      "emptyText": "Explora las rutas ecológicas disponibles en La Araucanía y reserva tu próxima aventura.",
+      "noteTitle": "Nota importante:",
+      "lookupTitle": "¿Tienes un código de reserva?",
+      "lookupText": "Si realizaste una inscripción desde este navegador, ingresa el código para ver sus detalles:",
+      "codePlaceholder": "Ej: ECO-261201-009",
+      "lookupButton": "Consultar reserva",
+      "codeRequired": "Ingresa tu código de reserva.",
+      "codeFormat": "El código tiene el formato ECO-AAMMDD-000 (por ejemplo, ECO-261201-009).",
+      "notFound": "No encontramos ese código en este navegador. Las reservas hechas desde otro equipo no se pueden consultar aquí; si necesitas ayuda, contáctanos.",
+      "helpTitle": "¿Necesitas ayuda con tu reserva?",
+      "helpText": "¿No encuentras tu código o tienes dudas con tu inscripción? Comunícate con nosotros:",
+      "support": "Contactar soporte"
     },
     "trace": {
       "official": "La línea verde muestra el recorrido del sendero.",
       "calculated": "La línea verde sigue senderos y caminos de OpenStreetMap entre el inicio y el fin (cálculo OSRM); puede diferir del sendero oficial.",
       "singlePoint": "El inicio y el fin están en el mismo lugar: es un punto de encuentro o un recorrido circular."
+    },
+    "menu": {
+      "tabsLabel": "Secciones del menú",
+      "navTab": "Menú de Navegación",
+      "navTitle": "Navegación y Contacto",
+      "routes": "Rutas Ecológicas",
+      "sustainability": "Sustentabilidad"
     }
   },
   "en": {
@@ -327,7 +346,7 @@
     },
     "booking": {
       "title": "My bookings",
-      "intro": "Bookings made from this browser, with their booking code.",
+      "intro": "Bookings made from this browser with their booking code.",
       "code": "Booking code",
       "copyCode": "Copy code",
       "codeCopied": "Booking code copied to the clipboard.",
@@ -335,18 +354,37 @@
       "time": "Time",
       "spots": "Spots",
       "viewAll": "View my bookings",
-      "empty": "You have no bookings saved in this browser yet.",
       "explore": "Explore routes",
       "viewRoute": "View route",
       "remove": "Remove from list",
-      "privacy": "They are stored only in this browser. If you clear site data or use another device, they won't appear here; keep your booking code.",
+      "privacy": "Bookings are stored locally in this browser. If you clear your history or switch devices, they won't appear here. Always keep your booking code.",
       "menuLink": "My bookings",
-      "date": "Departure date"
+      "date": "Departure date",
+      "emptyTitle": "You have no saved bookings yet",
+      "emptyText": "Explore the eco routes available in La Araucanía and book your next adventure.",
+      "noteTitle": "Important:",
+      "lookupTitle": "Do you have a booking code?",
+      "lookupText": "If you booked from this browser, enter the code to see its details:",
+      "codePlaceholder": "E.g. ECO-261201-009",
+      "lookupButton": "Look up booking",
+      "codeRequired": "Enter your booking code.",
+      "codeFormat": "The code looks like ECO-YYMMDD-000 (for example, ECO-261201-009).",
+      "notFound": "We couldn't find that code in this browser. Bookings made on another device can't be looked up here; contact us if you need help.",
+      "helpTitle": "Need help with your booking?",
+      "helpText": "Can't find your code or have questions about your booking? Get in touch:",
+      "support": "Contact support"
     },
     "trace": {
       "official": "The green line shows the trail route.",
       "calculated": "The green line follows OpenStreetMap trails and roads between start and end (OSRM routing); it may differ from the official trail.",
       "singlePoint": "Start and end are at the same place: it is a meeting point or a loop."
+    },
+    "menu": {
+      "tabsLabel": "Menu sections",
+      "navTab": "Navigation",
+      "navTitle": "Navigation and Contact",
+      "routes": "Eco Routes",
+      "sustainability": "Sustainability"
     }
   }
 }

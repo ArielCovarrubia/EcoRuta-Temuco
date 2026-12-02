@@ -1516,3 +1516,415 @@ body.alto-contraste .btn-copiar-dato {
     background: #000000;
     color: #ffff00;
 }
+
+/* =====================================================================
+   Menú lateral con dos pestañas: "Menú de Navegación" y "Accesibilidad"
+   ===================================================================== */
+#menu-accesibilidad [hidden] {
+    display: none !important;
+}
+
+#menu-accesibilidad .menu-pestanas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0.85rem 1.35rem 0;
+    padding: 0.25rem;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    background: #f2f5f3;
+}
+
+#menu-accesibilidad .menu-pestana {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem 0.4rem;
+    min-width: 0;
+    padding: 0.5rem 0.6rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #34453a;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+}
+
+/* Si el texto no cabe al lado del ícono (texto "Muy grande"), el ícono queda arriba. */
+#menu-accesibilidad .menu-pestana > span {
+    min-width: min-content;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+#menu-accesibilidad .menu-pestana .trazo {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+#menu-accesibilidad .menu-pestana[aria-selected="true"] {
+    background: #ffffff;
+    color: var(--verde-oscuro);
+    font-weight: bold;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+
+#menu-accesibilidad .menu-pestana:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 1px;
+}
+
+#menu-accesibilidad .seccion-navegacion,
+#menu-accesibilidad .seccion-accesibilidad {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+/* Lista de navegación */
+#menu-accesibilidad .lista-navegacion,
+#menu-accesibilidad .sublista-navegacion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#menu-accesibilidad .lista-navegacion a,
+#menu-accesibilidad .lista-navegacion .enlace-desplegable {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.6rem 0.6rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #1f2a24;
+    font-size: 1rem;
+    font-weight: normal;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+}
+
+#menu-accesibilidad .lista-navegacion .trazo {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    color: var(--verde-oscuro);
+}
+
+#menu-accesibilidad .lista-navegacion a:hover,
+#menu-accesibilidad .lista-navegacion .enlace-desplegable:hover {
+    background: var(--verde-suave);
+}
+
+#menu-accesibilidad .lista-navegacion a[aria-current="page"] {
+    background: var(--verde-suave);
+    color: var(--verde-oscuro);
+    font-weight: bold;
+}
+
+#menu-accesibilidad .flecha-desplegable {
+    display: inline-flex;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+}
+
+#menu-accesibilidad .enlace-desplegable[aria-expanded="true"] .flecha-desplegable {
+    transform: rotate(180deg);
+}
+
+#menu-accesibilidad .sublista-navegacion {
+    margin: 0.1rem 0 0.25rem 2.65rem;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--borde);
+}
+
+#menu-accesibilidad .sublista-navegacion a {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.95rem;
+}
+
+/* Datos de contacto y redes, separados por líneas como en el diseño */
+#menu-accesibilidad .menu-datos-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.9rem 0.6rem;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+#menu-accesibilidad .menu-datos-contacto .dato-contacto-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    color: #1f2a24;
+    overflow-wrap: anywhere;
+}
+
+#menu-accesibilidad .menu-datos-contacto .dato-contacto-menu .trazo {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    color: var(--verde-oscuro);
+}
+
+#menu-accesibilidad .menu-datos-contacto a.dato-copiable {
+    display: inline;
+    padding: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#menu-accesibilidad .seccion-navegacion .redes-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6rem;
+    padding: 0 0.6rem;
+}
+
+#menu-accesibilidad .seccion-navegacion .redes-menu a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f2f5f3;
+}
+
+#menu-accesibilidad .seccion-navegacion .redes-menu .red-facebook { background: #e7f0fd; }
+#menu-accesibilidad .seccion-navegacion .redes-menu .red-instagram { background: #fbe9f3; }
+#menu-accesibilidad .seccion-navegacion .redes-menu .red-x svg { color: #111111; }
+
+#menu-accesibilidad .seccion-navegacion .redes-menu a:hover {
+    filter: brightness(0.95);
+}
+
+/* Accesibilidad: tamaño del texto como control segmentado A- A A+ A++ */
+/* Cuatro en fila; si no caben (texto "Muy grande" en teléfono), 2 × 2.
+   El espacio de 1 px deja ver el fondo como línea divisoria. */
+#menu-accesibilidad .seccion-accesibilidad .grupo-tamano-texto {
+    container-type: inline-size;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .botones-tamano {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--verde);
+    border-radius: 10px;
+    background: var(--borde);
+    overflow: hidden;
+}
+
+@container (max-width: 19rem) {
+    #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+#menu-accesibilidad .seccion-accesibilidad .btn-tamano {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    min-width: 0;
+    padding: 0.45rem 0.2rem;
+    border: none;
+    border-radius: 0;
+}
+
+#menu-accesibilidad .tamano-simbolo {
+    font-size: 1.15rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+#menu-accesibilidad .tamano-nombre {
+    font-size: 0.7rem;
+    line-height: 1.15;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .interruptor > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .interruptor .trazo {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--verde-oscuro);
+}
+
+/* Idioma: "Idioma: Español" dentro de una sola caja */
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 2.2rem 0 0.8rem;
+    border: 1px solid #b9c4bd;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma > .trazo {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma > label {
+    flex: none;
+    margin: 0;
+    font-weight: normal;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma select {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    appearance: none;
+    cursor: pointer;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma::after {
+    content: '';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma:focus-within {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+/* Modo oscuro */
+body.modo-oscuro #menu-accesibilidad .menu-pestanas {
+    border-color: #45614c;
+    background: #1d2b22;
+}
+
+body.modo-oscuro #menu-accesibilidad .menu-pestana {
+    color: #c5d6ca;
+}
+
+body.modo-oscuro #menu-accesibilidad .menu-pestana[aria-selected="true"] {
+    background: #304536;
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .lista-navegacion a,
+body.modo-oscuro #menu-accesibilidad .lista-navegacion .enlace-desplegable,
+body.modo-oscuro #menu-accesibilidad .menu-datos-contacto .dato-contacto-menu {
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .lista-navegacion .trazo,
+body.modo-oscuro #menu-accesibilidad .menu-datos-contacto .trazo,
+body.modo-oscuro #menu-accesibilidad .seccion-accesibilidad .interruptor .trazo {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro #menu-accesibilidad .lista-navegacion a:hover,
+body.modo-oscuro #menu-accesibilidad .lista-navegacion .enlace-desplegable:hover,
+body.modo-oscuro #menu-accesibilidad .lista-navegacion a[aria-current="page"] {
+    background: #304536;
+}
+
+body.modo-oscuro #menu-accesibilidad .menu-datos-contacto,
+body.modo-oscuro #menu-accesibilidad .sublista-navegacion {
+    border-color: #45614c;
+}
+
+body.modo-oscuro #menu-accesibilidad .seccion-navegacion .redes-menu a {
+    background: #304536;
+}
+
+body.modo-oscuro #menu-accesibilidad .seccion-navegacion .redes-menu .red-x svg {
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .seccion-accesibilidad .selector-idioma {
+    border-color: #45614c;
+    background: #1d2b22;
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad .seccion-accesibilidad .selector-idioma option {
+    background: #1d2b22;
+}
+
+/* Alto contraste */
+body.alto-contraste #menu-accesibilidad .menu-pestanas,
+body.alto-contraste #menu-accesibilidad .seccion-accesibilidad .selector-idioma,
+body.alto-contraste #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
+    border: 2px solid #ffff00;
+    background: #000000;
+}
+
+body.alto-contraste #menu-accesibilidad .menu-pestana,
+body.alto-contraste #menu-accesibilidad .lista-navegacion a,
+body.alto-contraste #menu-accesibilidad .lista-navegacion .enlace-desplegable,
+body.alto-contraste #menu-accesibilidad .menu-datos-contacto .dato-contacto-menu,
+body.alto-contraste #menu-accesibilidad .seccion-accesibilidad .selector-idioma {
+    color: #ffffff;
+}
+
+body.alto-contraste #menu-accesibilidad .menu-pestana[aria-selected="true"],
+body.alto-contraste #menu-accesibilidad .lista-navegacion a[aria-current="page"] {
+    background: #ffff00;
+    color: #000000;
+}
+
+body.alto-contraste #menu-accesibilidad .lista-navegacion .trazo,
+body.alto-contraste #menu-accesibilidad .menu-datos-contacto .trazo {
+    color: #ffff00;
+}
+
+body.alto-contraste #menu-accesibilidad .lista-navegacion a[aria-current="page"] .trazo {
+    color: #000000;
+}
+
+body.alto-contraste #menu-accesibilidad .seccion-navegacion .redes-menu a {
+    border: 2px solid #ffff00;
+    background: #000000;
+}
+
+body.modo-oscuro #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
+    border-color: #8ba892;
+    background: #45614c;
+}

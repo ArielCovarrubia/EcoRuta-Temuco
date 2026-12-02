@@ -51,7 +51,17 @@ const TRAZOS = {
     destello: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4',
     personas: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a2.5 2.5 0 1 0 0-5M17 14a5 5 0 0 1 4 6',
     escudo: 'M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6zM9 12l2 2 4-4',
-    vasija: 'M9 3h6M10 3v3c-3 1-5 4-5 8a7 7 0 0 0 14 0c0-4-2-7-5-8V3M6 13h12'
+    vasija: 'M9 3h6M10 3v3c-3 1-5 4-5 8a7 7 0 0 0 14 0c0-4-2-7-5-8V3M6 13h12',
+    casa: 'M3 11l9-7 9 7M5 9.5V20h5v-5h4v5h5V9.5',
+    arbol: 'M12 3l5 6h-3l4 5h-3l4 5H5l4-5H6l4-5H7zM12 19v2',
+    boleto: 'M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10',
+    mensaje: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+    brujula: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
+    engranaje: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1',
+    luna: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+    contraste: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18',
+    flechaAbajo: 'M6 9l6 6 6-6',
+    flechaDerecha: 'M5 12h14M13 6l6 6-6 6'
 };
 
 export type NombreTrazo = keyof typeof TRAZOS;
