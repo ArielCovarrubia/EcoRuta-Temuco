@@ -236,20 +236,21 @@
     height: 1.35rem;
 }
 
-/* Correo y teléfono: enlaces discretos con el mismo aspecto que el texto. */
+/* Correo y teléfono: enlace en celular; texto con botón "Copiar" en escritorio. */
 #menu-accesibilidad .seccion-contactos .dato-contacto-menu {
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    margin: -0.35rem -0.5rem;
-    padding: 0.35rem 0.5rem;
-    border-radius: 8px;
+    margin: 0;
     color: inherit;
 }
 
-#menu-accesibilidad .seccion-contactos .dato-contacto-menu:hover {
-    background: var(--verde-suave);
-    color: var(--verde-oscuro);
+#menu-accesibilidad .seccion-contactos .dato-contacto-menu a.dato-copiable {
+    display: inline;
+    padding: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 #menu-accesibilidad #enlace-contacto {
@@ -264,6 +265,20 @@
 
 #menu-accesibilidad #enlace-contacto:hover {
     background: #cfe6d5;
+}
+
+/* "Mis inscripciones": mismo formato que "Contáctanos", pero con contorno */
+#menu-accesibilidad #enlace-mis-inscripciones {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--verde);
+    border-radius: 999px;
+    color: var(--verde-oscuro);
+    font-weight: bold;
+    text-align: center;
+}
+
+#menu-accesibilidad #enlace-mis-inscripciones:hover {
+    background: var(--verde-suave);
 }
 
 #menu-accesibilidad .redes-menu {
@@ -395,6 +410,11 @@ body.modo-oscuro #menu-accesibilidad .interruptor input:checked {
 
 body.modo-oscuro #menu-accesibilidad #enlace-contacto {
     background: #304536;
+    color: #edf5ee;
+}
+
+body.modo-oscuro #menu-accesibilidad #enlace-mis-inscripciones {
+    border-color: #8fc79a;
     color: #edf5ee;
 }
 
@@ -1389,4 +1409,110 @@ body.alto-contraste .tarjeta-formulario .btn-submit:hover:not(:disabled) {
     width: 1.35em;
     height: 1.35em;
     flex: none;
+}
+
+/* ---------- Panel de emergencia ----------
+   Botones en forma de píldora, igual que el botón rojo que lo abre (BUG-01). */
+.panel-emergencia #cerrar-panel-emergencia {
+    display: block;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    border: none;
+    border-radius: 999px;
+    background: #c0392b;
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.panel-emergencia #cerrar-panel-emergencia:hover {
+    background: #962d22;
+}
+
+.panel-emergencia #cerrar-panel-emergencia:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+.panel-emergencia .btn-copiar-telefono {
+    border: 1px solid #c0392b;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #962d22;
+    font-weight: 600;
+}
+
+.panel-emergencia .btn-copiar-telefono:hover {
+    background: #fdecea;
+}
+
+body.modo-oscuro .panel-emergencia #cerrar-panel-emergencia {
+    border: none;
+    background: #c0392b;
+    color: #ffffff;
+}
+
+body.modo-oscuro .panel-emergencia .btn-copiar-telefono {
+    border-color: #e57368;
+    background: transparent;
+    color: #ffb4ab;
+}
+
+body.alto-contraste .panel-emergencia #cerrar-panel-emergencia,
+body.alto-contraste .panel-emergencia .btn-copiar-telefono {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
+}
+
+/* ---------- Correo y teléfono copiables ---------- */
+.dato-copiable {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    min-width: 0;
+}
+
+.dato-copiable-valor {
+    overflow-wrap: anywhere;
+}
+
+.btn-copiar-dato {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--verde);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--verde-oscuro);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-copiar-dato:hover {
+    background: var(--verde-suave);
+}
+
+.btn-copiar-dato:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+body.modo-oscuro .btn-copiar-dato {
+    border-color: #8fc79a;
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .btn-copiar-dato:hover {
+    background: #304536;
+}
+
+body.alto-contraste .btn-copiar-dato {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
 }

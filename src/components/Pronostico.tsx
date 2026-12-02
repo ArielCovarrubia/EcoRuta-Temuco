@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { consultarPronostico, obtenerDescripcionClima } from '../services/climaApi';
 import type { DiaPronostico } from '../services/climaApi';
 import { useIdioma } from '../i18n/IdiomaContext';
@@ -9,6 +9,20 @@ import { Trazo } from './Iconos';
 function Pronostico({ latitud, longitud }: { latitud: number; longitud: number }) {
     const { idioma, t } = useIdioma();
     const [dias, setDias] = useState<DiaPronostico[] | 'error' | null>(null);
+    const lista = useRef<HTMLUListElement>(null);
+    const [desplazable, setDesplazable] = useState(false);
+
+    // La lista solo recibe foco con Tab cuando hay días ocultos que desplazar
+    // con las flechas; si se ve completa, Tab la salta (BUG-05).
+    useEffect(() => {
+        const elemento = lista.current;
+        if (!elemento) return;
+        const medir = () => setDesplazable(elemento.scrollWidth > elemento.clientWidth + 1);
+        medir();
+        const observador = new ResizeObserver(medir);
+        observador.observe(elemento);
+        return () => observador.disconnect();
+    }, [dias]);
 
     useEffect(() => {
         let vigente = true;
@@ -28,7 +42,7 @@ function Pronostico({ latitud, longitud }: { latitud: number; longitud: number }
     const amplitud = Math.max(1, Math.max(...dias.map(d => d.maxima)) - menor);
 
     return (
-        <ul className="pronostico" tabIndex={0} aria-label={t('extra.forecast')}>
+        <ul ref={lista} className="pronostico" tabIndex={desplazable ? 0 : undefined} aria-label={t('extra.forecast')}>
             {dias.map(d => {
                 const clave = `weatherCodes.c${d.codigoWmo}`;
                 const condicion = t(clave) === clave ? obtenerDescripcionClima(d.codigoWmo) : t(clave);

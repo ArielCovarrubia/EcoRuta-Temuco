@@ -7,6 +7,7 @@ import { useFocoAtrapado } from '../hooks/useFocoAtrapado';
 import { useUbicacion } from '../router';
 import { Icono, REDES, Trazo } from './Iconos';
 import { ABRIR_EMERGENCIA } from './Emergencia';
+import DatoCopiable from './DatoCopiable';
 import { CONTACTO, ENLACE_CORREO, ENLACE_TELEFONO } from '../utils/contacto';
 
 const CLAVES_TAMANO = {
@@ -80,7 +81,7 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
                 role="dialog"
                 aria-modal="true"
                 aria-label={t('header.menuLabel')}
-                aria-hidden={!abierto}
+                aria-hidden={visible && !abierto ? true : undefined}
                 hidden={!visible}
             >
                 <div className="menu-cabecera">
@@ -152,16 +153,21 @@ function MenuLateral({ navegacion }: { navegacion?: ReactNode }) {
 
                     <section className="seccion-contactos">
                         <h2>{t('header.contacts')}</h2>
-                        <a className="dato-contacto-menu" href={ENLACE_CORREO}>
+                        <p className="dato-contacto-menu">
                             <Trazo nombre="correo" />
-                            <span><span className="sr-only">{t('contact.email')}: </span>{CONTACTO.correo}</span>
-                        </a>
-                        <a className="dato-contacto-menu" href={ENLACE_TELEFONO}>
+                            <span className="sr-only">{t('contact.email')}: </span>
+                            <DatoCopiable valor={CONTACTO.correo} enlace={ENLACE_CORREO} tipo="email" />
+                        </p>
+                        <p className="dato-contacto-menu">
                             <Trazo nombre="telefono" />
-                            <span><span className="sr-only">{t('contact.phone')}: </span>{CONTACTO.telefono}</span>
-                        </a>
+                            <span className="sr-only">{t('contact.phone')}: </span>
+                            <DatoCopiable valor={CONTACTO.telefono} enlace={ENLACE_TELEFONO} tipo="phone" />
+                        </p>
                         <a id="enlace-contacto" href="#/contacto" onClick={() => setAbierto(false)}>
                             <span>{t('extra.contactUs')}</span>
+                        </a>
+                        <a id="enlace-mis-inscripciones" href="#/mis-inscripciones" onClick={() => setAbierto(false)}>
+                            <span>{t('booking.menuLink')}</span>
                         </a>
                         <div className="redes-menu">
                             {REDES.map(red => (

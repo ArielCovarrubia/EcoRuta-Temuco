@@ -4,6 +4,7 @@ import { useIdioma } from '../i18n/IdiomaContext';
 import { useTitulo } from '../hooks/useTitulo';
 import { obtenerRutaAnterior } from '../router';
 import { CORREO, Icono, PERSONAS, REDES, TELEFONO, Trazo } from '../components/Iconos';
+import DatoCopiable from '../components/DatoCopiable';
 import MapaRegion from '../components/MapaRegion';
 import PortadaInfo from '../components/PortadaInfo';
 import { CONTACTO, ENLACE_CORREO, ENLACE_TELEFONO } from '../utils/contacto';
@@ -101,8 +102,8 @@ function Contacto() {
     useTitulo(t('meta.contactTitle'), t('meta.contactDescription'));
 
     const datos = [
-        { icono: TELEFONO, etiqueta: 'contact.phone', valor: CONTACTO.telefono, enlace: ENLACE_TELEFONO },
-        { icono: CORREO, etiqueta: 'contact.email', valor: CONTACTO.correo, enlace: ENLACE_CORREO }
+        { icono: TELEFONO, etiqueta: 'contact.phone', valor: CONTACTO.telefono, enlace: ENLACE_TELEFONO, tipo: 'phone' as const },
+        { icono: CORREO, etiqueta: 'contact.email', valor: CONTACTO.correo, enlace: ENLACE_CORREO, tipo: 'email' as const }
     ];
 
     return (
@@ -134,7 +135,7 @@ function Contacto() {
                                 <li key={d.etiqueta}>
                                     <span className="icono-dato" aria-hidden="true"><Icono camino={d.icono} lado={20} /></span>
                                     <span className="etiqueta-dato">{t(d.etiqueta)}</span>
-                                    <a className="valor-dato" href={d.enlace}>{d.valor}</a>
+                                    <DatoCopiable className="valor-dato" valor={d.valor} enlace={d.enlace} tipo={d.tipo} />
                                 </li>
                             ))}
                             <li>

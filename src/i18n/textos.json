@@ -141,6 +141,37 @@
       "mapTitle": "Ubicación y mapa de referencia",
       "mapLegend": "Borde de La Araucanía · {n} rutas publicadas",
       "followUs": "Síguenos"
+    },
+    "contact": {
+      "copyEmail": "Copiar correo",
+      "copyPhone": "Copiar teléfono",
+      "copiedShort": "Copiado",
+      "emailCopied": "Correo copiado en el portapapeles.",
+      "phoneCopied": "Teléfono copiado en el portapapeles.",
+      "copyError": "No se pudo copiar. Selecciona el texto y cópialo manualmente."
+    },
+    "booking": {
+      "title": "Mis inscripciones",
+      "intro": "Inscripciones hechas desde este navegador, con su código de reserva.",
+      "code": "Código de reserva",
+      "copyCode": "Copiar código",
+      "codeCopied": "Código de reserva copiado en el portapapeles.",
+      "route": "Ruta",
+      "time": "Hora",
+      "spots": "Cupos",
+      "viewAll": "Ver mis inscripciones",
+      "empty": "Todavía no tienes inscripciones guardadas en este navegador.",
+      "explore": "Explorar rutas",
+      "viewRoute": "Ver ruta",
+      "remove": "Quitar de la lista",
+      "privacy": "Se guardan solo en este navegador. Si borras los datos del sitio o usas otro equipo, no aparecerán aquí; guarda tu código de reserva.",
+      "menuLink": "Mis inscripciones",
+      "date": "Fecha de salida"
+    },
+    "trace": {
+      "official": "La línea verde muestra el recorrido del sendero.",
+      "calculated": "La línea verde sigue senderos y caminos de OpenStreetMap entre el inicio y el fin (cálculo OSRM); puede diferir del sendero oficial.",
+      "singlePoint": "El inicio y el fin están en el mismo lugar: es un punto de encuentro o un recorrido circular."
     }
   },
   "en": {
@@ -285,6 +316,37 @@
       "mapTitle": "Location and reference map",
       "mapLegend": "La Araucanía border · {n} published routes",
       "followUs": "Follow us"
+    },
+    "contact": {
+      "copyEmail": "Copy email",
+      "copyPhone": "Copy phone",
+      "copiedShort": "Copied",
+      "emailCopied": "Email copied to the clipboard.",
+      "phoneCopied": "Phone number copied to the clipboard.",
+      "copyError": "Could not copy. Select the text and copy it manually."
+    },
+    "booking": {
+      "title": "My bookings",
+      "intro": "Bookings made from this browser, with their booking code.",
+      "code": "Booking code",
+      "copyCode": "Copy code",
+      "codeCopied": "Booking code copied to the clipboard.",
+      "route": "Route",
+      "time": "Time",
+      "spots": "Spots",
+      "viewAll": "View my bookings",
+      "empty": "You have no bookings saved in this browser yet.",
+      "explore": "Explore routes",
+      "viewRoute": "View route",
+      "remove": "Remove from list",
+      "privacy": "They are stored only in this browser. If you clear site data or use another device, they won't appear here; keep your booking code.",
+      "menuLink": "My bookings",
+      "date": "Departure date"
+    },
+    "trace": {
+      "official": "The green line shows the trail route.",
+      "calculated": "The green line follows OpenStreetMap trails and roads between start and end (OSRM routing); it may differ from the official trail.",
+      "singlePoint": "Start and end are at the same place: it is a meeting point or a loop."
     }
   }
 }
