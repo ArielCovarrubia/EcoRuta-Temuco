@@ -723,10 +723,48 @@ body.alto-contraste .marcador-pin circle {
     font-weight: 600;
 }
 
-/* Página sin portada: el contenido no sube sobre una foto */
+/* ---------- Mis inscripciones ----------
+   Página sin portada: tarjeta principal a la izquierda y, a la derecha,
+   consulta por código y ayuda. */
+.pagina-mis-inscripciones {
+    background: linear-gradient(180deg, #f4f8f5 0%, #ffffff 100%);
+}
+
 .pagina-mis-inscripciones .info-contenido {
-    max-width: 820px;
-    margin-top: 2rem;
+    margin-top: 0;
+    padding-top: 1.25rem;
+}
+
+.mis-inscripciones-grilla {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.volver-simple {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-self: start;
+    color: #34453a;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.volver-simple .trazo {
+    width: 1.1rem;
+    height: 1.1rem;
+    transform: scaleX(-1);
+}
+
+.volver-simple:hover {
+    color: var(--verde-oscuro);
+    text-decoration: underline;
+}
+
+.mis-inscripciones-lateral {
+    display: grid;
+    gap: 1.5rem;
 }
 
 .pagina-info .tarjeta-info h2 {
@@ -734,6 +772,247 @@ body.alto-contraste .marcador-pin circle {
     color: var(--verde-oscuro);
     font-size: 1.45rem;
     text-align: left;
+}
+
+.mis-inscripciones-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #fbfcfb;
+    text-align: center;
+}
+
+.ilustracion-mochila {
+    width: 9rem;
+    height: auto;
+    margin-bottom: 0.5rem;
+}
+
+.pagina-info .mis-inscripciones-vacio h3 {
+    margin: 0;
+    color: #1f2a24;
+    font-size: 1.15rem;
+    text-align: center;
+}
+
+.pagina-info .mis-inscripciones-vacio p {
+    max-width: 30rem;
+    margin: 0 0 0.6rem;
+    color: #4a5a50;
+    font-size: 0.92rem;
+}
+
+.boton-info .trazo {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-left: 0.45rem;
+}
+
+.nota-importante {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 1.25rem 0 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid #b9d8c2;
+    border-radius: 12px;
+    background: var(--verde-suave);
+    color: #34453a;
+    font-size: 0.86rem;
+}
+
+.nota-importante .trazo {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.05rem;
+    color: var(--verde-oscuro);
+}
+
+/* Consulta por código */
+.form-consultar {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.campo-busqueda {
+    position: relative;
+}
+
+.campo-busqueda .trazo {
+    position: absolute;
+    top: 50%;
+    left: 0.8rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: #5b6b61;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.campo-busqueda input {
+    width: 100%;
+    padding: 0.7rem 0.8rem 0.7rem 2.5rem;
+    border: 1px solid #b9c4bd;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1f2a24;
+    font: inherit;
+    letter-spacing: 0.02em;
+}
+
+.campo-busqueda input:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 1px;
+}
+
+.campo-busqueda input[aria-invalid="true"] {
+    border-color: #b5332a;
+}
+
+.form-consultar .mensaje-error {
+    margin: 0;
+}
+
+.boton-bloque {
+    width: 100%;
+}
+
+.boton-contorno {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.2rem;
+    border: 2px solid var(--verde);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--verde-oscuro);
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.boton-contorno:hover {
+    background: var(--verde-suave);
+}
+
+.boton-contorno:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+.consulta-sin-resultado {
+    margin: 0.85rem 0 0;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #ecd38a;
+    border-radius: 10px;
+    background: #fdf6e3;
+    color: #4a3d12;
+    font-size: 0.86rem;
+}
+
+/* Ayuda */
+.ayuda-contacto {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.ayuda-contacto li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #1f2a24;
+    font-weight: 700;
+}
+
+.ayuda-contacto .trazo {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--verde-oscuro);
+}
+
+.ayuda-contacto .btn-copiar-dato {
+    font-weight: 600;
+}
+
+@media (max-width: 899px) {
+    .mis-inscripciones-grilla {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+body.modo-oscuro .pagina-mis-inscripciones {
+    background: none;
+}
+
+body.modo-oscuro .mis-inscripciones-vacio {
+    border-color: #45614c;
+    background: #1d2b22;
+}
+
+body.modo-oscuro .pagina-info .mis-inscripciones-vacio h3,
+body.modo-oscuro .ayuda-contacto li,
+body.modo-oscuro .volver-simple {
+    color: #edf5ee;
+}
+
+body.modo-oscuro .pagina-info .mis-inscripciones-vacio p,
+body.modo-oscuro .nota-importante {
+    color: #c5d6ca;
+}
+
+body.modo-oscuro .nota-importante {
+    border-color: #45614c;
+    background: #1f3326;
+}
+
+body.modo-oscuro .nota-importante .trazo,
+body.modo-oscuro .ayuda-contacto .trazo {
+    color: #b8e0b8;
+}
+
+body.modo-oscuro .campo-busqueda input {
+    border-color: #45614c;
+    background: #1d2b22;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .boton-contorno {
+    border-color: #8fc79a;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .boton-contorno:hover {
+    background: #304536;
+}
+
+body.modo-oscuro .consulta-sin-resultado {
+    border-color: #8a7330;
+    background: #3a3218;
+    color: #f5e6b8;
+}
+
+body.alto-contraste .mis-inscripciones-vacio,
+body.alto-contraste .nota-importante,
+body.alto-contraste .consulta-sin-resultado,
+body.alto-contraste .campo-busqueda input {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffffff;
+}
+
+body.alto-contraste .boton-contorno {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffff00;
 }
 
 .lista-comprobantes {
@@ -778,20 +1057,6 @@ body.alto-contraste .marcador-pin circle {
     background: #fdecea;
 }
 
-.mis-inscripciones-vacio {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1rem;
-    border: 1px dashed var(--borde);
-    border-radius: 12px;
-}
-
-.mis-inscripciones-vacio p {
-    margin: 0;
-}
 
 body.modo-oscuro .comprobante {
     border-color: #8fc79a;
