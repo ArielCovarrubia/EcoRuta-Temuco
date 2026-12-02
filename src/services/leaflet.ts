@@ -4,7 +4,8 @@ export interface MapaLeaflet {
     fitBounds(puntos: [number, number][], opciones: { padding: [number, number]; maxZoom: number }): MapaLeaflet;
     invalidateSize(): void;
     remove(): void;
-    dragging: { enable(): void; enabled(): boolean };
+    zoomIn(): MapaLeaflet;
+    zoomOut(): MapaLeaflet;
 }
 export interface MarcadorLeaflet {
     addTo(mapa: MapaLeaflet): MarcadorLeaflet;
@@ -17,7 +18,7 @@ export interface MarcadorLeaflet {
 export interface IconoLeaflet { readonly __icono?: never }
 export interface Leaflet {
     map(elemento: HTMLElement, opciones: {
-        gestureHandling: boolean; dragging?: boolean; touchZoom?: boolean; scrollWheelZoom?: boolean;
+        dragging?: boolean; touchZoom?: boolean; scrollWheelZoom?: boolean;
         doubleClickZoom?: boolean; boxZoom?: boolean; keyboard?: boolean; zoomControl?: boolean;
         zoomSnap?: number;
     }): MapaLeaflet;
@@ -31,7 +32,6 @@ export interface Leaflet {
 }
 
 const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
-const GESTOS = 'https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min';
 
 function estilo(href: string): void {
     const link = document.createElement('link');
@@ -59,9 +59,7 @@ let promesa: Promise<Leaflet> | null = null;
 export function cargarLeaflet(): Promise<Leaflet> {
     promesa ??= (async () => {
         estilo(`${LEAFLET}.css`);
-        estilo(`${GESTOS}.css`);
         await script(`${LEAFLET}.js`);
-        await script(`${GESTOS}.js`);
         return (window as unknown as { L: Leaflet }).L;
     })().catch(error => {
         promesa = null;

@@ -191,6 +191,11 @@
       "navTitle": "Navegación y Contacto",
       "routes": "Rutas Ecológicas",
       "sustainability": "Sustentabilidad"
+    },
+    "map": {
+      "wheelHint": "Usa Ctrl + rueda del mouse para acercar o alejar el mapa",
+      "wheelHintMac": "Usa ⌘ + rueda del mouse para acercar o alejar el mapa",
+      "touchHint": "Usa dos dedos para mover el mapa"
     }
   },
   "en": {
@@ -385,6 +390,11 @@
       "navTitle": "Navigation and Contact",
       "routes": "Eco Routes",
       "sustainability": "Sustainability"
+    },
+    "map": {
+      "wheelHint": "Use Ctrl + scroll to zoom the map",
+      "wheelHintMac": "Use ⌘ + scroll to zoom the map",
+      "touchHint": "Use two fingers to move the map"
     }
   }
 }

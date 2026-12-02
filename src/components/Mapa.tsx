@@ -61,7 +61,7 @@ function encuadrar(mapa: MapaLeaflet, puntos: PuntoMapa[], contorno?: [number, n
     else mapa.setView(posicion(puntos[0]), 14);
 }
 
-/** Mapa de OpenStreetMap con gestos que no atrapan el desplazamiento (HU-12). */
+/** Mapa de OpenStreetMap: se arrastra con el mouse o con dos dedos, sin atrapar el desplazamiento (HU-12). */
 function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSeleccionar, contorno, forma = 'numero', trazado }: MapaProps) {
     const { t } = useIdioma();
     const contenedor = useRef<HTMLDivElement>(null);
@@ -77,6 +77,12 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
     // En una referencia: cambiar la función no obliga a crear el mapa otra vez.
     const avisar = useRef(alSeleccionar);
     avisar.current = alSeleccionar;
+    // Aviso de "Ctrl + rueda para acercar", en el idioma actual sin recrear el mapa.
+    const esMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+    const textoAviso = useRef('');
+    textoAviso.current = t(esMac ? 'map.wheelHintMac' : 'map.wheelHint');
+    const textoTactil = useRef('');
+    textoTactil.current = t('map.touchHint');
 
     // Leaflet y las imágenes del mapa se descargan recién cuando el mapa aparece en pantalla.
     useEffect(() => {
@@ -108,25 +114,79 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
         cargarLeaflet()
             .then(L => {
                 if (!vigente || !contenedor.current) return;
-                const mapa = L.map(contenedor.current, fijo
+                const elemento = contenedor.current;
+                // Escritorio (mouse): el mapa se arrastra siempre y la rueda sigue bajando la página;
+                // Ctrl/⌘ + rueda hace zoom. Pantalla táctil: un dedo baja la página y dos dedos
+                // mueven y acercan el mapa, para no atrapar el desplazamiento (HU-12, BUG-10, WCAG 2.1.2).
+                const conMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                const mapa = L.map(elemento, fijo
                     ? {
-                        gestureHandling: false, dragging: false, touchZoom: false, scrollWheelZoom: false,
+                        dragging: false, touchZoom: false, scrollWheelZoom: false,
                         doubleClickZoom: false, boxZoom: false, keyboard: false, zoomControl: false
                     }
                     // Con un contorno, el zoom fraccionario deja que la zona llene el recuadro.
-                    : { gestureHandling: true, zoomSnap: zona.length ? 0.25 : 1 });
+                    : { dragging: true, touchZoom: true, scrollWheelZoom: false, zoomSnap: zona.length ? 0.25 : 1 });
                 instancia.current = mapa;
                 if (!fijo) {
-                    // El plugin de gestos activa el arrastre solo con "mouseover". Como el mapa se crea
-                    // al aparecer en pantalla, el puntero suele estar ya encima y ese evento nunca llega:
-                    // el mapa quedaba sin poder arrastrarse. Se activa al primer movimiento del mouse.
-                    // En pantallas táctiles se mantiene el gesto de dos dedos.
-                    const elemento = contenedor.current;
-                    const activar = (evento: PointerEvent) => {
-                        if (evento.pointerType === 'mouse' && !mapa.dragging.enabled()) mapa.dragging.enable();
+                    const aviso = document.createElement('div');
+                    aviso.className = 'aviso-gesto-mapa';
+                    aviso.setAttribute('aria-hidden', 'true');
+                    elemento.appendChild(aviso);
+                    let espera: number | undefined;
+                    const mostrarAviso = () => {
+                        aviso.textContent = conMouse ? textoAviso.current : textoTactil.current;
+                        aviso.classList.add('visible');
+                        window.clearTimeout(espera);
+                        espera = window.setTimeout(() => aviso.classList.remove('visible'), 1400);
                     };
-                    elemento.addEventListener('pointermove', activar);
-                    quitarActivador = () => elemento.removeEventListener('pointermove', activar);
+                    const ocultarAviso = () => {
+                        window.clearTimeout(espera);
+                        aviso.classList.remove('visible');
+                    };
+
+                    if (conMouse) {
+                        const rueda = (evento: WheelEvent) => {
+                            if (evento.ctrlKey || evento.metaKey) {
+                                evento.preventDefault();
+                                if (evento.deltaY < 0) mapa.zoomIn(); else mapa.zoomOut();
+                                return;
+                            }
+                            mostrarAviso();
+                        };
+                        elemento.addEventListener('wheel', rueda, { passive: false });
+                        quitarActivador = () => {
+                            window.clearTimeout(espera);
+                            elemento.removeEventListener('wheel', rueda);
+                            aviso.remove();
+                        };
+                    } else {
+                        // Con un dedo, Leaflet no recibe el toque (se detiene en la fase de captura) y el
+                        // navegador baja la página. Con dos dedos, el toque llega al gesto de pellizcar de
+                        // Leaflet, que mueve y acerca el mapa. Los clics en marcadores y botones siguen igual.
+                        elemento.classList.add('mapa-tactil');
+                        let arrastraConUnDedo = false;
+                        const inicio = (evento: TouchEvent) => {
+                            arrastraConUnDedo = false;
+                            if (evento.touches.length === 1) evento.stopPropagation();
+                            else ocultarAviso();
+                        };
+                        const mover = (evento: TouchEvent) => {
+                            if (evento.touches.length !== 1) return;
+                            evento.stopPropagation();
+                            if (!arrastraConUnDedo) {
+                                arrastraConUnDedo = true;
+                                mostrarAviso();
+                            }
+                        };
+                        elemento.addEventListener('touchstart', inicio, { capture: true, passive: true });
+                        elemento.addEventListener('touchmove', mover, { capture: true, passive: true });
+                        quitarActivador = () => {
+                            window.clearTimeout(espera);
+                            elemento.removeEventListener('touchstart', inicio, { capture: true });
+                            elemento.removeEventListener('touchmove', mover, { capture: true });
+                            aviso.remove();
+                        };
+                    }
                 }
                 encuadrar(mapa, lista, zona, recorrido);
                 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
