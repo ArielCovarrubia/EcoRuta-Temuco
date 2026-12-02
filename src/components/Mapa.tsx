@@ -29,6 +29,8 @@ interface MapaProps {
     contorno?: [number, number][];
     /** "numero": círculo con la marca (por defecto). "pin": alfiler en forma de gota. */
     forma?: 'numero' | 'pin';
+    /** Recorrido real ([latitud, longitud]). Si existe, reemplaza la línea recta entre los puntos. */
+    trazado?: [number, number][];
 }
 
 /** Alfiler en forma de gota con un punto blanco al centro. */
@@ -52,14 +54,15 @@ function contenidoGlobo({ titulo, detalle, enlace }: PuntoMapa): HTMLElement {
 
 const posicion = (p: PuntoMapa): [number, number] => [p.latitud, p.longitud];
 
-function encuadrar(mapa: MapaLeaflet, puntos: PuntoMapa[], contorno?: [number, number][]) {
+function encuadrar(mapa: MapaLeaflet, puntos: PuntoMapa[], contorno?: [number, number][], trazado?: [number, number][]) {
     if (contorno?.length) mapa.fitBounds(contorno, { padding: [12, 12], maxZoom: 12 });
+    else if (trazado && trazado.length > 1) mapa.fitBounds([...trazado, ...puntos.map(posicion)], { padding: [40, 40], maxZoom: 16 });
     else if (puntos.length > 1) mapa.fitBounds(puntos.map(posicion), { padding: [40, 40], maxZoom: 15 });
     else mapa.setView(posicion(puntos[0]), 14);
 }
 
 /** Mapa de OpenStreetMap con gestos que no atrapan el desplazamiento (HU-12). */
-function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSeleccionar, contorno, forma = 'numero' }: MapaProps) {
+function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSeleccionar, contorno, forma = 'numero', trazado }: MapaProps) {
     const { t } = useIdioma();
     const contenedor = useRef<HTMLDivElement>(null);
     const instancia = useRef<MapaLeaflet | null>(null);
@@ -70,6 +73,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
     // El mapa solo se vuelve a crear si cambia el contenido de los puntos.
     const clave = JSON.stringify(puntos);
     const claveContorno = JSON.stringify(contorno ?? []);
+    const claveTrazado = JSON.stringify(trazado ?? []);
     // En una referencia: cambiar la función no obliga a crear el mapa otra vez.
     const avisar = useRef(alSeleccionar);
     avisar.current = alSeleccionar;
@@ -95,6 +99,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
     useEffect(() => {
         const lista: PuntoMapa[] = JSON.parse(clave);
         const zona: [number, number][] = JSON.parse(claveContorno);
+        const recorrido: [number, number][] = JSON.parse(claveTrazado);
         if (!visible || lista.length === 0) return;
         let vigente = true;
         let ajuste: number | undefined;
@@ -110,7 +115,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                     // Con un contorno, el zoom fraccionario deja que la zona llene el recuadro.
                     : { gestureHandling: true, zoomSnap: zona.length ? 0.25 : 1 });
                 instancia.current = mapa;
-                encuadrar(mapa, lista, zona);
+                encuadrar(mapa, lista, zona, recorrido);
                 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 19,
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>'
@@ -120,7 +125,11 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                         color: '#1b4332', weight: 3, fillColor: '#2e7d32', fillOpacity: 0.08, interactive: false
                     }).addTo(mapa);
                 }
-                if (linea && lista.length > 1) {
+                if (recorrido.length > 1) {
+                    // Recorrido real: línea continua con borde blanco para que se lea sobre cualquier fondo.
+                    L.polyline(recorrido, { color: '#ffffff', weight: 7, opacity: 0.9, interactive: false }).addTo(mapa);
+                    L.polyline(recorrido, { color: '#1b5e20', weight: 4, interactive: false }).addTo(mapa);
+                } else if (linea && lista.length > 1) {
                     L.polyline(lista.map(posicion), { color: '#2e7d32', weight: 3, dashArray: '6 8' }).addTo(mapa);
                 }
                 marcadores.current = lista.map((p, i) => {
@@ -150,7 +159,7 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
                 });
                 setListo(n => n + 1);
                 // Dentro de una ventana el tamaño final se conoce un instante después.
-                ajuste = window.setTimeout(() => { mapa.invalidateSize(); encuadrar(mapa, lista, zona); }, 250);
+                ajuste = window.setTimeout(() => { mapa.invalidateSize(); encuadrar(mapa, lista, zona, recorrido); }, 250);
             })
             .catch(error => {
                 console.error('No se pudo cargar el mapa:', error);
@@ -164,25 +173,26 @@ function Mapa({ puntos, linea = false, fijo = false, seleccion = null, alSelecci
             instancia.current?.remove();
             instancia.current = null;
         };
-    }, [clave, claveContorno, linea, fijo, visible, forma]);
+    }, [clave, claveContorno, claveTrazado, linea, fijo, visible, forma]);
 
     useEffect(() => {
         const mapa = instancia.current;
         if (!mapa) return;
         const lista: PuntoMapa[] = JSON.parse(clave);
         const zona: [number, number][] = JSON.parse(claveContorno);
+        const recorrido: [number, number][] = JSON.parse(claveTrazado);
         const punto = seleccion ? lista[seleccion.indice] : undefined;
         marcadores.current.forEach((m, i) => m.getElement()?.classList.toggle('activo', i === seleccion?.indice));
         if (!punto) {
             marcadores.current.forEach(m => m.closePopup());
-            encuadrar(mapa, lista, zona);
+            encuadrar(mapa, lista, zona, recorrido);
             return;
         }
         // Si se tocó el propio punto, el mapa no se mueve.
         if (!seleccion!.acercar) return;
         mapa.setView(posicion(punto), 15);
         marcadores.current[seleccion!.indice]?.openPopup();
-    }, [seleccion, listo, clave, claveContorno]);
+    }, [seleccion, listo, clave, claveContorno, claveTrazado]);
 
     if (fallo) return <p className="mapa-aviso" role="status">{t('extra.mapError')}</p>;
     return <div ref={contenedor} className="mapa-contenedor" />;

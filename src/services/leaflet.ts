@@ -23,7 +23,7 @@ export interface Leaflet {
     tileLayer(url: string, opciones: { maxZoom: number; attribution: string }): { addTo(mapa: MapaLeaflet): void };
     marker(posicion: [number, number], opciones?: { icon?: IconoLeaflet; title?: string; alt?: string; interactive?: boolean; keyboard?: boolean }): MarcadorLeaflet;
     divIcon(opciones: { className: string; html: string; iconSize: [number, number]; iconAnchor: [number, number]; popupAnchor: [number, number] }): IconoLeaflet;
-    polyline(puntos: [number, number][], opciones: { color: string; weight: number; dashArray: string }): { addTo(mapa: MapaLeaflet): void };
+    polyline(puntos: [number, number][], opciones: { color: string; weight: number; dashArray?: string; opacity?: number; interactive?: boolean }): { addTo(mapa: MapaLeaflet): void };
     polygon(puntos: [number, number][], opciones: {
         color: string; weight: number; fillColor: string; fillOpacity: number; interactive: boolean;
     }): { addTo(mapa: MapaLeaflet): void };
