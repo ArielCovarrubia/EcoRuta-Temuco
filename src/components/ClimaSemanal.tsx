@@ -1,7 +1,7 @@
 import type { Ruta } from '../types/ruta';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { useClimaRuta } from '../hooks/useClimaRuta';
-import { formatearFecha, localeDe } from '../utils/fechas';
+import { fechaHoraCorta } from '../utils/fechas';
 import IconoClima from './IconoClima';
 import Pronostico from './Pronostico';
 import { Trazo } from './Iconos';
@@ -11,11 +11,11 @@ function ClimaSemanal({ ruta }: { ruta: Ruta }) {
     const { idioma, t } = useIdioma();
     const { clima, latitud, longitud, comuna, propia } = useClimaRuta(ruta);
 
-    let ahora = <p className="clima-ahora">{t(clima.tipo === 'error' ? 'weather.unavailable' : 'weather.loading')}</p>;
+    let ahora = <p className="clima-ahora clima-espera">{t(clima.tipo === 'error' ? 'weather.unavailable' : 'weather.loading')}</p>;
     if (clima.tipo === 'datos') {
         const { temperatura, humedad, sensacionTermica, viento, codigoWmo, hora, condicion } = clima.datos;
         const clave = `weatherCodes.c${codigoWmo}`;
-        const actualizacion = formatearFecha(new Date(hora), localeDe(idioma), { dateStyle: 'short', timeStyle: 'short' });
+        const actualizacion = fechaHoraCorta(new Date(hora), idioma);
 
         ahora = (
             <div className="clima-ahora">

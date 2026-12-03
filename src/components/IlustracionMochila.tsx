@@ -1,3 +1,6 @@
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
+
 /** Ilustración del estado vacío de "Mis inscripciones": mochila, brújula, boleto y hojas. */
 function IlustracionMochila() {
     return (

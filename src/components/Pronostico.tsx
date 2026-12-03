@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { consultarPronostico, obtenerDescripcionClima } from '../services/climaApi';
 import type { DiaPronostico } from '../services/climaApi';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { desdeIso, formatearFecha, localeDe } from '../utils/fechas';
+import { desdeIso, diaCorto } from '../utils/fechas';
 import IconoClima from './IconoClima';
 import { Trazo } from './Iconos';
 
@@ -48,7 +48,7 @@ function Pronostico({ latitud, longitud }: { latitud: number; longitud: number }
                 const condicion = t(clave) === clave ? obtenerDescripcionClima(d.codigoWmo) : t(clave);
                 return (
                     <li key={d.fecha}>
-                        <strong>{formatearFecha(desdeIso(d.fecha), localeDe(idioma), { weekday: 'short', day: 'numeric' })}</strong>
+                        <strong>{diaCorto(desdeIso(d.fecha), idioma)}</strong>
                         <IconoClima codigo={d.codigoWmo} />
                         <span>{condicion}</span>
                         <b>{d.maxima}° / {d.minima}°</b>

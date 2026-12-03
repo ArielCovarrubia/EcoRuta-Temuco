@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { desdeIso, formatearFecha, localeDe } from '../utils/fechas';
+import { desdeIso, fechaCompleta } from '../utils/fechas';
 import type { Comprobante } from '../utils/misInscripciones';
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
 
 /** Tarjeta con el código de reserva y los datos de la inscripción (BUG-08). */
 function ComprobanteInscripcion({ comprobante, enlace = true }: { comprobante: Comprobante; enlace?: boolean }) {
@@ -23,7 +25,7 @@ function ComprobanteInscripcion({ comprobante, enlace = true }: { comprobante: C
         }
     }
 
-    const fecha = formatearFecha(desdeIso(comprobante.fechaSalida), localeDe(idioma), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const fecha = fechaCompleta(desdeIso(comprobante.fechaSalida), idioma);
 
     return (
         <div className="comprobante">

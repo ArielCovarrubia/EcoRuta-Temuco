@@ -872,6 +872,16 @@ body.alto-contraste .modal-cuerpo a.btn-ciudad:focus-visible {
     margin: 0;
 }
 
+/* Mientras llega el clima se reserva el alto que ocupan los datos (en pantallas anchas),
+   así lo que viene debajo casi no se corre. */
+.clima-semanal .clima-espera {
+    min-height: 3.25rem;
+}
+
+.clima-semanal .pronostico-espera {
+    min-height: 9.3rem;
+}
+
 .pronostico:focus-visible {
     outline: 3px solid #2878ff;
     outline-offset: 2px;

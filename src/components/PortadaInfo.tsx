@@ -1,4 +1,6 @@
 import Imagen from './Imagen';
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
 
 interface PortadaInfoProps {
     imagen: string;

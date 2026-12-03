@@ -111,6 +111,43 @@ export async function rutasDeRespaldo(): Promise<Ruta[]> {
     return publicadas(lista as unknown[]);
 }
 
+/** Pedido de rutas que react.html hace antes de que cargue la aplicación (ver vite.config.ts). */
+function tomarPedidoAdelantado(): Promise<unknown> | undefined {
+    const global = globalThis as { __rutasApi?: Promise<unknown> };
+    const pedido = global.__rutasApi;
+    global.__rutasApi = undefined;
+    return pedido;
+}
+
+/** La respuesta de la API, o null si falla o no llega a tiempo. */
+async function pedirRutas(consulta: string, tiempoEsperaMs: number): Promise<unknown> {
+    // La primera consulta sin filtros aprovecha el pedido que ya hizo react.html.
+    const adelantado = consulta ? undefined : tomarPedidoAdelantado();
+    if (adelantado) {
+        let espera: ReturnType<typeof setTimeout> | undefined;
+        const limite = new Promise<null>(fin => { espera = setTimeout(() => fin(null), tiempoEsperaMs); });
+        try {
+            return await Promise.race([adelantado, limite]);
+        } finally {
+            clearTimeout(espera);
+        }
+    }
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), tiempoEsperaMs);
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/api/v1/rutas${consulta ? `?${consulta}` : ''}`,
+            { signal: controller.signal }
+        );
+        return response.ok ? await response.json() : null;
+    } catch {
+        return null;
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 /**
  * Obtiene la lista de rutas desde la API propia o desde el respaldo JSON estático (RN-05).
  */
@@ -128,24 +165,12 @@ export async function obtenerRutasApi(
     let lista: Ruta[] | null = null;
     let origen: ResultadoRutas['origen'] = 'respaldo';
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), tiempoEsperaMs);
-    try {
-        const response = await fetch(
-            `${API_BASE_URL}/api/v1/rutas${consulta ? `?${consulta}` : ''}`,
-            { signal: controller.signal }
-        );
-        if (response.ok) {
-            const data = await response.json();
-            if (Array.isArray(data)) {
-                lista = publicadas(data);
-                origen = 'api';
-            }
-        }
-    } catch {
+    const data = await pedirRutas(consulta, tiempoEsperaMs);
+    if (Array.isArray(data)) {
+        lista = publicadas(data);
+        origen = 'api';
+    } else {
         console.warn('No se pudo conectar con la API. Se utilizará el respaldo local.');
-    } finally {
-        clearTimeout(timeoutId);
     }
 
     // Sin respuesta de la API se usa el respaldo local.
