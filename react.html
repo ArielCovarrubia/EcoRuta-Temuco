@@ -8,6 +8,28 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <title>EcoRutas La Araucanía: Inicio</title>
+    <script>
+        // La foto de portada de cada comuna es lo más grande de su página, pero React la pide
+        // recién al cargar el código. Se adelanta su descarga según la ruta de la URL.
+        (function () {
+            var anchos = { temuco: 1130, pucon: 1280, villarrica: 678 };
+            var comuna = (location.hash.match(/^#\/(temuco|pucon|villarrica)\/?$/) || [])[1];
+            if (!comuna) return;
+            var nombre = 'baner-' + comuna + '.webp';
+            var base = 'assets/imagenes/';
+            var ancho = anchos[comuna];
+            var srcset = [base + '400/' + nombre + ' 400w', ancho > 750 ? base + '750/' + nombre + ' 750w' : '', base + nombre + ' ' + ancho + 'w']
+                .filter(Boolean).join(', ');
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'image';
+            link.href = base + nombre;
+            link.setAttribute('imagesrcset', srcset);
+            link.setAttribute('imagesizes', '100vw');
+            link.setAttribute('fetchpriority', 'high');
+            document.head.appendChild(link);
+        })();
+    </script>
 </head>
 <body>
     <div id="root"></div>
