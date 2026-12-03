@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { desdeIso, fechaLarga, formatearFecha, hoyLocal, localeDe } from '../utils/fechas';
+import { desdeIso, diaSemana, fechaLarga, hoyLocal, mesYAño } from '../utils/fechas';
 
 interface Props {
     valor: string;
@@ -23,7 +23,6 @@ function primeraDisponible(minima: string, dias: number[]): Date {
 /** Calendario mensual: solo se pueden elegir los días en que la ruta tiene salida. */
 function SelectorFecha({ valor, minima, dias, alElegir }: Props) {
     const { idioma, t } = useIdioma();
-    const locale = localeDe(idioma);
     const [mes, setMes] = useState(() => primerDiaDelMes(valor ? desdeIso(valor) : primeraDisponible(minima, dias)));
 
     const primerMes = primerDiaDelMes(desdeIso(minima));
@@ -31,13 +30,13 @@ function SelectorFecha({ valor, minima, dias, alElegir }: Props) {
     const huecos = (mes.getDay() + 6) % 7; // la semana empieza el lunes
     const total = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
     // 1 de enero de 2024 fue lunes.
-    const semana = Array.from({ length: 7 }, (_, i) => formatearFecha(new Date(2024, 0, 1 + i), locale, { weekday: 'short' }));
+    const semana = Array.from({ length: 7 }, (_, i) => diaSemana(new Date(2024, 0, 1 + i), idioma, true));
 
     return (
         <div className="calendario">
             <div className="calendario-barra">
                 <button type="button" aria-label={t('extra.prevMonth')} disabled={mes <= primerMes} onClick={() => setMes(primerDiaDelMes(mes, -1))}>‹</button>
-                <strong aria-live="polite">{formatearFecha(mes, locale, { month: 'long', year: 'numeric' })}</strong>
+                <strong aria-live="polite">{mesYAño(mes, idioma)}</strong>
                 <button type="button" aria-label={t('extra.nextMonth')} disabled={mes >= ultimoMes} onClick={() => setMes(primerDiaDelMes(mes, 1))}>›</button>
             </div>
             <div className="calendario-rejilla">
