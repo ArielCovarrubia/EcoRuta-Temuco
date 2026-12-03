@@ -14,3 +14,24 @@ jobs:
   check-commits:
     needs: check-pr-metadata
     uses: beatmartin/.github/.github/workflows/check-commits.yml@main
+
+  test-and-build:
+    name: Tests and build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Type check and build
+        run: npm run build
