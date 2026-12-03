@@ -2,7 +2,7 @@ import type { Ruta } from '../types/ruta';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { textosRuta, traducirValor } from '../i18n/rutas';
 import { useClimaRuta } from '../hooks/useClimaRuta';
-import { localeDe } from '../utils/fechas';
+import { formatearFecha, localeDe } from '../utils/fechas';
 import BotonFavorito from './BotonFavorito';
 import ChipClima from './ChipClima';
 import Imagen from './Imagen';
@@ -22,8 +22,7 @@ function RutaDestacada({ ruta }: { ruta: Ruta }) {
     const dias = ruta.dias?.length ? ruta.dias : [0, 1, 2, 3, 4, 5, 6];
     const hoy = new Date();
     const faltan = [0, 1, 2, 3, 4, 5, 6].find(n => dias.includes((hoy.getDay() + n) % 7)) ?? 0;
-    const proxima = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + faltan)
-        .toLocaleDateString(localeDe(idioma), { weekday: 'long' });
+    const proxima = formatearFecha(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + faltan), localeDe(idioma), { weekday: 'long' });
     const aviso = !ruta.horarios?.length && texto.horario
         ? texto.horario
         : faltan === 0 ? t('extra.departsToday') : t('extra.nextDeparture', { day: proxima });

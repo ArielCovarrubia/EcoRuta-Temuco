@@ -1,6 +1,7 @@
 import type { EstadoClima } from '../hooks/useClima';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { Trazo } from './Iconos';
+import { formatearFecha, localeDe } from '../utils/fechas';
 
 function InfoClima({ clima }: { clima: EstadoClima }) {
     const { idioma, t } = useIdioma();
@@ -16,10 +17,7 @@ function InfoClima({ clima }: { clima: EstadoClima }) {
     const { temperatura, humedad, sensacionTermica, viento, codigoWmo, hora, condicion } = clima.datos;
     const claveCondicion = `weatherCodes.c${codigoWmo}`;
     const traducida = t(claveCondicion);
-    const actualizacion = new Date(hora).toLocaleString(idioma === 'en' ? 'en-US' : 'es-CL', {
-        dateStyle: 'short',
-        timeStyle: 'short'
-    });
+    const actualizacion = formatearFecha(new Date(hora), localeDe(idioma), { dateStyle: 'short', timeStyle: 'short' });
 
     const filas: [string, string][] = [
         ['weather.temperature', `${temperatura} °C`],
