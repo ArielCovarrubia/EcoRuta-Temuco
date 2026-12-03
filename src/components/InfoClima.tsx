@@ -30,7 +30,7 @@ function InfoClima({ clima }: { clima: EstadoClima }) {
 
     return (
         <div className="info-clima">
-            <h4><Trazo nombre="sol" />{t('weather.title')}</h4>
+            <h3><Trazo nombre="sol" />{t('weather.title')}</h3>
             {filas.map(([clave, valor]) => (
                 <p key={clave}><strong>{t(clave)}:</strong> {valor}</p>
             ))}

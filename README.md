@@ -21,7 +21,9 @@ Eco Ruta Temuco, desarrollado por The Frontend Dropout (TFD), es una plataforma 
 - React 19
 - Vite 8
 - Node.js / npm
+- API propia: Node.js + Express + TypeScript (desplegada en Vercel)
 - Mock API REST (Emprendedores)
+- Leaflet + OpenStreetMap (mapas) y Open-Meteo (clima)
 
 
 ## Cómo ejecutar el proyecto
@@ -57,9 +59,12 @@ La aplicación estará disponible en http://localhost:5173/react.html. Para que 
 | `#/ruta/:id` | Ficha de una ruta |
 | `#/contacto` | Contacto |
 | `#/sustentabilidad` | Criterios de sustentabilidad |
+| `#/mis-inscripciones` | Consulta de inscripciones hechas en este navegador |
 | `#/herramientas/puntaje` | Calculadora interna |
 
-Los HTML de `paginas/` y los scripts de `js/` son la versión anterior: se mantienen sin cambios mientras se valida la versión en React.
+Todas las direcciones se pueden abrir directamente (por ejemplo, `…/index.html#/ruta/17`).
+
+Los HTML de `paginas/` y los scripts de `js/` son la versión anterior del sitio. El sitio publicado es la versión en React.
 
 ### Compilar para producción
 
@@ -129,8 +134,16 @@ La primera orden compila los scripts de `js/`; la segunda renueva `tests/pruebas
 
 ## Estado del proyecto
 
-- Sprint actual: Termino del Sprint 3, pre-DemoDay
-- Última actualización: 2 de diciembre
+- Sprint actual: Término del Sprint 3, pre-DemoDay
+- Última actualización: 3 de diciembre
+
+## Calidad y validación
+
+- `npm test`: 14 pruebas automatizadas del frontend (contrato de datos, filtros, ruta del día, trazados, licencias de fotos y fechas).
+- `npm run build`: compila TypeScript y genera el sitio sin errores.
+- Validación W3C del HTML (Nu Html Checker) sobre las páginas generadas (inicio, comuna, ficha de ruta, ventana de ruta, contacto, sustentabilidad, mis inscripciones y aviso de cookies): sin errores.
+- Validación W3C del CSS: solo marca `container-type` y `@container` (consultas de contenedor, CSS moderno que el validador aún no reconoce).
+- Accesibilidad: navegación por teclado, textos alternativos, formularios etiquetados y menú con tamaño de texto, alto contraste y modo oscuro.
 
 ## Consumo de API / Integración
 
@@ -156,4 +169,5 @@ La plataforma integra múltiples fuentes de datos mediante peticiones asíncrona
 
 ## Enlace de despliegue
 
-[EcoRuta Araucanía](https://arielcovarrubia.github.io/EcoRuta-Temuco/index.html)
+- Sitio: [EcoRuta Araucanía](https://arielcovarrubia.github.io/EcoRuta-Temuco/index.html)
+- API de rutas e inscripciones: [api-ecoruta.vercel.app](https://api-ecoruta.vercel.app/api/v1/rutas)

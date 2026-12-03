@@ -591,6 +591,7 @@ body.alto-contraste .redes-menu svg {
     padding: 1rem 1.15rem;
 }
 
+.info-clima h3,
 .info-clima h4 {
     display: flex;
     align-items: center;

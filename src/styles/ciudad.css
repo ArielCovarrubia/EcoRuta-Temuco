@@ -151,17 +151,14 @@ main.pagina-ciudad {
 
 .pagina-ciudad .destacado-tarjeta h3 {
     -webkit-line-clamp: 2;
-    line-clamp: 2;
 }
 
 .pagina-ciudad .destacado-tarjeta .destacado-lugar {
     -webkit-line-clamp: 1;
-    line-clamp: 1;
 }
 
 .pagina-ciudad .destacado-tarjeta .destacado-resumen {
     -webkit-line-clamp: 3;
-    line-clamp: 3;
 }
 
 .destacado-datos {
