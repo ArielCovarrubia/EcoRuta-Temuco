@@ -33,6 +33,7 @@ function Puntaje() {
         <main className="calculadora">
             <h1>Calculadora de sustentabilidad</h1>
             <p>Herramienta interna para evaluar un emprendimiento antes de decidir su publicación. Asigna de 0 a 2 puntos por criterio.</p>
+            <h2 className="sr-only">Criterios de evaluación</h2>
             <form onSubmit={e => { e.preventDefault(); setResultado(calcularPuntaje(valores)); }}>
                 {CRITERIOS.map((criterio, i) => (
                     <fieldset key={criterio}>
