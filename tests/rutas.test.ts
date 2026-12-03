@@ -1,5 +1,6 @@
 import { esRutaValida, normalizarRuta, normalizarTrazado } from '../src/services/rutasApi.ts';
 import { filtrarRutas, obtenerRutaDelDia, normalizarTexto } from '../src/utils/rutas.ts';
+import { formatearFecha } from '../src/utils/fechas.ts';
 import type { Ruta, FiltrosRuta } from '../src/types/ruta.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -165,6 +166,23 @@ export function correrPruebasRutas() {
                 // El orden antiguo recorría las rutas en ciclo (día % cantidad): no debe seguir ese patrón.
                 const ciclica = ids.every((id, d) => d < deTemuco.length || id === ids[d - deTemuco.length]);
                 assert(!ciclica, 'La selección no debe repetirse en un ciclo fijo');
+            }
+        },
+        {
+            nombre: 'Fechas: formatearFecha entrega el mismo texto que toLocaleDateString',
+            ejecutar: () => {
+                const fecha = new Date(2026, 11, 5);
+                const casos: [string, Intl.DateTimeFormatOptions][] = [
+                    ['es-CL', { dateStyle: 'full' }],
+                    ['es-CL', { weekday: 'short', day: 'numeric' }],
+                    ['en-US', { month: 'long', year: 'numeric' }]
+                ];
+                casos.forEach(([locale, opciones]) => {
+                    const esperado = fecha.toLocaleDateString(locale, opciones);
+                    assert(formatearFecha(fecha, locale, opciones) === esperado, `Formato distinto para ${locale}`);
+                    // La segunda llamada reutiliza el formateador guardado.
+                    assert(formatearFecha(fecha, locale, opciones) === esperado, `Formato en caché distinto para ${locale}`);
+                });
             }
         },
         {
