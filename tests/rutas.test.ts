@@ -123,6 +123,19 @@ export function correrPruebasRutas() {
             }
         },
         {
+            nombre: 'Fuentes abiertas: fotos con licencia libre y ningún dato tomado de Wikiloc',
+            ejecutar: () => {
+                const texto = JSON.stringify(CATALOGO).toLowerCase();
+                assert(!texto.includes('wikiloc'), 'El catálogo no debe tener datos ni enlaces de Wikiloc');
+                for (const r of CATALOGO.filter(x => x.creditoImagen)) {
+                    assert(/\((CC BY(-SA)? [\d.]+|CC0|Public domain)\), Wikimedia Commons$/.test(r.creditoImagen!),
+                        `La foto de ${r.nombre} debe indicar autor y licencia libre`);
+                    assert((r.fuenteImagen ?? '').startsWith('https://commons.wikimedia.org/'),
+                        `La foto de ${r.nombre} debe enlazar a su página en Wikimedia Commons`);
+                }
+            }
+        },
+        {
             nombre: 'Trazado oficial: normalizarTrazado descarta trazados mal formados',
             ejecutar: () => {
                 assert(normalizarTrazado(undefined) === undefined, 'Sin trazado debe quedar undefined');
