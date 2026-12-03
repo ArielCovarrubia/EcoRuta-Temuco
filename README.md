@@ -12,7 +12,7 @@
 
 ## Descripción breve
 
-Eco Ruta Temuco, desarrollado por The Frontend Dropout (TFD), es una plataforma web e interactiva que conecta a los turistas con la riqueza natural y cultural de la novena región, o sea la Araucanía. El objetivo de esta plataforma es visibilizar los atractivos locales y promover un ecoturismo responsable, centralizando mapas, rutas y emprendimientos propiamente tales de la región en un solo lugar accesible.
+Eco Ruta Temuco, desarrollado por The Frontend Dropout (TFD), es una plataforma web e interactiva que conecta a los turistas con la riqueza natural y cultural de la novena región, o sea la Araucanía. El objetivo de esta plataforma es visibilizar los atractivos locales y promover un Ecoturismo responsable, centralizando mapas, rutas y emprendimientos propiamente tales de la región en un solo lugar accesible.
 
 ## Tecnologías utilizadas
 
@@ -129,21 +129,30 @@ La primera orden compila los scripts de `js/`; la segunda renueva `tests/pruebas
 
 ## Estado del proyecto
 
-- Sprint actual: comienzo y preparación del Sprint 3
-- Última actualización: 19 de noviembre
+- Sprint actual: Termino del Sprint 3, pre-DemoDay
+- Última actualización: 2 de diciembre
 
 ## Consumo de API / Integración
 
-El proyecto consume una **Mock API REST (de Emprendedores)** que provee la información requerida para el despliegue dinámico de contenidos en el layout.
+La plataforma integra múltiples fuentes de datos mediante peticiones asíncronas (`fetch` + `async/await`) con manejo controlado de errores (`try/catch`) y conmutación automática a respaldo local (`RN-05`):
 
-* **Tipo de API:** Mock API REST (formato JSON).
-* **Origen de datos:** Endpoint remoto (`https://6ad90babf89c5702ed9a6190.mockapi.io/emprendedores`) con datos de simulados de la entidad *Emprendedores*.
-* **Mecanismo de consumo:** Peticiones HTTP asíncronas utilizando `fetch` con `async/await` estructurado dentro de bloques `try/catch` para el control de excepciones y validación de estados (`respuestas.ok`)
-* **Manipulación del DOM:** Procesamiento del conjunto de datos e inyección dinámica en la interfaz a través de `innerHTML`.
+1. **API Propia de Rutas (`ecoruta-api` - Node.js + Express + TypeScript):**
+    - Despliegue en **Vercel** para producción (y ejecutable localmente en `http://localhost:3001`).
+    - `GET /api/v1/rutas` y `GET /api/v1/rutas/:id`: entregan el catálogo publicado con trazas reales y filtros por comuna, dificultad y actividad.
+    - `POST /api/v1/inscripciones`: registra inscripciones con validación en servidor (`201 Created` / `400 Bad Request`). El listado público `GET /api/v1/inscripciones` responde `403 Forbidden` en cumplimiento estricto de privacidad (`RN-08`).
+    - Verificación QA del backend: ejecutar `node api/test-endpoints.js` (8 pruebas de contrato y seguridad).
+
+2. **MockAPI REST (Emprendedores Sustentables):**
+   - Endpoint: `https://6ad90babf89c5702ed9a6190.mockapi.io/emprendedores`
+   - Provee el catálogo dinámico de emprendimientos locales filtrados según el sistema de evaluación sustentable de 12 puntos (`RN-02`).
+
+3. **APIs Geográficas y Meteorológicas:**
+   - **Open-Meteo:** consulta en vivo de temperatura, viento y condición climática en el punto de partida de cada ruta.
+   - **OpenStreetMap + Leaflet:** visualización interactiva de rutas, puntos de partida/destino y soporte táctil accesible (`gestureHandling`).   
 
 ## Tablero Kanban
 
-[Enlace al tablero trello](https://trello.com/b/ALyR2lp3)
+[Enlace al tablero Trello](https://trello.com/b/ALyR2lp3)
 
 ## Enlace de despliegue
 
