@@ -8,31 +8,37 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <title>EcoRutas La Araucanía: Inicio</title>
-    <script>
-        // La foto de portada de cada comuna es lo más grande de su página, pero React la pide
-        // recién al cargar el código. Se adelanta su descarga según la ruta de la URL.
-        (function () {
-            var anchos = { temuco: 1130, pucon: 1280, villarrica: 678 };
-            var comuna = (location.hash.match(/^#\/(temuco|pucon|villarrica)\/?$/) || [])[1];
-            if (!comuna) return;
-            var nombre = 'baner-' + comuna + '.webp';
-            var base = 'assets/imagenes/';
-            var ancho = anchos[comuna];
-            var srcset = [base + '400/' + nombre + ' 400w', ancho > 750 ? base + '750/' + nombre + ' 750w' : '', base + nombre + ' ' + ancho + 'w']
-                .filter(Boolean).join(', ');
-            var link = document.createElement('link');
-            link.rel = 'preload';
-            link.as = 'image';
-            link.href = base + nombre;
-            link.setAttribute('imagesrcset', srcset);
-            link.setAttribute('imagesizes', '100vw');
-            link.setAttribute('fetchpriority', 'high');
-            document.head.appendChild(link);
-        })();
-    </script>
 </head>
 <body>
-    <div id="root"></div>
+    <!-- Cabecera provisoria: se ve apenas carga el CSS, antes que React, y React la reemplaza
+         por la real (mismo tamaño y lugar, así nada se corre). -->
+    <div id="root"><div id="header-container"><header><h1 id="page-title">EcoRuta Araucanía</h1><div class="header-derecha"><nav aria-label="Navegación principal" hidden><a class="link-nav" href="#/">Inicio</a></nav><div class="acciones-header"><button id="btn-menu-lateral" type="button" aria-label="Abrir menú" aria-expanded="false"><span aria-hidden="true">☰</span></button></div></div></header></div></div>
+    <script>
+        // Título, idioma y preferencias de accesibilidad guardadas, antes de pintar la cabecera.
+        (function () {
+            function leer(clave) { try { return localStorage.getItem(clave); } catch (e) { return null; } }
+            var ruta = location.hash.replace(/^#/, '').split('?')[0] || '/';
+            var titulos = {
+                '/': 'EcoRuta Araucanía', '/temuco': 'EcoRuta Temuco', '/pucon': 'EcoRuta Pucón',
+                '/villarrica': 'EcoRuta Villarrica', '/contacto': 'EcoRuta Contacto', '/sustentabilidad': 'EcoRuta Sustentabilidad'
+            };
+            document.getElementById('page-title').textContent = titulos[ruta] || 'EcoRuta';
+            var nav = document.querySelector('#header-container nav');
+            if (ruta !== '/') nav.hidden = false;
+            if (leer('guardarIdioma') === 'true' && leer('idioma') === 'en') {
+                document.documentElement.lang = 'en';
+                nav.setAttribute('aria-label', 'Main navigation');
+                nav.firstChild.textContent = 'Home';
+                document.getElementById('btn-menu-lateral').setAttribute('aria-label', 'Open menu');
+            }
+            if (leer('guardarAccesibilidad') === 'true') {
+                if (leer('tema') === 'oscuro') document.body.classList.add('modo-oscuro');
+                if (leer('contrasteAlto') === 'true') document.body.classList.add('alto-contraste');
+                var tamano = leer('tamanoTexto');
+                if (/^(pequeno|normal|grande|muy-grande)$/.test(tamano || '')) document.documentElement.classList.add('texto-' + tamano);
+            }
+        })();
+    </script>
 
     <script type="module" src="/src/main.tsx"></script>
 </body>
