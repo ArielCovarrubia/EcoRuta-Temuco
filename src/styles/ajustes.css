@@ -668,3 +668,13 @@ body.alto-contraste .tarjeta-formulario .campo-grupo .horario-opcion {
 .pagina-cargando {
     min-height: 100vh;
 }
+
+/* ------------------------------------------------------------------
+   Menú: el selector de idioma mostraba dos contornos de foco a la vez
+   (el de la caja y el del <select>). Queda uno solo, en la caja.
+   ------------------------------------------------------------------ */
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma select:focus,
+#menu-accesibilidad .seccion-accesibilidad .selector-idioma select:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
