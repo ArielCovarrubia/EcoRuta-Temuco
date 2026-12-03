@@ -14,7 +14,24 @@ import NoEncontrada from './pages/NoEncontrada';
 
 // Inicio y las comunas son las páginas de entrada y van en el paquete principal; el resto
 // se descarga recién cuando se visita, para no cargar código que esa vista no usa.
-const DetalleRuta = lazy(() => import('./pages/DetalleRuta'));
+// La página de una ruta, ya descargada, se usa directo: así React no la "suspende" y no
+// agrega la espera mínima que impone al reemplazar el aviso de carga.
+let DetalleRutaLista: typeof import('./pages/DetalleRuta').default | null = null;
+const cargarDetalleRuta = () => import('./pages/DetalleRuta').then(modulo => {
+    DetalleRutaLista = modulo.default;
+    return modulo;
+});
+const DetalleRutaDiferida = lazy(cargarDetalleRuta);
+// Una vez usada la versión diferida se mantiene: cambiar de componente reiniciaría la página
+// (por ejemplo, lo escrito en el formulario).
+let usarDiferida = false;
+function componenteDetalleRuta() {
+    if (DetalleRutaLista && !usarDiferida) return DetalleRutaLista;
+    usarDiferida = true;
+    return DetalleRutaDiferida;
+}
+// Si se abre directo la página de una ruta, su código se pide de inmediato, junto con las rutas.
+if (window.location.hash.startsWith('#/ruta/')) cargarDetalleRuta();
 const Contacto = lazy(() => import('./pages/Contacto'));
 const Sustentabilidad = lazy(() => import('./pages/Sustentabilidad'));
 const Puntaje = lazy(() => import('./pages/Puntaje'));
@@ -48,6 +65,7 @@ function usePagina() {
         }
         const encontrada = rutas.find(r => r.id === Number(detalle[1]));
         if (encontrada) {
+            const DetalleRuta = componenteDetalleRuta();
             const nombre = COMUNAS.find(c => c.clave === normalizarTexto(encontrada.comuna))?.nombre;
             return {
                 titulo: nombre ? `EcoRuta ${nombre}` : 'EcoRuta',
