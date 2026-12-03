@@ -875,6 +875,185 @@ body.alto-contraste .credito-imagen {
 }
 
 /* ------------------------------------------------------------------
+   Ventana de la ruta: clima sobre la foto y "Antes de ir" desplegable
+   ------------------------------------------------------------------ */
+.modal-foto {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.modal-foto .modal-img {
+    margin-bottom: 0;
+}
+
+.clima-foto {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    max-width: calc(100% - 1.5rem);
+}
+
+.clima-foto summary {
+    list-style: none;
+    cursor: pointer;
+    border-radius: 999px;
+}
+
+.clima-foto summary::-webkit-details-marker {
+    display: none;
+}
+
+.clima-foto summary .chip-clima::after {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-left: 0.15rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.1rem) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.clima-foto[open] summary .chip-clima::after {
+    transform: translateY(0.1rem) rotate(-135deg);
+}
+
+.clima-foto summary:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+}
+
+.clima-foto-panel {
+    width: min(19rem, calc(100vw - 4rem));
+    margin-top: 0.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.clima-foto-panel .info-clima {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.clima-foto-panel .info-clima p {
+    margin: 0.2rem 0;
+    font-size: 0.88rem;
+}
+
+.clima-foto-panel .nota-mapa {
+    margin: 0.5rem 0 0;
+}
+
+/* Bloques plegables de "Antes de ir" en la ventana. */
+.modal-ruta .preparacion-ruta {
+    margin: 0 0 1rem;
+}
+
+.modal-ruta .preparacion-ruta h3 {
+    margin-top: 0;
+}
+
+.preparacion-ruta .plegable {
+    margin: 0.75rem 0 0;
+    padding: 0;
+}
+
+.plegable > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.plegable > summary::-webkit-details-marker {
+    display: none;
+}
+
+.plegable > summary::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.plegable[open] > summary::after {
+    transform: translateY(0.15rem) rotate(-135deg);
+}
+
+.plegable > summary:focus-visible {
+    outline: 3px solid #2878ff;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.plegable-cuenta {
+    margin-left: auto;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.07);
+    font-size: 0.8rem;
+}
+
+.advertencias-ruta.plegable > summary {
+    color: #b71c1c;
+}
+
+.advertencias-ruta.plegable ul {
+    padding: 0 1rem 0.9rem 2.2rem;
+}
+
+.checklist-equipo.plegable > summary {
+    color: var(--verde-oscuro);
+}
+
+.checklist-equipo.plegable fieldset {
+    margin: 0;
+    padding: 0 1rem 0.9rem;
+    border: 0;
+}
+
+body.modo-oscuro .clima-foto-panel {
+    border-color: #45614c;
+    background: #1d2b22;
+    color: #edf5ee;
+}
+
+body.modo-oscuro .advertencias-ruta.plegable > summary {
+    color: #ff9e9e;
+}
+
+body.modo-oscuro .checklist-equipo.plegable > summary {
+    color: #9fd6a8;
+}
+
+body.modo-oscuro .plegable-cuenta {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+body.alto-contraste .clima-foto-panel {
+    border: 2px solid #ffff00;
+    background: #000000;
+    color: #ffffff;
+}
+
+body.alto-contraste .plegable > summary {
+    color: #ffff00 !important;
+}
+
+/* ------------------------------------------------------------------
    Menú: el selector de idioma mostraba dos contornos de foco a la vez
    (el de la caja y el del <select>). Queda uno solo, en la caja.
    ------------------------------------------------------------------ */
