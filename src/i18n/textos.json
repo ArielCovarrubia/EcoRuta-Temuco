@@ -1,7 +1,7 @@
 {
   "es": {
     "extra": {
-      "apiFallback": "Usando respaldo local: {n} rutas cargadas",
+      "apiFallback": "API no disponible: usando datos de respaldo",
       "apiRetry": "El servidor puede tardar cerca de un minuto en despertar. Seguimos intentando conectar…",
       "loadingRoutes": "Cargando rutas desde la API...",
       "startPlace": "Inicio",
@@ -212,7 +212,7 @@
   },
   "en": {
     "extra": {
-      "apiFallback": "Using local backup: {n} routes loaded",
+      "apiFallback": "API unavailable: using backup data",
       "apiRetry": "The server may take about a minute to wake up. Still trying to connect…",
       "loadingRoutes": "Loading routes from the API...",
       "startPlace": "Start",
