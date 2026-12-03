@@ -10,14 +10,15 @@ import type { Ruta } from '../types/ruta';
 import FiltrosRutas, { ACTIVIDADES, DIFICULTADES } from '../components/FiltrosRutas';
 import type { Filtros } from '../components/FiltrosRutas';
 import TarjetaRuta from '../components/TarjetaRuta';
-import DetalleRutaModal from '../components/DetalleRutaModal';
 import Emprendedores from '../components/Emprendedores';
 import EstadoApi from '../components/EstadoApi';
 import Imagen from '../components/Imagen';
 import RutaDestacada from '../components/RutaDestacada';
 
-// El mapa queda al final de la página: se descarga aparte para no retrasar la portada.
+// El mapa queda al final de la página y la ventana de una ruta se abre con un clic:
+// ambos se descargan aparte para no retrasar la portada.
 const MapaComuna = lazy(() => import('../components/MapaComuna'));
+const DetalleRutaModal = lazy(() => import('../components/DetalleRutaModal'));
 
 // Solo se aceptan valores conocidos: una dirección manipulada no produce estados inválidos.
 function sanear(dificultad: unknown, actividad: unknown, favoritas: unknown): Filtros {
@@ -123,7 +124,11 @@ function Ciudad({ comuna }: { comuna: InfoComuna }) {
                 </Suspense>
             </div>
 
-            {abierta && <DetalleRutaModal ruta={abierta} alCerrar={() => setAbierta(null)} />}
+            {abierta && (
+                <Suspense fallback={null}>
+                    <DetalleRutaModal ruta={abierta} alCerrar={() => setAbierta(null)} />
+                </Suspense>
+            )}
         </main>
     );
 }
