@@ -18,7 +18,23 @@ export function localeDe(idioma: 'es' | 'en'): string {
     return idioma === 'en' ? 'en-US' : 'es-CL';
 }
 
+const formatos = new Map<string, Intl.DateTimeFormat>();
+
+/**
+ * Igual que fecha.toLocaleDateString(locale, opciones), pero reutiliza el formateador:
+ * crear uno nuevo en cada llamada es lento (el calendario formatea más de 30 fechas).
+ */
+export function formatearFecha(fecha: Date, locale: string, opciones: Intl.DateTimeFormatOptions): string {
+    const clave = `${locale}|${JSON.stringify(opciones)}`;
+    let formato = formatos.get(clave);
+    if (!formato) {
+        formato = new Intl.DateTimeFormat(locale, opciones);
+        formatos.set(clave, formato);
+    }
+    return formato.format(fecha);
+}
+
 /** "2026-12-05" -> "sábado, 5 de diciembre de 2026" */
 export function fechaLarga(iso: string, idioma: 'es' | 'en'): string {
-    return desdeIso(iso).toLocaleDateString(localeDe(idioma), { dateStyle: 'full' });
+    return formatearFecha(desdeIso(iso), localeDe(idioma), { dateStyle: 'full' });
 }
