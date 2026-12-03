@@ -8,6 +8,8 @@ import DatoCopiable from '../components/DatoCopiable';
 import MapaRegion from '../components/MapaRegion';
 import PortadaInfo from '../components/PortadaInfo';
 import { CONTACTO, ENLACE_CORREO, ENLACE_TELEFONO } from '../utils/contacto';
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
 
 type Campo = 'nombre' | 'email' | 'mensaje';
 type Valores = Record<Campo, string>;

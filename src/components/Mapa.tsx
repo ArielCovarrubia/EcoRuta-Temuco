@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { cargarLeaflet } from '../services/leaflet';
 import type { MapaLeaflet, MarcadorLeaflet } from '../services/leaflet';
 import { useIdioma } from '../i18n/IdiomaContext';
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
 
 export interface PuntoMapa {
     latitud: number;

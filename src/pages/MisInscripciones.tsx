@@ -10,6 +10,8 @@ import { Trazo } from '../components/Iconos';
 import { CONTACTO, ENLACE_CORREO, ENLACE_TELEFONO } from '../utils/contacto';
 import { borrarComprobante, CAMBIO_INSCRIPCIONES, leerComprobantes } from '../utils/misInscripciones';
 import type { Comprobante } from '../utils/misInscripciones';
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
 
 const FORMATO_CODIGO = /^ECO-\d{6}-\d{3,}$/;
 

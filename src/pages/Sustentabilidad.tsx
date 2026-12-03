@@ -3,6 +3,8 @@ import { useTitulo } from '../hooks/useTitulo';
 import { Trazo } from '../components/Iconos';
 import type { NombreTrazo } from '../components/Iconos';
 import PortadaInfo from '../components/PortadaInfo';
+// Estilos de las páginas de información: se descargan con la primera página o componente que los usa.
+import '../styles/paginas-info.css';
 
 const CRITERIOS: { clave: string; icono: NombreTrazo }[] = [
     { clave: 'c1', icono: 'hoja' },
