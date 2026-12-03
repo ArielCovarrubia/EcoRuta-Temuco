@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import type { Ruta } from '../types/ruta';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { textosRuta, traducirValor } from '../i18n/rutas';
 import { useClimaRuta } from '../hooks/useClimaRuta';
+import { useVisible } from '../hooks/useVisible';
 import BotonFavorito from './BotonFavorito';
 import ChipClima from './ChipClima';
 import Imagen from './Imagen';
@@ -17,10 +19,12 @@ interface TarjetaRutaProps {
 function TarjetaRuta({ ruta, alAbrir }: TarjetaRutaProps) {
     const { idioma, t } = useIdioma();
     const texto = textosRuta(ruta, idioma);
-    const { clima } = useClimaRuta(ruta);
+    const carta = useRef<HTMLElement>(null);
+    // El clima de cada tarjeta se pide cuando la tarjeta se acerca a la pantalla.
+    const { clima } = useClimaRuta(ruta, useVisible(carta));
 
     return (
-        <article className="carta" onClick={() => alAbrir(ruta)}>
+        <article ref={carta} className="carta" onClick={() => alAbrir(ruta)}>
             <div className="carta-foto">
                 <Imagen className="ruta-img" camino={ruta.imagen} alt={texto.alt} sizes="(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw" />
                 <ChipClima clima={clima} />
