@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useRutas } from '../context/RutasContext';
 import { useIdioma } from '../i18n/IdiomaContext';
 import { useFavoritos } from '../context/FavoritosContext';
@@ -13,9 +13,11 @@ import TarjetaRuta from '../components/TarjetaRuta';
 import DetalleRutaModal from '../components/DetalleRutaModal';
 import Emprendedores from '../components/Emprendedores';
 import EstadoApi from '../components/EstadoApi';
-import MapaComuna from '../components/MapaComuna';
 import Imagen from '../components/Imagen';
 import RutaDestacada from '../components/RutaDestacada';
+
+// El mapa queda al final de la página: se descarga aparte para no retrasar la portada.
+const MapaComuna = lazy(() => import('../components/MapaComuna'));
 
 // Solo se aceptan valores conocidos: una dirección manipulada no produce estados inválidos.
 function sanear(dificultad: unknown, actividad: unknown, favoritas: unknown): Filtros {
@@ -116,7 +118,9 @@ function Ciudad({ comuna }: { comuna: InfoComuna }) {
                     <Emprendedores comuna={comuna.nombre} />
                 </section>
 
-                <MapaComuna key={comuna.clave} comuna={comuna} rutas={deLaComuna} />
+                <Suspense fallback={null}>
+                    <MapaComuna key={comuna.clave} comuna={comuna} rutas={deLaComuna} />
+                </Suspense>
             </div>
 
             {abierta && <DetalleRutaModal ruta={abierta} alCerrar={() => setAbierta(null)} />}
