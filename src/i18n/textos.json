@@ -183,7 +183,7 @@
     },
     "trace": {
       "official": "La línea verde muestra el recorrido del sendero.",
-      "calculated": "La línea verde sigue senderos y caminos de OpenStreetMap entre el inicio y el fin (cálculo OSRM); puede diferir del sendero oficial.",
+      "calculated": "La línea verde sigue senderos, caminos o ríos de OpenStreetMap entre el inicio y el fin (cálculo OSRM); puede diferir del sendero oficial.",
       "approximate": "La línea verde es un recorrido aproximado dibujado entre el inicio y el fin; no corresponde al sendero oficial.",
       "singlePoint": "El inicio y el fin están en el mismo lugar: es un punto de encuentro o un recorrido circular."
     },
@@ -208,7 +208,6 @@
       "progress": "{done} de {total} listos",
       "ready": "¡Todo listo para salir!",
       "reset": "Reiniciar checklist",
-      "trailSource": "Ver ruta de referencia en Wikiloc",
       "photo": "Foto"
     }
   },
@@ -396,7 +395,7 @@
     },
     "trace": {
       "official": "The green line shows the trail route.",
-      "calculated": "The green line follows OpenStreetMap trails and roads between start and end (OSRM routing); it may differ from the official trail.",
+      "calculated": "The green line follows OpenStreetMap trails, roads or rivers between start and end (OSRM routing); it may differ from the official trail.",
       "approximate": "The green line is an approximate route drawn between start and end; it is not the official trail.",
       "singlePoint": "Start and end are at the same place: it is a meeting point or a loop."
     },
@@ -421,7 +420,6 @@
       "progress": "{done} of {total} ready",
       "ready": "All set to go!",
       "reset": "Reset checklist",
-      "trailSource": "See reference route on Wikiloc",
       "photo": "Photo"
     }
   }

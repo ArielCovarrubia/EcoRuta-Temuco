@@ -102,12 +102,6 @@ function PreparacionRuta({ ruta }: { ruta: Ruta }) {
                     </div>
                 </fieldset>
             )}
-
-            {ruta.fuenteTrazado && (
-                <p className="fuente-trazado">
-                    <a href={ruta.fuenteTrazado} target="_blank" rel="noopener noreferrer">{t('prep.trailSource')}</a>
-                </p>
-            )}
         </section>
     );
 }

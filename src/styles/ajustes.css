@@ -812,16 +812,15 @@ body.alto-contraste .tarjeta-formulario .campo-grupo .horario-opcion {
     height: 1rem;
 }
 
-.fuente-trazado {
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-}
-
 .credito-imagen {
     margin: 0.25rem 0 0;
     font-size: 0.8rem;
     color: #4d5a52;
     text-align: right;
+}
+
+.credito-imagen a {
+    color: inherit;
 }
 
 body.modo-oscuro .preparacion-ruta .aviso-equipo {

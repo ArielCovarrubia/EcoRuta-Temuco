@@ -31,7 +31,13 @@ function DetalleRuta({ ruta }: { ruta: Ruta }) {
                     <BotonFavorito id={ruta.id} className="btn-favorito-ficha" />
                 </div>
                 <Imagen className="ficha-img" camino={ruta.imagen} alt={texto.alt} sizes="(min-width: 1260px) 1140px, 100vw" prioridad />
-                {ruta.creditoImagen && <p className="credito-imagen">{ruta.creditoImagen.replace(/^Foto:/, `${t('prep.photo')}:`)}</p>}
+                {ruta.creditoImagen && (
+                    <p className="credito-imagen">
+                        {ruta.fuenteImagen
+                            ? <a href={ruta.fuenteImagen} target="_blank" rel="noopener noreferrer">{ruta.creditoImagen.replace(/^Foto:/, `${t('prep.photo')}:`)}</a>
+                            : ruta.creditoImagen.replace(/^Foto:/, `${t('prep.photo')}:`)}
+                    </p>
+                )}
 
                 <div className="ficha-barra">
                     <FichaDatos ruta={ruta} />
