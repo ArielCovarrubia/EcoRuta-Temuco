@@ -94,7 +94,8 @@ main.pagina-ciudad {
 .destacado-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-    min-height: 21rem;
+    /* Alto de la ruta del día con más texto: el panel de carga y el real miden lo mismo. */
+    min-height: 24.5rem;
     overflow: hidden;
     border: 1px solid var(--borde);
     border-radius: 18px;
@@ -136,6 +137,31 @@ main.pagina-ciudad {
 
 .pagina-ciudad .destacado-tarjeta .destacado-lugar {
     font-weight: bold;
+}
+
+/* La ruta del día cambia cada día: sus textos tienen un máximo de líneas para que el panel
+   tenga siempre el mismo alto (el que reserva mientras cargan las rutas) y nada se corra. */
+.pagina-ciudad .destacado-tarjeta h3,
+.pagina-ciudad .destacado-tarjeta .destacado-lugar,
+.pagina-ciudad .destacado-tarjeta .destacado-resumen {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.pagina-ciudad .destacado-tarjeta h3 {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.pagina-ciudad .destacado-tarjeta .destacado-lugar {
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+.pagina-ciudad .destacado-tarjeta .destacado-resumen {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
 }
 
 .destacado-datos {
@@ -250,6 +276,27 @@ main.pagina-ciudad {
 .rutas-resumen .contenedor-badge-api,
 .rutas-resumen .mensaje-cargando-api {
     margin: 0;
+}
+
+/* Mientras llegan las rutas, el aviso de carga ocupa una línea como la del contador,
+   y la fila reserva el alto del aviso de respaldo: así nada se corre al terminar. */
+.rutas-resumen {
+    min-height: 2.25rem;
+}
+
+.rutas-resumen .mensaje-cargando-api {
+    justify-content: flex-start;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 0.9rem;
+}
+
+.rutas-resumen .mensaje-cargando-api::before {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
 }
 
 .pagina-ciudad .contenedor-buscador {
@@ -560,6 +607,10 @@ main.pagina-ciudad {
 
 /* ---------- Tabletas y teléfonos ---------- */
 @media (max-width: 999px) {
+    .destacado-panel {
+        min-height: 28.5rem;
+    }
+
     .pagina-ciudad .cartas-img {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -593,7 +644,7 @@ main.pagina-ciudad {
     .destacado-panel {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 12.5rem auto;
-        min-height: 33rem;
+        min-height: 35rem;
     }
 
     .destacado-foto {

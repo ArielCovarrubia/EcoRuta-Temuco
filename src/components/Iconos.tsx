@@ -61,7 +61,9 @@ const TRAZOS = {
     luna: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
     contraste: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18',
     flechaAbajo: 'M6 9l6 6 6-6',
-    flechaDerecha: 'M5 12h14M13 6l6 6-6 6'
+    flechaDerecha: 'M5 12h14M13 6l6 6-6 6',
+    alerta: 'M12 3L2 20h20zM12 10v4M12 17h.01',
+    mochila: 'M8 7V5a4 4 0 0 1 8 0v2M5 9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11H5zM9 13h6M9 20v-4h6v4'
 };
 
 export type NombreTrazo = keyof typeof TRAZOS;

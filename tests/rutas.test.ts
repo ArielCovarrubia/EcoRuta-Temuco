@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const RUTAS_PATH = path.resolve(__dirname, '../public/api/rutas.json');
 const rutasValidadas: Ruta[] = JSON.parse(fs.readFileSync(RUTAS_PATH, 'utf-8'));
+const CATALOGO: Ruta[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../api/data/rutas.json'), 'utf-8'));
 
 function assert(cond: boolean, mensaje: string) {
     if (!cond) throw new Error(mensaje);
@@ -94,6 +95,44 @@ export function correrPruebasRutas() {
                 assert(normalizada.trazado![0][0] === -38.7297 && normalizada.trazado![0][1] === -72.5898,
                     'Debe mantener el orden [latitud, longitud]');
                 assert(normalizada.trazado !== trazado, 'Debe ser una copia, no la misma referencia');
+            }
+        },
+        {
+            nombre: 'Antes de ir: normalizarRuta conserva advertencias y checklist, y descarta valores inválidos',
+            ejecutar: () => {
+                const cruda = { ...rutasValidadas[0], advertencias: ['Revisa la alerta volcánica', 3, ''], equipamiento: ['Agua', null], equipoEspecial: true };
+                const n = normalizarRuta(cruda);
+                assert(n.advertencias!.length === 1 && n.advertencias![0] === 'Revisa la alerta volcánica', 'Solo quedan textos válidos');
+                assert(n.equipamiento!.length === 1, 'El equipamiento descarta valores que no son texto');
+                assert(n.equipoEspecial === true, 'Se conserva el aviso de equipo especial');
+                const vacia = normalizarRuta(rutasValidadas[0]);
+                assert(vacia.advertencias!.length === 0 && vacia.equipoEspecial === false, 'Sin datos no inventa avisos');
+            }
+        },
+        {
+            nombre: 'Antes de ir: todas las rutas del catálogo traen checklist y las de volcán advierten la alerta volcánica',
+            ejecutar: () => {
+                assert(CATALOGO.length === 54, 'El catálogo debe tener 54 rutas');
+                for (const r of CATALOGO) {
+                    assert((r.equipamiento ?? []).length > 0, `La ruta ${r.nombre} no tiene checklist`);
+                }
+                const ascenso = CATALOGO.find(r => r.nombre === 'Ascenso Volcán Villarrica');
+                assert(!!ascenso && ascenso.equipoEspecial === true, 'El ascenso al volcán exige equipo especial');
+                assert(ascenso!.advertencias!.some(a => a.includes('SERNAGEOMIN')), 'El ascenso debe advertir la alerta volcánica');
+                assert(ascenso!.advertencias!.some(a => a.includes('guía certificado')), 'El ascenso debe exigir guía');
+            }
+        },
+        {
+            nombre: 'Fuentes abiertas: fotos con licencia libre y ningún dato tomado de Wikiloc',
+            ejecutar: () => {
+                const texto = JSON.stringify(CATALOGO).toLowerCase();
+                assert(!texto.includes('wikiloc'), 'El catálogo no debe tener datos ni enlaces de Wikiloc');
+                for (const r of CATALOGO.filter(x => x.creditoImagen)) {
+                    assert(/\((CC BY(-SA)? [\d.]+|CC0|Public domain)\), Wikimedia Commons$/.test(r.creditoImagen!),
+                        `La foto de ${r.nombre} debe indicar autor y licencia libre`);
+                    assert((r.fuenteImagen ?? '').startsWith('https://commons.wikimedia.org/'),
+                        `La foto de ${r.nombre} debe enlazar a su página en Wikimedia Commons`);
+                }
             }
         },
         {

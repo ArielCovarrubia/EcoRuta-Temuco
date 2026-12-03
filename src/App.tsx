@@ -9,10 +9,11 @@ import Footer from './components/Footer';
 import AvisoCookies from './components/AvisoCookies';
 import Emergencia from './components/Emergencia';
 import Inicio from './pages/Inicio';
+import Ciudad from './pages/Ciudad';
 import NoEncontrada from './pages/NoEncontrada';
 
-// Cada página se descarga recién cuando se visita, para no cargar código que esa vista no usa.
-const Ciudad = lazy(() => import('./pages/Ciudad'));
+// Inicio y las comunas son las páginas de entrada y van en el paquete principal; el resto
+// se descarga recién cuando se visita, para no cargar código que esa vista no usa.
 const DetalleRuta = lazy(() => import('./pages/DetalleRuta'));
 const Contacto = lazy(() => import('./pages/Contacto'));
 const Sustentabilidad = lazy(() => import('./pages/Sustentabilidad'));

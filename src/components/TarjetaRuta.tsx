@@ -6,6 +6,7 @@ import BotonFavorito from './BotonFavorito';
 import ChipClima from './ChipClima';
 import Imagen from './Imagen';
 import { claseNivel } from './ResumenRuta';
+import { AvisoEquipo } from './PreparacionRuta';
 
 interface TarjetaRutaProps {
     ruta: Ruta;
@@ -33,6 +34,7 @@ function TarjetaRuta({ ruta, alAbrir }: TarjetaRutaProps) {
                 {ruta.distanciaKm > 0 && ` · ${ruta.distanciaKm} km`}
             </p>
             <p className="carta-resumen">{texto.breve}</p>
+            <AvisoEquipo ruta={ruta} />
             <button
                 type="button"
                 className="carta-accion"

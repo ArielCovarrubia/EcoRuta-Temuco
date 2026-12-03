@@ -1979,3 +1979,24 @@ body.modo-oscuro #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
 #root > #footer-container {
     flex-shrink: 0;
 }
+
+/* Con muchas rutas por comuna, la lista se desplaza por dentro y el mapa
+   mantiene una altura cómoda en vez de estirarse hasta el largo de la lista. */
+@media (min-width: 900px) {
+    .leyenda-mapa {
+        max-height: 34rem;
+        overflow-y: auto;
+        padding-right: 0.25rem;
+        scrollbar-gutter: stable;
+    }
+
+    .leyenda-mapa li {
+        flex: none;
+    }
+
+    .mapa-lado,
+    .seccion-mapa .mapa-contenedor {
+        height: 34rem;
+        min-height: 0;
+    }
+}

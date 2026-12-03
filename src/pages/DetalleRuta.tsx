@@ -12,6 +12,7 @@ import MapaRuta from '../components/MapaRuta';
 import ClimaSemanal from '../components/ClimaSemanal';
 import { FormularioInscripcion } from '../components/FormularioInscripcion';
 import Imagen from '../components/Imagen';
+import PreparacionRuta from '../components/PreparacionRuta';
 
 function DetalleRuta({ ruta }: { ruta: Ruta }) {
     const { idioma, t } = useIdioma();
@@ -30,6 +31,13 @@ function DetalleRuta({ ruta }: { ruta: Ruta }) {
                     <BotonFavorito id={ruta.id} className="btn-favorito-ficha" />
                 </div>
                 <Imagen className="ficha-img" camino={ruta.imagen} alt={texto.alt} sizes="(min-width: 1260px) 1140px, 100vw" prioridad />
+                {ruta.creditoImagen && (
+                    <p className="credito-imagen">
+                        {ruta.fuenteImagen
+                            ? <a href={ruta.fuenteImagen} target="_blank" rel="noopener noreferrer">{ruta.creditoImagen.replace(/^Foto:/, `${t('prep.photo')}:`)}</a>
+                            : ruta.creditoImagen.replace(/^Foto:/, `${t('prep.photo')}:`)}
+                    </p>
+                )}
 
                 <div className="ficha-barra">
                     <FichaDatos ruta={ruta} />
@@ -49,6 +57,7 @@ function DetalleRuta({ ruta }: { ruta: Ruta }) {
                         <h3>{t('extra.about')}</h3>
                         {texto.destacado && texto.destacado !== texto.completa && <p>{texto.destacado}</p>}
                         <p>{texto.completa}</p>
+                        <PreparacionRuta ruta={ruta} />
                         <RecorridoRuta ruta={ruta} />
                         <MapaRuta ruta={ruta} />
                     </div>

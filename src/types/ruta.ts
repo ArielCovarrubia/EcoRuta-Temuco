@@ -6,6 +6,7 @@ export type TipoActividad =
     | 'Cultura y Patrimonio'
     | 'Termas'
     | 'Deportes acuáticos'
+    | 'Ciclismo'
     | string;
 
 export type EstadoPublicacion = 'Publicado' | 'Pendiente' | 'Rechazado';
@@ -44,6 +45,16 @@ export interface Ruta {
     trazado?: [number, number][];
     /** 'oficial' (GPX / recorrido del sendero) o 'calculado' (camino sugerido por OSRM) o 'aproximado' (dibujado a mano, referencial). Sin valor = oficial. */
     trazadoOrigen?: 'oficial' | 'calculado' | 'aproximado';
+    /** Avisos de seguridad que la persona debe leer antes de ir (alerta volcánica, guía obligatorio, etc.). */
+    advertencias?: string[];
+    /** Checklist de lo que hay que llevar. */
+    equipamiento?: string[];
+    /** true si la ruta exige equipo técnico (crampones, kayak, bicicleta, equipo de rafting...). */
+    equipoEspecial?: boolean;
+    /** Autoría y licencia de la foto, cuando no es propia (por ejemplo, "Foto: Autor (CC BY-SA 4.0), Wikimedia Commons"). */
+    creditoImagen?: string;
+    /** Página de la foto en su fuente, donde está el detalle de la licencia. */
+    fuenteImagen?: string;
     atractivos: string[];
     estado: EstadoPublicacion;
     puntajeSustentable: number;
