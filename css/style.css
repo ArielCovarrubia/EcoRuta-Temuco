@@ -204,6 +204,7 @@ main {
     color: #2d3748;
 }
 
+.info-clima h3,
 .info-clima h4 {
     color: #1b5e20;
     font-size: 0.85rem;
@@ -1436,6 +1437,7 @@ body.modo-oscuro .info-clima {
     color: #edf5ee;
 }
 
+body.modo-oscuro .info-clima h3,
 body.modo-oscuro .info-clima h4 {
     color: #b8e0b8;
 }
@@ -1945,6 +1947,7 @@ CORRECCIONES GENERALES CON EL BOTÓN DE ALTO CONTRASTE ENTRE LAS PÁGINAS
     color: #ffffff !important;
     }
 
+    body.alto-contraste .info-clima h3,
     body.alto-contraste .info-clima h4 {
     color: #ffff00 !important;
     }
