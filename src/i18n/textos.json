@@ -1,7 +1,6 @@
 {
   "es": {
     "extra": {
-      "apiConnected": "API conectada: {n} rutas cargadas",
       "apiFallback": "Usando respaldo local: {n} rutas cargadas",
       "apiRetry": "El servidor puede tardar cerca de un minuto en despertar. Seguimos intentando conectar…",
       "loadingRoutes": "Cargando rutas desde la API...",
@@ -213,7 +212,6 @@
   },
   "en": {
     "extra": {
-      "apiConnected": "API connected: {n} routes loaded",
       "apiFallback": "Using local backup: {n} routes loaded",
       "apiRetry": "The server may take about a minute to wake up. Still trying to connect…",
       "loadingRoutes": "Loading routes from the API...",
