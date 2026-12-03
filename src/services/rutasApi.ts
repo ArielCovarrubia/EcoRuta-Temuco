@@ -1,8 +1,5 @@
 import type { Ruta, FiltrosRuta, Inscripcion } from '../types/ruta.ts';
 import { filtrarRutas } from '../utils/rutas.ts';
-// Respaldo (RN-05): es el mismo catálogo que publica la API, así nunca se desalinean.
-import rutasRespaldo from '../../api/data/rutas.json' with { type: 'json' };
-
 
 // URL base de la API: variable de entorno Vite o ruta relativa
 const API_BASE_URL: string = ((import.meta.env ? import.meta.env.VITE_API_URL : '') || '')
@@ -114,7 +111,7 @@ export async function obtenerRutasApi(
     if (filtros?.horasMax !== undefined) params.append('horasMax', String(filtros.horasMax));
     const consulta = params.toString();
 
-    let lista: unknown[] = rutasRespaldo;
+    let lista: unknown[] | null = null;
     let origen: ResultadoRutas['origen'] = 'respaldo';
 
     const controller = new AbortController();
@@ -136,6 +133,10 @@ export async function obtenerRutasApi(
     } finally {
         clearTimeout(timeoutId);
     }
+
+    // Respaldo (RN-05): es el mismo catálogo que publica la API, así nunca se desalinean.
+    // Se descarga solo si la API no respondió, así no pesa en la carga inicial de la página.
+    if (!lista) lista = (await import('../../api/data/rutas.json')).default as unknown[];
 
     // Filtrar solo las rutas en estado Publicado (RN-02 / HU-23)
     const soloPublicadas = lista
