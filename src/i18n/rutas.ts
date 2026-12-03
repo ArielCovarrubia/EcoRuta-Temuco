@@ -11,6 +11,8 @@ interface TextoRuta {
     schedule?: string;
     duration?: string;
     location?: string;
+    warnings?: string[];
+    gear?: string[];
 }
 
 const CLAVES_VALORES: Record<string, string> = {
@@ -21,7 +23,8 @@ const CLAVES_VALORES: Record<string, string> = {
     'Trekking': 'routes.trekking',
     'Cultura y Patrimonio': 'extra.heritage',
     'Termas': 'extra.thermal',
-    'Deportes acuáticos': 'extra.water'
+    'Deportes acuáticos': 'extra.water',
+    'Ciclismo': 'extra.cycling'
 };
 
 export function traducirValor(valor: string, t: Traducir): string {
@@ -45,6 +48,8 @@ export function textosRuta(ruta: Ruta, idioma: Idioma) {
         destacado: en?.highlight ?? ruta.destacado,
         duracion: en?.duration ?? ruta.duracion,
         comoLlegar: en?.location ?? ruta.comoLlegar,
+        advertencias: en?.warnings ?? ruta.advertencias ?? [],
+        equipamiento: en?.gear ?? ruta.equipamiento ?? [],
         // Si el punto se llama igual que "cómo llegar", también se muestra traducido.
         inicio: ruta.ubicacionInicio.nombre === ruta.comoLlegar && en?.location ? en.location : ruta.ubicacionInicio.nombre,
         fin: ruta.ubicacionFin.nombre === ruta.comoLlegar && en?.location ? en.location : ruta.ubicacionFin.nombre,

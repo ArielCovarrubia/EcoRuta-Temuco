@@ -670,6 +670,212 @@ body.alto-contraste .tarjeta-formulario .campo-grupo .horario-opcion {
 }
 
 /* ------------------------------------------------------------------
+   Antes de ir: advertencias y checklist de equipamiento
+   ------------------------------------------------------------------ */
+.preparacion-ruta {
+    margin: 1.5rem 0;
+}
+
+.preparacion-ruta .trazo {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.preparacion-ruta .aviso-equipo,
+.aviso-equipo-corto {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #7a3e00;
+    font-weight: 600;
+}
+
+.preparacion-ruta .aviso-equipo {
+    padding: 0.75rem 1rem;
+    border: 1px solid #e0a35c;
+    border-radius: 8px;
+    background: #fff1e0;
+}
+
+.aviso-equipo-corto {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 0.85rem;
+}
+
+.aviso-equipo-corto .trazo {
+    width: 1rem;
+    height: 1rem;
+}
+
+.advertencias-ruta {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 5px solid #c62828;
+    border-radius: 6px;
+    background: #fdecea;
+    color: #5f1414;
+}
+
+.advertencias-ruta h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem;
+    color: #b71c1c;
+}
+
+.advertencias-ruta ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.advertencias-ruta li + li {
+    margin-top: 0.4rem;
+}
+
+.checklist-equipo {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid #b9c4bd;
+    border-radius: 8px;
+}
+
+.checklist-equipo legend {
+    padding: 0 0.4rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+
+.checklist-equipo ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.4rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.checklist-equipo label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checklist-equipo input[type="checkbox"] {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0.1rem 0 0;
+    accent-color: var(--verde-oscuro);
+}
+
+.checklist-equipo input:checked + span {
+    color: #4d5a52;
+    text-decoration: line-through;
+}
+
+.checklist-pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.checklist-pie p {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.btn-reiniciar-checklist {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--verde-oscuro);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--verde-oscuro);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.btn-reiniciar-checklist .trazo {
+    width: 1rem;
+    height: 1rem;
+}
+
+.fuente-trazado {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.credito-imagen {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    color: #4d5a52;
+    text-align: right;
+}
+
+body.modo-oscuro .preparacion-ruta .aviso-equipo {
+    border-color: #b8742e;
+    background: #3a2611;
+    color: #ffd8a8;
+}
+
+body.modo-oscuro .aviso-equipo-corto {
+    color: #ffc685;
+}
+
+body.modo-oscuro .advertencias-ruta {
+    background: #3b1717;
+    color: #ffdada;
+}
+
+body.modo-oscuro .advertencias-ruta h4 {
+    color: #ff9e9e;
+}
+
+body.modo-oscuro .checklist-equipo {
+    border-color: #45614c;
+}
+
+body.modo-oscuro .checklist-equipo legend,
+body.modo-oscuro .btn-reiniciar-checklist {
+    color: #9fd6a8;
+    border-color: #9fd6a8;
+}
+
+body.modo-oscuro .checklist-equipo input:checked + span,
+body.modo-oscuro .credito-imagen {
+    color: #b9c4bd;
+}
+
+body.alto-contraste .aviso-equipo,
+body.alto-contraste .advertencias-ruta,
+body.alto-contraste .checklist-equipo {
+    border: 2px solid #ffff00 !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .advertencias-ruta h4,
+body.alto-contraste .checklist-equipo legend,
+body.alto-contraste .aviso-equipo-corto,
+body.alto-contraste .btn-reiniciar-checklist,
+body.alto-contraste .credito-imagen {
+    color: #ffff00 !important;
+    border-color: #ffff00 !important;
+}
+
+/* ------------------------------------------------------------------
    Menú: el selector de idioma mostraba dos contornos de foco a la vez
    (el de la caja y el del <select>). Queda uno solo, en la caja.
    ------------------------------------------------------------------ */

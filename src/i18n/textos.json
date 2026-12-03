@@ -96,7 +96,8 @@
       "weatherShortError": "Clima no disponible",
       "photoPending": "Foto pendiente",
       "selectedRoute": "Ruta seleccionada:",
-      "chooseRoute": "Elige una ruta de la lista o un punto del mapa."
+      "chooseRoute": "Elige una ruta de la lista o un punto del mapa.",
+      "cycling": "Ciclismo"
     },
     "info": {
       "contactInfoText": "Respondemos dentro de 48 horas hábiles.",
@@ -197,6 +198,18 @@
       "wheelHint": "Usa Ctrl + rueda del mouse para acercar o alejar el mapa",
       "wheelHintMac": "Usa ⌘ + rueda del mouse para acercar o alejar el mapa",
       "touchHint": "Usa dos dedos para mover el mapa"
+    },
+    "prep": {
+      "title": "Antes de ir",
+      "warnings": "Advertencias",
+      "special": "Esta ruta requiere equipamiento especial. Revisa la lista antes de inscribirte.",
+      "specialShort": "Requiere equipo especial",
+      "checklist": "Checklist de equipamiento",
+      "progress": "{done} de {total} listos",
+      "ready": "¡Todo listo para salir!",
+      "reset": "Reiniciar checklist",
+      "trailSource": "Ver ruta de referencia en Wikiloc",
+      "photo": "Foto"
     }
   },
   "en": {
@@ -296,7 +309,8 @@
       "weatherShortError": "Weather unavailable",
       "photoPending": "Photo pending",
       "selectedRoute": "Selected route:",
-      "chooseRoute": "Pick a route from the list or a point on the map."
+      "chooseRoute": "Pick a route from the list or a point on the map.",
+      "cycling": "Cycling"
     },
     "info": {
       "contactInfoText": "We reply within 2 business days.",
@@ -397,6 +411,18 @@
       "wheelHint": "Use Ctrl + scroll to zoom the map",
       "wheelHintMac": "Use ⌘ + scroll to zoom the map",
       "touchHint": "Use two fingers to move the map"
+    },
+    "prep": {
+      "title": "Before you go",
+      "warnings": "Warnings",
+      "special": "This route requires special equipment. Check the list before you sign up.",
+      "specialShort": "Special gear required",
+      "checklist": "Gear checklist",
+      "progress": "{done} of {total} ready",
+      "ready": "All set to go!",
+      "reset": "Reset checklist",
+      "trailSource": "See reference route on Wikiloc",
+      "photo": "Photo"
     }
   }
 }

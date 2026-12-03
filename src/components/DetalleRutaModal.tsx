@@ -10,6 +10,7 @@ import ResumenRuta from './ResumenRuta';
 import MapaRuta from './MapaRuta';
 import ClimaRuta from './ClimaRuta';
 import Imagen from './Imagen';
+import PreparacionRuta from './PreparacionRuta';
 import { Trazo } from './Iconos';
 
 function DetalleRutaModal({ ruta, alCerrar }: { ruta: Ruta; alCerrar: () => void }) {
@@ -48,6 +49,7 @@ function DetalleRutaModal({ ruta, alCerrar }: { ruta: Ruta; alCerrar: () => void
                         <Imagen id="modal-img-ruta" className="modal-img" camino={ruta.imagen} alt="" sizes="(min-width: 1100px) 580px, 100vw" />
                         <p className="modal-descripcion">{texto.destacado ?? texto.completa}</p>
                         <ResumenRuta ruta={ruta} />
+                        <PreparacionRuta ruta={ruta} />
                         <MapaRuta ruta={ruta} />
                         <p><a href={`#/ruta/${ruta.id}`} className="btn-ciudad" onClick={alCerrar}>{t('extra.moreDetails')}</a></p>
                     </div>
