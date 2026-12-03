@@ -1,6 +1,6 @@
 import { esRutaValida, normalizarRuta, normalizarTrazado } from '../src/services/rutasApi.ts';
 import { filtrarRutas, obtenerRutaDelDia, normalizarTexto } from '../src/utils/rutas.ts';
-import { formatearFecha } from '../src/utils/fechas.ts';
+import { diaCorto, diaSemana, fechaCompleta, fechaHoraCorta, mesYAño } from '../src/utils/fechas.ts';
 import type { Ruta, FiltrosRuta } from '../src/types/ruta.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -169,20 +169,28 @@ export function correrPruebasRutas() {
             }
         },
         {
-            nombre: 'Fechas: formatearFecha entrega el mismo texto que toLocaleDateString',
+            nombre: 'Fechas: los nombres escritos a mano coinciden con Intl en es-CL y en-US todo el año',
             ejecutar: () => {
-                const fecha = new Date(2026, 11, 5);
-                const casos: [string, Intl.DateTimeFormatOptions][] = [
-                    ['es-CL', { dateStyle: 'full' }],
-                    ['es-CL', { weekday: 'short', day: 'numeric' }],
-                    ['en-US', { month: 'long', year: 'numeric' }]
-                ];
-                casos.forEach(([locale, opciones]) => {
-                    const esperado = fecha.toLocaleDateString(locale, opciones);
-                    assert(formatearFecha(fecha, locale, opciones) === esperado, `Formato distinto para ${locale}`);
-                    // La segunda llamada reutiliza el formateador guardado.
-                    assert(formatearFecha(fecha, locale, opciones) === esperado, `Formato en caché distinto para ${locale}`);
-                });
+                const idiomas: ['es' | 'en', string][] = [['es', 'es-CL'], ['en', 'en-US']];
+                for (let d = 0; d < 366; d++) {
+                    const fecha = new Date(2028, 0, 1 + d);
+                    idiomas.forEach(([idioma, locale]) => {
+                        const igual = (obtenido: string, opciones: Intl.DateTimeFormatOptions) => {
+                            const esperado = fecha.toLocaleDateString(locale, opciones);
+                            assert(obtenido === esperado, `${locale}: "${obtenido}" en vez de "${esperado}"`);
+                        };
+                        igual(diaSemana(fecha, idioma), { weekday: 'long' });
+                        igual(diaSemana(fecha, idioma, true), { weekday: 'short' });
+                        igual(mesYAño(fecha, idioma), { month: 'long', year: 'numeric' });
+                        igual(diaCorto(fecha, idioma), { weekday: 'short', day: 'numeric' });
+                        igual(fechaCompleta(fecha, idioma), { dateStyle: 'full' });
+                        igual(fechaCompleta(fecha, idioma), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                        // Hora: Intl puede separar con espacios especiales; se comparan como espacios normales.
+                        const conHora = new Date(2028, 0, 1 + d, d % 24, (d * 7) % 60);
+                        const esperado = conHora.toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' }).replace(/\s/g, ' ');
+                        assert(fechaHoraCorta(conHora, idioma) === esperado, `${locale}: "${fechaHoraCorta(conHora, idioma)}" en vez de "${esperado}"`);
+                    });
+                }
             }
         },
         {
