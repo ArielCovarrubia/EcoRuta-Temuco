@@ -26,6 +26,11 @@ export function esRutaValida(obj: any): obj is Ruta {
     return Boolean(tieneCamposBasicos);
 }
 
+/** Lista de textos no vacíos (advertencias, equipamiento); cualquier otra cosa se descarta. */
+export function listaDeTextos(raw: unknown): string[] {
+    return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === 'string' && x.trim() !== '') : [];
+}
+
 /**
  * Valida el recorrido oficial de una ruta: al menos dos puntos [latitud, longitud]
  * con números válidos. Si algún punto viene mal formado, se descarta el trazado completo
@@ -75,6 +80,11 @@ export function normalizarRuta(raw: any): Ruta {
         ubicacionFin: raw.ubicacionFin || raw.ubicacionInicio || { nombre: raw.comuna, latitud: 0, longitud: 0 },
         trazado: normalizarTrazado(raw.trazado),
         trazadoOrigen: raw.trazadoOrigen === 'calculado' || raw.trazadoOrigen === 'aproximado' ? raw.trazadoOrigen : undefined,
+        fuenteTrazado: typeof raw.fuenteTrazado === 'string' ? raw.fuenteTrazado : undefined,
+        advertencias: listaDeTextos(raw.advertencias),
+        equipamiento: listaDeTextos(raw.equipamiento),
+        equipoEspecial: raw.equipoEspecial === true,
+        creditoImagen: typeof raw.creditoImagen === 'string' ? raw.creditoImagen : undefined,
         atractivos: Array.isArray(raw.atractivos) ? raw.atractivos : [],
         estado: raw.estado || 'Publicado',
         puntajeSustentable: typeof raw.puntajeSustentable === 'number' ? raw.puntajeSustentable : 10,
