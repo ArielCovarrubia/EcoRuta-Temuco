@@ -13,7 +13,7 @@ export const SIN_FILTROS: Filtros = { dificultad: '', actividad: '', favoritas: 
 
 // Lista cerrada de valores (RN-07).
 export const DIFICULTADES = ['Fácil', 'Media', 'Difícil'];
-export const ACTIVIDADES = ['Senderismo', 'Trekking', 'Cultura y Patrimonio', 'Termas', 'Deportes acuáticos'];
+export const ACTIVIDADES = ['Senderismo', 'Trekking', 'Cultura y Patrimonio', 'Termas', 'Deportes acuáticos', 'Ciclismo'];
 
 interface Props {
     filtros: Filtros;
