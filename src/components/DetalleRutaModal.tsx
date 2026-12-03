@@ -46,15 +46,17 @@ function DetalleRutaModal({ ruta, alCerrar }: { ruta: Ruta; alCerrar: () => void
                 </div>
                 <div className="modal-cuerpo columnas-ruta">
                     <div>
-                        <Imagen id="modal-img-ruta" className="modal-img" camino={ruta.imagen} alt="" sizes="(min-width: 1100px) 580px, 100vw" />
+                        <div className="modal-foto">
+                            <Imagen id="modal-img-ruta" className="modal-img" camino={ruta.imagen} alt="" sizes="(min-width: 1100px) 580px, 100vw" />
+                            <ClimaRuta ruta={ruta} />
+                        </div>
                         <p className="modal-descripcion">{texto.destacado ?? texto.completa}</p>
                         <ResumenRuta ruta={ruta} />
-                        <PreparacionRuta ruta={ruta} />
                         <MapaRuta ruta={ruta} />
                         <p><a href={`#/ruta/${ruta.id}`} className="btn-ciudad" onClick={alCerrar}>{t('extra.moreDetails')}</a></p>
                     </div>
                     <div>
-                        <ClimaRuta ruta={ruta} />
+                        <PreparacionRuta ruta={ruta} plegable />
                         <FormularioInscripcion key={ruta.id} ruta={ruta} origen={origen} />
                     </div>
                 </div>
