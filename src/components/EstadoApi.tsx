@@ -3,7 +3,7 @@ import { useIdioma } from '../i18n/IdiomaContext';
 
 /** Avisa solo cuando las rutas no vienen de la API (respaldo local o reintento, RN-05). */
 function EstadoApi() {
-    const { rutas, origen, cargando, reintentando } = useRutas();
+    const { origen, cargando, reintentando } = useRutas();
     const { t } = useIdioma();
 
     if (cargando) {
@@ -16,7 +16,7 @@ function EstadoApi() {
         <div className="contenedor-badge-api" role="status">
             <span className="badge-api-respaldo">
                 <span aria-hidden="true">🟡</span>{' '}
-                {t('extra.apiFallback', { n: rutas.length })}
+                {t('extra.apiFallback')}
             </span>
             {reintentando && <p>{t('extra.apiRetry')}</p>}
         </div>
