@@ -1735,10 +1735,6 @@ body.alto-contraste .btn-copiar-dato {
 /* Accesibilidad: tamaño del texto como control segmentado A- A A+ A++ */
 /* Cuatro en fila; si no caben (texto "Muy grande" en teléfono), 2 × 2.
    El espacio de 1 px deja ver el fondo como línea divisoria. */
-#menu-accesibilidad .seccion-accesibilidad .grupo-tamano-texto {
-    container-type: inline-size;
-}
-
 #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
@@ -1748,7 +1744,22 @@ body.alto-contraste .btn-copiar-dato {
     overflow: hidden;
 }
 
-@container (max-width: 19rem) {
+/* Los 4 botones pasan a 2 columnas cuando el grupo mide menos de 19rem.
+   El menú mide min(380px, 90vw) y deja 2,7rem de margen, así que eso ocurre
+   siempre con texto grande o muy grande, bajo 385px con texto normal
+   y bajo 337px con texto pequeño. */
+html.texto-grande #menu-accesibilidad .seccion-accesibilidad .botones-tamano,
+html.texto-muy-grande #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 385px) {
+    html:not(.texto-pequeno) #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 337px) {
     #menu-accesibilidad .seccion-accesibilidad .botones-tamano {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
