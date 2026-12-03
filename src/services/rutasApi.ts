@@ -97,6 +97,20 @@ export interface ResultadoRutas {
     origen: 'api' | 'respaldo';
 }
 
+/** Solo rutas válidas y en estado Publicado (RN-02 / HU-23). */
+function publicadas(lista: unknown[]): Ruta[] {
+    return lista.filter(esRutaValida).map(normalizarRuta).filter(r => r.estado === 'Publicado');
+}
+
+/**
+ * Respaldo (RN-05): es el mismo catálogo que publica la API, así nunca se desalinean.
+ * Va en un archivo aparte que se descarga solo cuando se necesita.
+ */
+export async function rutasDeRespaldo(): Promise<Ruta[]> {
+    const { default: lista } = await import('../../api/data/rutas.json');
+    return publicadas(lista as unknown[]);
+}
+
 /**
  * Obtiene la lista de rutas desde la API propia o desde el respaldo JSON estático (RN-05).
  */
@@ -111,7 +125,7 @@ export async function obtenerRutasApi(
     if (filtros?.horasMax !== undefined) params.append('horasMax', String(filtros.horasMax));
     const consulta = params.toString();
 
-    let lista: unknown[] | null = null;
+    let lista: Ruta[] | null = null;
     let origen: ResultadoRutas['origen'] = 'respaldo';
 
     const controller = new AbortController();
@@ -124,7 +138,7 @@ export async function obtenerRutasApi(
         if (response.ok) {
             const data = await response.json();
             if (Array.isArray(data)) {
-                lista = data;
+                lista = publicadas(data);
                 origen = 'api';
             }
         }
@@ -134,15 +148,8 @@ export async function obtenerRutasApi(
         clearTimeout(timeoutId);
     }
 
-    // Respaldo (RN-05): es el mismo catálogo que publica la API, así nunca se desalinean.
-    // Se descarga solo si la API no respondió, así no pesa en la carga inicial de la página.
-    if (!lista) lista = (await import('../../api/data/rutas.json')).default as unknown[];
-
-    // Filtrar solo las rutas en estado Publicado (RN-02 / HU-23)
-    const soloPublicadas = lista
-        .filter(esRutaValida)
-        .map(normalizarRuta)
-        .filter(r => r.estado === 'Publicado');
+    // Sin respuesta de la API se usa el respaldo local.
+    const soloPublicadas = lista ?? await rutasDeRespaldo();
 
     // Aplicar filtros en el cliente para garantizar coherencia en modo Jamstack
     return {
