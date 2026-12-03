@@ -28,7 +28,7 @@ export function AvisoEquipo({ ruta }: { ruta: Ruta }) {
 }
 
 /** "Antes de ir": advertencias de seguridad y checklist de equipamiento de la ruta. */
-function PreparacionRuta({ ruta }: { ruta: Ruta }) {
+function PreparacionRuta({ ruta, plegable = false }: { ruta: Ruta; plegable?: boolean }) {
     const { idioma, t } = useIdioma();
     const { advertencias, equipamiento } = textosRuta(ruta, idioma);
     // Las marcas se guardan por posición del elemento, así sirven en ambos idiomas.
@@ -49,6 +49,42 @@ function PreparacionRuta({ ruta }: { ruta: Ruta }) {
         const k = String(i);
         setMarcas(m => (m.includes(k) ? m.filter(x => x !== k) : [...m, k]));
     };
+    const listaAdvertencias = (
+        <ul>
+            {advertencias.map(a => <li key={a}>{a}</li>)}
+        </ul>
+    );
+    const checklist = (clase?: string) => (
+        <fieldset className={clase}>
+            <legend className={plegable ? 'sr-only' : undefined}>{t('prep.checklist')}</legend>
+            <ul>
+                {equipamiento.map((item, i) => (
+                    <li key={item}>
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={marcas.includes(String(i))}
+                                onChange={() => alternar(i)}
+                            />
+                            <span>{item}</span>
+                        </label>
+                    </li>
+                ))}
+            </ul>
+            <div className="checklist-pie">
+                <p aria-live="polite">
+                    {listos === equipamiento.length
+                        ? <><Trazo nombre="visto" />{t('prep.ready')}</>
+                        : t('prep.progress', { done: listos, total: equipamiento.length })}
+                </p>
+                {listos > 0 && (
+                    <button type="button" className="btn-reiniciar-checklist" onClick={() => setMarcas([])}>
+                        <Trazo nombre="reiniciar" />{t('prep.reset')}
+                    </button>
+                )}
+            </div>
+        </fieldset>
+    );
     const idTitulo = `preparacion-${ruta.id}`;
 
     return (
@@ -62,46 +98,33 @@ function PreparacionRuta({ ruta }: { ruta: Ruta }) {
                 </p>
             )}
 
-            {advertencias.length > 0 && (
+            {advertencias.length > 0 && (plegable ? (
+                // Las rutas con equipo especial (volcán, glaciar…) muestran las advertencias abiertas.
+                <details className="advertencias-ruta plegable" open={ruta.equipoEspecial}>
+                    <summary>
+                        <Trazo nombre="alerta" />{t('prep.warnings')}
+                        <span className="plegable-cuenta">{advertencias.length}</span>
+                    </summary>
+                    {listaAdvertencias}
+                </details>
+            ) : (
                 <div className="advertencias-ruta" role="note" aria-label={t('prep.warnings')}>
                     <h4><Trazo nombre="alerta" />{t('prep.warnings')}</h4>
-                    <ul>
-                        {advertencias.map(a => <li key={a}>{a}</li>)}
-                    </ul>
+                    {listaAdvertencias}
                 </div>
-            )}
+            ))}
 
-            {equipamiento.length > 0 && (
-                <fieldset className="checklist-equipo">
-                    <legend>{t('prep.checklist')}</legend>
-                    <ul>
-                        {equipamiento.map((item, i) => (
-                            <li key={item}>
-                                <label>
-                                    <input
-                                        type="checkbox"
-                                        checked={marcas.includes(String(i))}
-                                        onChange={() => alternar(i)}
-                                    />
-                                    <span>{item}</span>
-                                </label>
-                            </li>
-                        ))}
-                    </ul>
-                    <div className="checklist-pie">
-                        <p aria-live="polite">
-                            {listos === equipamiento.length
-                                ? <><Trazo nombre="visto" />{t('prep.ready')}</>
-                                : t('prep.progress', { done: listos, total: equipamiento.length })}
-                        </p>
-                        {listos > 0 && (
-                            <button type="button" className="btn-reiniciar-checklist" onClick={() => setMarcas([])}>
-                                <Trazo nombre="reiniciar" />{t('prep.reset')}
-                            </button>
-                        )}
-                    </div>
-                </fieldset>
-            )}
+            {equipamiento.length > 0 && (plegable ? (
+                <details className="checklist-equipo plegable">
+                    <summary>
+                        <Trazo nombre="mochila" />{t('prep.checklist')}
+                        <span className="plegable-cuenta">{listos}/{equipamiento.length}</span>
+                    </summary>
+                    {checklist()}
+                </details>
+            ) : (
+                checklist('checklist-equipo')
+            ))}
         </section>
     );
 }
