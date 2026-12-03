@@ -28,18 +28,19 @@ function pedirClima(latitud: number, longitud: number, nombre: string): Promise<
     return pedido;
 }
 
-/** Clima actual de un lugar (HU-04). */
-export function useClima({ latitud, longitud, nombre }: Lugar): EstadoClima {
+/** Clima actual de un lugar (HU-04). Con activo = false todavía no se consulta. */
+export function useClima({ latitud, longitud, nombre }: Lugar, activo = true): EstadoClima {
     const [estado, setEstado] = useState<EstadoClima>({ tipo: 'consultando' });
 
     useEffect(() => {
+        if (!activo) return;
         let vigente = true;
         setEstado({ tipo: 'consultando' });
         pedirClima(latitud, longitud, nombre)
             .then(datos => { if (vigente) setEstado({ tipo: 'datos', datos }); })
             .catch(() => { if (vigente) setEstado({ tipo: 'error' }); });
         return () => { vigente = false; };
-    }, [latitud, longitud, nombre]);
+    }, [latitud, longitud, nombre, activo]);
 
     return estado;
 }

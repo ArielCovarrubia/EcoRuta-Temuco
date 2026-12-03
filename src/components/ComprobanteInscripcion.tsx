@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useIdioma } from '../i18n/IdiomaContext';
-import { desdeIso, localeDe } from '../utils/fechas';
+import { desdeIso, formatearFecha, localeDe } from '../utils/fechas';
 import type { Comprobante } from '../utils/misInscripciones';
 
 /** Tarjeta con el código de reserva y los datos de la inscripción (BUG-08). */
@@ -23,8 +23,7 @@ function ComprobanteInscripcion({ comprobante, enlace = true }: { comprobante: C
         }
     }
 
-    const fecha = desdeIso(comprobante.fechaSalida)
-        .toLocaleDateString(localeDe(idioma), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const fecha = formatearFecha(desdeIso(comprobante.fechaSalida), localeDe(idioma), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
     return (
         <div className="comprobante">

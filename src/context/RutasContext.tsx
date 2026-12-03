@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { obtenerRutasApi } from '../services/rutasApi';
+import { obtenerRutasApi, rutasDeRespaldo } from '../services/rutasApi';
 import type { Ruta } from '../types/ruta';
 
 interface EstadoRutas {
     rutas: Ruta[];
+    /** null mientras se muestran los datos de respaldo a la espera de la API. */
     origen: 'api' | 'respaldo' | null;
     cargando: boolean;
     /** true mientras se espera que el servidor "dormido" termine de despertar. */
@@ -22,9 +23,21 @@ export function ProveedorRutas({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         let vigente = true;
+        let respondio = false;
+
+        // Al abrir directo la página de una ruta, se muestra con el respaldo (el mismo catálogo
+        // que publica la API) mientras la API responde, en vez de esperar con la página vacía.
+        if (window.location.hash.startsWith('#/ruta/')) {
+            rutasDeRespaldo()
+                .then(rutas => {
+                    if (vigente && !respondio) setEstado({ rutas, origen: null, cargando: false, reintentando: false });
+                })
+                .catch(() => { /* se sigue esperando a la API */ });
+        }
 
         async function cargar() {
             const primero = await obtenerRutasApi();
+            respondio = true;
             if (!vigente) return;
             const reintentar = primero.origen === 'respaldo';
             setEstado({ ...primero, cargando: false, reintentando: reintentar });

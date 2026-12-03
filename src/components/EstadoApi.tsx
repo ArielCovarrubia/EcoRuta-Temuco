@@ -9,8 +9,8 @@ function EstadoApi() {
     if (cargando) {
         return <p role="status" className="mensaje-cargando-api">{t('extra.loadingRoutes')}</p>;
     }
-    // Con la API conectada no se muestra nada: es el funcionamiento normal.
-    if (origen === 'api') return null;
+    // Con la API conectada (o mientras se espera su respuesta) no se muestra nada.
+    if (origen !== 'respaldo') return null;
 
     return (
         <div className="contenedor-badge-api" role="status">
